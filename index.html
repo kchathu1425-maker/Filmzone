@@ -79,18 +79,9 @@ footer{margin-top:50px;background:var(--panel);text-align:center;padding:30px;co
 </div></div>
 <script>
 // Add your own TMDB API V3 key below. Do not publish/share it.
-const TMDB_API_KEY = "ec5115c06179c558c81042d6a4c10abd";
-const BASE="https://api.themoviedb.org/3",IMG="https://image.tmdb.org/t/p/w500",BACKDROP="https://image.tmdb.org/t/p/w1280";
-let movies=[],currentPage=1,currentMode="popular",currentQuery="",heroMovie=null,selectedMovie=null;
-let language=localStorage.getItem("fz-language")||"en",profilePhoto="";
-const $=id=>document.getElementById(id);
-function saved(key){try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}}
-function save(key,value){localStorage.setItem(key,JSON.stringify(value))}
-function safe(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function api(path){
- if(!TMDB_API_KEY||TMDB_API_KEY.includes("PASTE_"))throw new Error("Add your TMDB API key in the code.");
+const BASE="https://filmzone-api.kchathu1425.workers.dev/3",IMG="https://image.tmdb.org/t/p/w500",BACKDROP="https://image.tmdb.org/t/p/w1280";async function api(path){
  const sep=path.includes("?")?"&":"?";
- const response=await fetch(BASE+path+sep+"api_key="+encodeURIComponent(TMDB_API_KEY)+"&language="+(language==="si"?"si-LK":"en-US"));
+ const response=await fetch("https://filmzone-api.kchathu1425.workers.dev/3"+path+sep+"language="+(language==="si"?"si-LK":"en-US"));
  if(!response.ok)throw new Error("TMDB error: "+response.status);
  return response.json();
 }
