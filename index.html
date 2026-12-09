@@ -78,7 +78,38 @@ footer{margin-top:50px;background:var(--panel);text-align:center;padding:30px;co
  <p class="muted">Choose an image under 1 MB.</p><button onclick="saveProfile()">Save Profile</button> <button class="secondary" onclick="logout()">Logout</button><p id="profileMessage"></p>
 </div></div>
 <script>
-// Add your own TMDB API V3 key below. Do not publish/share it.
+let movies = [];
+let currentPage = 1;
+let currentMode = "popular";
+let currentQuery = "";
+let language = localStorage.getItem("fz-language") || "en";
+let profilePhoto = "";
+let selectedMovie = null;
+let heroMovie = null;
+
+const $ = id => document.getElementById(id);
+
+function saved(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function save(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}// Add your own TMDB API V3 key below. Do not publish/share it.
 const BASE="https://filmzone-api.kchathu1425.workers.dev/3",IMG="https://image.tmdb.org/t/p/w500",BACKDROP="https://image.tmdb.org/t/p/w1280";async function api(path){
  const sep=path.includes("?")?"&":"?";
  const response=await fetch("https://filmzone-api.kchathu1425.workers.dev/3"+path+sep+"language="+(language==="si"?"si-LK":"en-US"));
