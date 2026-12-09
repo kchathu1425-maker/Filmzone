@@ -3,341 +3,391 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FILMZONE V10</title>
+<title>FILMZONE</title>
 <style>
-:root{--bg:#100d18;--panel:#1d1729;--card:#281f38;--text:#fff;--muted:#b9adc9;--accent:#a855f7;--border:#40314f}
-body.light{--bg:#f4f0f8;--panel:#fff;--card:#fff;--text:#21152e;--muted:#71627f;--accent:#8738d3;--border:#ded3e9}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--accent);color:white;cursor:pointer}
-button:disabled{opacity:.4;cursor:not-allowed}a{color:var(--text)}
-header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border);padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{font-size:26px;font-weight:900;color:var(--accent);letter-spacing:2px}nav{display:flex;gap:5px;flex-wrap:wrap}nav button{background:transparent;color:var(--text)}
-.container{width:91%;max-width:1250px;margin:auto}.hero{margin:25px auto;min-height:310px;border-radius:17px;padding:30px;display:flex;align-items:center;background:linear-gradient(90deg,#100d18 10%,#100d18aa),url("https://placehold.co/1400x500/241c33/ffffff?text=FILMZONE");background-size:cover;background-position:center}
-.hero-content{max-width:550px}.hero h1{font-size:clamp(30px,5vw,50px);margin:10px 0}.hero p{color:#ddd;line-height:1.6}
-h2.section{font-size:23px;margin:32px 0 14px}.controls{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
-input,select,textarea{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:12px}#search{flex:1;min-width:180px}
-.movie-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}.movie{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
-.movie img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;cursor:pointer}.movie-info{padding:11px}.movie h3{font-size:15px;margin:0 0 8px}
-.movie small,.muted{color:var(--muted)}.actions{display:flex;gap:5px;margin-top:10px}.actions button{font-size:12px;padding:7px;flex:1}
-.secondary{background:#49345f}.heart{background:#81285e}#message{color:var(--muted);padding:12px 0}
-.modal{display:none;position:fixed;inset:0;z-index:50;background:#000d;overflow:auto;padding:18px}.modal-box{max-width:850px;margin:30px auto;background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:22px}
-.close{float:right;background:#49345f}.detail-top{display:flex;gap:20px;flex-wrap:wrap}.detail-top img{width:180px;max-width:40%;border-radius:10px;object-fit:cover}.detail-content{flex:1;min-width:200px}
-.profile-avatar{width:85px;height:85px;border-radius:50%;object-fit:cover;border:3px solid var(--accent)}#profilePanel{display:none;position:fixed;inset:0;z-index:60;background:#000d;padding:20px;overflow:auto}
-.profile-card{max-width:430px;margin:50px auto;background:var(--panel);padding:24px;border-radius:15px}.profile-card input{width:100%;margin:8px 0}
-.review,.archive-card{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:13px;margin:12px 0}.archive-card h3{margin:0 0 8px}
-.archive-card video{width:100%;max-height:350px;background:#000;margin-top:12px}.archive-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.link-button{display:inline-block;padding:10px 14px;background:var(--accent);color:white;text-decoration:none;border-radius:9px}.link-button.secondary-link{background:#49345f}
-.notice{border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--muted);line-height:1.5}
-footer{margin-top:50px;background:var(--panel);text-align:center;padding:30px;color:var(--muted)}.hidden{display:none!important}
-@media(max-width:600px){header{padding:12px 4%}nav{width:100%}.container{width:93%}.hero{padding:20px;min-height:250px}.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+:root{--bg:#090910;--panel:#171722;--text:#fff;--muted:#aaa;--accent:#a855f7;--line:#30303d}
+body.light{--bg:#f2f2f7;--panel:#fff;--text:#171722;--muted:#555;--line:#ddd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}
+header{position:sticky;top:0;z-index:5;background:var(--panel);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.logo{font-size:25px;font-weight:900;color:var(--accent)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,input,select{font:inherit}
+button{background:var(--accent);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+button.secondary{background:#383844}
+input,select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px}
+main{max-width:1200px;margin:auto;padding:22px}
+.hero{padding:35px 24px;background:linear-gradient(120deg,#271044,#101020);border-radius:16px;margin-bottom:25px}
+.hero h1{font-size:38px;margin:0 0 10px}
+.hero p{color:#ddd}
+.searchbar{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px}
+.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
+.movie:hover{transform:translateY(-4px)}
+.movie img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover;background:#222}
+.movie-info{padding:10px}
+.movie h3{font-size:14px;margin:0 0 7px}
+.muted{color:var(--muted);font-size:13px}
+section{margin:28px 0}
+h2{font-size:22px}
+#message{color:var(--muted);margin:15px 0}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;overflow:auto;padding:20px}
+.modal-box{max-width:750px;margin:30px auto;background:var(--panel);padding:22px;border-radius:14px}
+.modal-top{display:flex;justify-content:space-between;gap:10px}
+.detail-layout{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}
+.detail-layout img{width:155px;max-width:40%;border-radius:10px;object-fit:cover}
+.detail-text{flex:1;min-width:180px}
+.provider-group{margin:15px 0;padding:12px;background:var(--bg);border-radius:10px}
+.provider{display:inline-flex;align-items:center;gap:7px;margin:7px 10px 7px 0;color:var(--text);text-decoration:none}
+.provider img{width:35px;height:35px;border-radius:8px}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.archive-card{padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.archive-card video{width:100%;max-height:380px;background:#000}
+a{color:#c084fc}
+.notice{padding:12px;background:#342813;border-radius:8px;color:#ffe1a3;font-size:13px}
+footer{text-align:center;padding:30px;color:var(--muted)}
+@media(max-width:500px){.hero h1{font-size:29px}main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+
 <header>
- <div class="logo">FILMZONE</div>
- <nav>
-  <button onclick="goHome()">Home</button><button onclick="showFavourites()">♥ Favourites</button>
-  <button onclick="showContinue()">Continue</button><button onclick="openProfile()">Profile</button>
-  <button onclick="toggleTheme()">☀️</button><button onclick="toggleLanguage()">සිං / EN</button>
- </nav>
+  <div class="logo">🎬 FILMZONE</div>
+  <nav>
+    <button onclick="goHome()">Home</button>
+    <button class="secondary" onclick="showFavourites()">Favourites</button>
+    <button class="secondary" onclick="toggleTheme()">Theme</button>
+  </nav>
 </header>
-<main class="container">
-<section class="hero" id="hero"><div class="hero-content">
- <p>WELCOME TO FILMZONE</p><h1 id="heroTitle">Discover Your Next Movie</h1>
- <p id="heroOverview">Movies, trailers, free films and more.</p><button onclick="openHeroMovie()">Explore Movie</button>
-</div></section>
-<h2 class="section" id="sectionHeading">Popular Movies</h2>
-<div class="controls">
- <input id="search" placeholder="Search movies..." onkeydown="if(event.key==='Enter')searchMovies()">
- <button onclick="searchMovies()">Search</button>
- <select id="genreSelect" onchange="loadMovies()"><option value="">All Genres</option></select>
- <select id="sortSelect" onchange="loadMovies()">
-  <option value="popularity.desc">Popular</option><option value="vote_average.desc">Top Rated</option><option value="release_date.desc">Latest</option>
- </select>
-</div>
-<div id="message">Loading movies...</div><div class="movie-grid" id="movieGrid"></div>
-<div style="text-align:center;margin:25px"><button id="loadMore" onclick="loadMore()">Load More</button></div>
-<hr style="border-color:var(--border);margin:35px 0">
-<section id="freeSection">
- <h2 class="section">🎬 Free Legal Full-Length Movies</h2>
- <p class="muted">Search for full-length films (30+ minutes) listed with Public Domain or selected Creative Commons licences. Some Archive items do not provide runtime metadata, so they may not appear.</p>
- <div class="notice">Licence information is supplied by uploaders and may be inaccurate. Check the original item's rights information before watching, downloading, or sharing. Only use films you are legally allowed to access.</div>
- <div class="controls"><input id="freeSearch" placeholder="Search free movies..." onkeydown="if(event.key==='Enter')searchFreeMovies()"><button onclick="searchFreeMovies()">Search Free Movies</button></div>
- <div id="freeMessage" class="muted"></div><div id="freeResults"></div>
-</section>
-<section><h2 class="section">👤 My Profile</h2><div style="display:flex;align-items:center;gap:15px">
- <img id="smallAvatar" class="profile-avatar" src="./wolf.png" onerror="this.src='https://placehold.co/100x100/342044/ffffff?text=USER'">
- <div><h3 id="smallUsername">Guest User</h3><button onclick="openProfile()">Edit Profile</button></div>
-</div></section>
+
+<main>
+  <div class="hero">
+    <h1>WELCOME TO FILMZONE</h1>
+    <p>Discover movies, watch trailers and find legal streaming options.</p>
+    <button onclick="document.getElementById('search').focus()">Explore Movies</button>
+  </div>
+
+  <section>
+    <h2>🔎 Search Movies</h2>
+    <div class="searchbar">
+      <input id="search" placeholder="Search any movie..." onkeydown="if(event.key==='Enter')searchMovies()">
+      <button onclick="searchMovies()">Search</button>
+    </div>
+    <div id="message"></div>
+    <div class="grid" id="movies"></div>
+    <div style="text-align:center;margin:20px">
+      <button id="more" class="secondary" onclick="loadMore()" style="display:none">Load More</button>
+    </div>
+  </section>
+
+  <section id="archiveSection">
+    <h2>🎞️ Legal Movies</h2>
+    <p class="muted">Search Internet Archive for films listed with public-domain or Creative Commons licences. Always check the original item's rights.</p>
+    <div class="searchbar">
+      <input id="archiveSearch" placeholder="Search Archive movies...">
+      <button onclick="searchArchive()">Search Archive</button>
+    </div>
+    <div id="archiveResults"></div>
+  </section>
+
+  <section>
+    <h2>📤 My Uploads</h2>
+    <div class="archive-card">
+      <p>Public movie uploads are coming soon.</p>
+      <p class="muted">A secure shared video-storage service is needed before uploaded films can be seen by everyone.</p>
+    </div>
+  </section>
 </main>
-<footer><div class="logo">FILMZONE</div><p>Movies • Online Watch • Legal Downloads • Subtitles</p><p>Movie information provided by TMDB. Free movie listings from Internet Archive.</p></footer>
-<div class="modal" id="detailsModal"><div class="modal-box"><button class="close" onclick="closeDetails()">Close ✕</button><div id="detailsContent"></div></div></div>
-<div id="profilePanel"><div class="profile-card"><button class="close" onclick="closeProfile()">Close ✕</button><h2>My Profile</h2>
- <div style="text-align:center"><img id="avatar" class="profile-avatar" src="./wolf.png" onerror="this.src='https://placehold.co/100x100/342044/ffffff?text=USER'"></div>
- <label>Username</label><input id="profileName" placeholder="Enter username"><label>Profile Photo</label><input id="photoFile" type="file" accept="image/*">
- <p class="muted">Choose an image under 1 MB.</p><button onclick="saveProfile()">Save Profile</button> <button class="secondary" onclick="logout()">Logout</button><p id="profileMessage"></p>
-</div></div>
+
+<div class="modal" id="details">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 id="detailTitle">Movie Details</h2>
+      <button class="secondary" onclick="closeDetails()">✕ Close</button>
+    </div>
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<footer>FILMZONE © 2026 · Movie information provided by TMDB</footer>
+
 <script>
-let movies = [];
-let currentPage = 1;
-let currentMode = "popular";
-let currentQuery = "";
-let language = localStorage.getItem("fz-language") || "en";
-let profilePhoto = "";
-let selectedMovie = null;
-let heroMovie = null;
+const API="https://filmzone-api.kchathu1425.workers.dev/3";
+const IMG="https://image.tmdb.org/t/p/w500";
+const BACKDROP="https://image.tmdb.org/t/p/w1280";
 
-const $ = id => document.getElementById(id);
+let page=1;
+let currentQuery="";
+let mode="popular";
+let currentMovies=[];
+let selectedMovie=null;
 
-function saved(key) {
-  try {
-    return JSON.parse(localStorage.getItem(key) || "[]");
-  } catch (e) {
-    return [];
-  }
+const $=id=>document.getElementById(id);
+
+function saved(key){
+  try{return JSON.parse(localStorage.getItem(key)||"[]")}
+  catch(e){return []}
+}
+function save(key,value){
+  localStorage.setItem(key,JSON.stringify(value));
+}
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
 }
 
-function save(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+async function api(path){
+  const sep=path.includes("?")?"&":"?";
+  const response=await fetch(API+path+sep+"language=en-US");
+  if(!response.ok)throw new Error("Movie service error: "+response.status);
+  return response.json();
 }
 
-function safe(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
-}// Add your own TMDB API V3 key below. Do not publish/share it.
-const BASE="https://filmzone-api.kchathu1425.workers.dev/3",IMG="https://image.tmdb.org/t/p/w500",BACKDROP="https://image.tmdb.org/t/p/w1280";async function api(path){
- const sep=path.includes("?")?"&":"?";
- const response=await fetch("https://filmzone-api.kchathu1425.workers.dev/3"+path+sep+"language="+(language==="si"?"si-LK":"en-US"));
- if(!response.ok)throw new Error("TMDB error: "+response.status);
- return response.json();
+function goHome(){
+  $("search").value="";
+  currentQuery="";
+  mode="popular";
+  page=1;
+  loadMovies();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-async function loadMovies(append=false){
- if(!append){currentPage=1;movies=[]}
- $("message").textContent="Loading movies...";
- try{
-  let path;
-  if(currentMode==="search")path="/search/movie?query="+encodeURIComponent(currentQuery)+"&page="+currentPage;
-  else{
-   const genre=$("genreSelect").value,sort=$("sortSelect").value;
-   if(currentMode==="popular"&&!genre)path="/movie/popular?page="+currentPage;
-   else path="/discover/movie?sort_by="+encodeURIComponent(sort)+"&page="+currentPage+(genre?"&with_genres="+encodeURIComponent(genre):"");
-  }
-  const data=await api(path),results=data.results||[];
-  movies=append?[...movies,...results]:results;renderMovies();
-  $("message").textContent=results.length?"":"No movies found.";
-  $("loadMore").style.display=currentPage<(data.total_pages||1)?"inline-block":"none";
-  if(!append&&currentMode==="popular"&&results.length)setHero(results[0]);
- }catch(e){$("message").textContent=e.message}
-}
-function renderMovies(){
- const grid=$("movieGrid");grid.innerHTML="";
- movies.forEach(movie=>{
-  const card=document.createElement("article");card.className="movie";
-  const img=document.createElement("img");img.src=movie.poster_path?IMG+movie.poster_path:"https://placehold.co/300x450/241c33/ffffff?text=No+Poster";img.alt=movie.title||"Movie";img.loading="lazy";img.onclick=()=>openDetails(movie);
-  const info=document.createElement("div");info.className="movie-info";
-  const title=document.createElement("h3");title.textContent=movie.title||"Untitled";
-  const rating=document.createElement("small");rating.textContent="⭐ "+(movie.vote_average||"N/A")+" • "+(movie.release_date||"").slice(0,4);
-  const actions=document.createElement("div");actions.className="actions";
-  const details=document.createElement("button");details.textContent="Details";details.onclick=()=>openDetails(movie);
-  const fav=document.createElement("button");fav.className="heart";fav.textContent=saved("fz-favourites").some(x=>x.id===movie.id)?"♥":"♡";fav.onclick=()=>toggleFavourite(movie);
-  actions.append(details,fav);info.append(title,rating,actions);card.append(img,info);grid.append(card);
- });
-}
-function loadMore(){currentPage++;loadMovies(true)}
-function searchMovies(){const v=$("search").value.trim();if(!v){goHome();return}currentMode="search";currentQuery=v;$("sectionHeading").textContent="Search Results";loadMovies()}
-async function loadGenres(){try{const d=await api("/genre/movie/list");$("genreSelect").innerHTML='<option value="">All Genres</option>';d.genres.forEach(g=>{const o=document.createElement("option");o.value=g.id;o.textContent=g.name;$("genreSelect").append(o)})}catch(e){console.log(e)}}
-function setHero(m){heroMovie=m;$("heroTitle").textContent=m.title||"Featured Movie";$("heroOverview").textContent=m.overview||"Discover this movie.";if(m.backdrop_path)$("hero").style.backgroundImage=`linear-gradient(90deg,#100d18 10%,#100d18aa),url("${BACKDROP+m.backdrop_path}")`}
-function openHeroMovie(){if(heroMovie)openDetails(heroMovie)}
-async function openDetails(movie){
- selectedMovie=movie;addContinue(movie);$("detailsModal").style.display="block";$("detailsContent").innerHTML="<p>Loading details...</p>";
- let d=movie,trailer="";
- try{d=await api(`/movie/${movie.id}?append_to_response=videos`);const v=d.videos?.results?.find(x=>x.site==="YouTube"&&x.type==="Trailer");if(v)trailer="https://www.youtube.com/watch?v="+v.key}catch(e){console.log(e)}
- const poster=d.poster_path?IMG+d.poster_path:"https://placehold.co/300x450/241c33/ffffff?text=No+Poster",genres=(d.genres||[]).map(g=>g.name).join(", ");
- $("detailsContent").innerHTML=`<div class="detail-top"><img src="${poster}" alt="Movie poster"><div class="detail-content"><h2>${safe(d.title)}</h2><p class="muted">${safe(genres)}</p><p>⭐ ${d.vote_average||"N/A"} / 10</p><p>Release: ${safe(d.release_date||"Unknown")}</p><p>${safe(d.overview||"No description available.")}</p><button onclick="openTrailer('${trailer}')" ${trailer?"":"disabled"}>▶ Trailer</button> <button class="secondary" onclick="searchSubtitles()">English Subtitles</button> <button class="secondary" onclick="searchFreeMovies('${safe(d.title)}')">Find Free Version</button> <button class="heart" onclick="toggleFavourite(selectedMovie)">♥ Favourite</button></div></div><hr style="border-color:var(--border);margin:22px 0"><h3>Your Review</h3><select id="reviewRating"><option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option><option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option><option value="1">⭐ 1</option></select><textarea id="reviewText" placeholder="Write your review..." style="width:100%;margin:10px 0"></textarea><button onclick="saveReview(${d.id})">Save Review</button><div id="reviewList"></div>`;
- showReviews(d.id);
-}
-function closeDetails(){$("detailsModal").style.display="none"}
-function openTrailer(url){if(url)window.open(url,"_blank","noopener")}
-function toggleFavourite(m){if(!m)return;let a=saved("fz-favourites"),has=a.some(x=>x.id===m.id);a=has?a.filter(x=>x.id!==m.id):[m,...a];save("fz-favourites",a);if(currentMode==="favourites")showFavourites();else renderMovies()}
-function showFavourites(){currentMode="favourites";movies=saved("fz-favourites");$("sectionHeading").textContent="My Favourite Movies";$("message").textContent=movies.length?"":"No favourites yet.";$("loadMore").style.display="none";renderMovies()}
-function addContinue(m){if(!m)return;let a=saved("fz-continue");save("fz-continue",[m,...a.filter(x=>x.id!==m.id)].slice(0,20))}
-function showContinue(){currentMode="continue";movies=saved("fz-continue");$("sectionHeading").textContent="Continue Watching";$("message").textContent=movies.length?"":"No movies here yet.";$("loadMore").style.display="none";renderMovies()}
-function saveReview(id){const t=$("reviewText").value.trim();if(!t){alert("Write a review first.");return}let a=saved("fz-reviews");a.push({movieId:id,rating:$("reviewRating").value,text:t,date:new Date().toLocaleDateString()});save("fz-reviews",a);$("reviewText").value="";showReviews(id)}
-function showReviews(id){const box=$("reviewList");if(!box)return;box.innerHTML="<h3>Reviews</h3>";const a=saved("fz-reviews").filter(x=>x.movieId===id);if(!a.length){box.innerHTML+="<p class='muted'>No reviews yet.</p>";return}a.forEach(r=>{const d=document.createElement("div");d.className="review";const s=document.createElement("strong");s.textContent="⭐ "+r.rating+"/5";const p=document.createElement("p");p.textContent=r.text;const small=document.createElement("small");small.textContent=r.date;d.append(s,p,small);box.append(d)})}
 
-// INTERNET ARCHIVE: separate in-page playback and download actions.
-// Rights are uploader-supplied; always verify the original item page.
-function acceptedLicence(url){
- const v=String(url||"").toLowerCase();
- return v.includes("creativecommons.org/publicdomain/") ||
-  v.includes("creativecommons.org/licenses/zero/") ||
-  /creativecommons\.org\/licenses\/by(?:-sa)?\/\d/.test(v);
-}
-function archiveFileURL(id,name){
- return "https://archive.org/download/"+encodeURIComponent(id)+"/"+
-  name.split("/").map(encodeURIComponent).join("/");
-}
-function formatDuration(seconds){
- const n=Math.round(Number(seconds)||0);
- if(!n)return "Duration unknown";
- const h=Math.floor(n/3600),m=Math.floor((n%3600)/60);
- return h?`${h}h ${m}m`:`${m} minutes`;
-}
-function makeArchiveCard(item){
- const card=document.createElement("article");
- card.className="archive-card";
-
- const h=document.createElement("h3");
- h.textContent=item.title;
-
- const year=document.createElement("p");
- year.className="muted";
- year.textContent="Year: "+(item.year||"Unknown")+" • Runtime: "+formatDuration(item.duration);
-
- const lic=document.createElement("p");
- lic.className="muted";
- lic.textContent="Uploader-listed licence: "+item.licence;
-
- const notice=document.createElement("p");
- notice.className="notice";
- notice.textContent="Before downloading, open the original item page and verify that the licence really permits downloading and redistribution.";
-
- const video=document.createElement("video");
- video.controls=true;
- video.preload="metadata";
- video.playsInline=true;
- video.src=item.video;
-
- const status=document.createElement("p");
- status.className="muted";
- status.textContent="Check the original item's rights before using this film.";
-
- const actions=document.createElement("div");
- actions.className="archive-actions";
-
- const watch=document.createElement("button");
- watch.textContent="▶ Watch Full Film";
- watch.onclick=async()=>{
-  video.scrollIntoView({behavior:"smooth",block:"center"});
+async function loadMovies(){
+  $("message").textContent="Loading movies...";
+  $("movies").innerHTML="";
+  $("more").style.display="none";
   try{
-   await video.play();
-   status.textContent="Playing: "+formatDuration(item.duration);
+    const data=await api("/movie/popular?page="+page);
+    currentMovies=data.results||[];
+    renderMovies(currentMovies);
+    $("message").textContent="Popular movies";
+    $("more").style.display=data.page<data.total_pages?"inline-block":"none";
   }catch(e){
-   status.textContent="Playback is unavailable. Check the original Archive page.";
+    $("message").textContent="Could not load movies. Please try again.";
   }
- };
-
- const page=document.createElement("a");
- page.className="link-button secondary-link";
- page.href=item.page;
- page.target="_blank";
- page.rel="noopener";
- page.textContent="Check Original Licence";
-
- const confirm=document.createElement("label");
- confirm.style.display="block";
- confirm.style.marginTop="14px";
- confirm.style.color="var(--muted)";
- const check=document.createElement("input");
- check.type="checkbox";
- check.style.marginRight="8px";
- const confirmText=document.createTextNode(
-  "I checked the original page and confirmed downloading is permitted."
- );
- confirm.append(check,confirmText);
-
- const download=document.createElement("a");
- download.className="link-button";
- download.href=item.video+"?download=1";
- download.target="_blank";
- download.rel="noopener";
- download.textContent="⬇ Download Full Film";
- download.style.display="none";
-
- check.addEventListener("change",()=>{
-  download.style.display=check.checked?"inline-block":"none";
- });
-
- actions.append(watch,page);
- card.append(h,year,lic,notice,video,status,actions,confirm,download);
-
- return card;
 }
-async function searchFreeMovies(prefill=""){
- if(prefill)$("freeSearch").value=prefill;
- const term=$("freeSearch").value.trim();
- if(!term){$("freeMessage").textContent="Enter a movie title first.";return}
- $("freeResults").innerHTML="";$("freeMessage").textContent="Searching Internet Archive...";
- try{
-  const words=term.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(Boolean).slice(0,5);
-  if(!words.length)throw new Error("Please enter an English movie title or keyword.");
-  // OR is intentionally used so a multi-word title does not return zero results just because one word is absent.
-  const titleQuery=words.map(w=>"title:"+w).join(" OR ");
-  const q="mediatype:movies AND ("+titleQuery+")";
-  const params=new URLSearchParams();params.set("q",q);
-  ["identifier","title","year","licenseurl"].forEach(x=>params.append("fl[]",x));
-  params.set("rows","50");params.set("page","1");params.set("sort[]","downloads desc");params.set("output","json");
-  const response=await fetch("https://archive.org/advancedsearch.php?"+params.toString());
-  if(!response.ok)throw new Error("Internet Archive search is temporarily unavailable.");
-  const data=await response.json(),docs=data.response?.docs||[];
-  if(!docs.length){$("freeMessage").textContent="No matching films found. Try one shorter keyword, for example: Chaplin.";return}
-  $("freeMessage").textContent="Checking licence information and looking for full-length video files (30 minutes or longer)...";
-  const checked=await Promise.all(docs.map(async item=>{
-   try{
-    const r=await fetch("https://archive.org/metadata/"+encodeURIComponent(item.identifier));
-    if(!r.ok)return null;
-    const meta=await r.json(),lic=meta.metadata?.licenseurl||item.licenseurl||"";
-    if(!acceptedLicence(lic))return null;
-    const files=(meta.files||[]).filter(f=>{
-     const n=String(f.name||"").toLowerCase();
-     const badName=/(sample|preview|trailer|teaser|thumb|thumbnail|poster|screenshot|_small|_mobile)/i.test(n);
-     const duration=parseFloat(f.length)||0;
-     return /\.(mp4|webm|ogv|ogg|m4v)$/.test(n) && !badName &&
-      String(f.private||"").toLowerCase()!=="true" &&
-      String(f.source||"").toLowerCase()!=="metadata" && duration>=1800;
-    });
-    if(!files.length)return null;
-    // Choose the longest full-length video, then prefer MP4 when runtimes match.
-    files.sort((a,b)=>{
-     const da=parseFloat(b.length)||0, db=parseFloat(a.length)||0;
-     if(da!==db)return da-db;
-     const score=f=>/\.mp4$/i.test(f.name)?0:/\.webm$/i.test(f.name)?1:2;
-     return score(a)-score(b);
-    });
-    const f=files[0],duration=parseFloat(f.length)||0;
-    return {id:item.identifier,title:meta.metadata?.title||item.title||item.identifier,
-     year:meta.metadata?.year||item.year||"",licence:lic,file:f.name,duration,
-     page:"https://archive.org/details/"+encodeURIComponent(item.identifier),
-     video:archiveFileURL(item.identifier,f.name)};
-   }catch(e){return null}
-  }));
-  const results=checked.filter(Boolean);
-  if(!results.length){
-   $("freeMessage").textContent="No matching full-length films (30 minutes or longer) with a listed Public Domain / CC BY / CC BY-SA licence were found. Try another keyword. Short previews and trailers are excluded.";
-   return;
+
+async function searchMovies(){
+  const q=$("search").value.trim();
+  if(!q){goHome();return}
+  currentQuery=q;
+  mode="search";
+  page=1;
+  await runSearch();
+}
+
+async function runSearch(){
+  $("message").textContent="Searching movies...";
+  $("movies").innerHTML="";
+  $("more").style.display="none";
+  try{
+    const data=await api("/search/movie?query="+encodeURIComponent(currentQuery)+"&page="+page+"&include_adult=false");
+    currentMovies=data.results||[];
+    renderMovies(currentMovies);
+    $("message").textContent=data.total_results+" results found";
+    $("more").style.display=data.page<data.total_pages?"inline-block":"none";
+  }catch(e){
+    $("message").textContent="Search failed. Please try again.";
   }
-  $("freeMessage").textContent=results.length+" possible full-length film(s) found. Short previews and trailers are filtered out. Licence details are uploader-supplied; verify them on each original page.";
-  results.forEach(item=>$ ("freeResults").append(makeArchiveCard(item)));
- }catch(e){$("freeMessage").textContent=e.message||"Could not load free movies. Check your internet connection and try again.";console.error(e)}
 }
-function searchSubtitles(){const title=selectedMovie?.title||$("search").value.trim();if(!title){alert("Open a movie first or enter a title.");return}window.open("https://www.opensubtitles.com/en/search-all/q-"+encodeURIComponent(title+" English subtitles"),"_blank","noopener")}
-function openProfile(){$("profilePanel").style.display="block";$("profileName").value=localStorage.getItem("filmzone-name")||"";updateProfile()}
-function closeProfile(){$("profilePanel").style.display="none"}
-$("photoFile").addEventListener("change",function(){const f=this.files[0];if(!f)return;if(!f.type.startsWith("image/")){$("profileMessage").textContent="Choose an image file.";return}if(f.size>1024*1024){$("profileMessage").textContent="Image must be under 1 MB.";return}const r=new FileReader();r.onload=()=>{profilePhoto=r.result;$("avatar").src=profilePhoto};r.readAsDataURL(f)});
-function saveProfile(){const n=$("profileName").value.trim();if(!n){$("profileMessage").textContent="Enter a username.";return}localStorage.setItem("filmzone-name",n);if(profilePhoto)localStorage.setItem("filmzone-photo",profilePhoto);updateProfile();$("profileMessage").textContent="Profile saved!"}
-function updateProfile(){const n=localStorage.getItem("filmzone-name")||"Guest User",p=localStorage.getItem("filmzone-photo")||"./wolf.png";$("smallUsername").textContent=n;$("smallAvatar").src=p;$("avatar").src=p}
-function logout(){localStorage.removeItem("filmzone-name");localStorage.removeItem("filmzone-photo");profilePhoto="";updateProfile();$("profileName").value="";$("profileMessage").textContent="Logged out."}
-function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("fz-theme",document.body.classList.contains("light")?"light":"dark")}
+
+function loadMore(){
+  page++;
+  if(mode==="search")runSearch();
+  else loadMorePopular();
+}
+async function loadMorePopular(){
+  try{
+    const data=await api("/movie/popular?page="+page);
+    renderMovies(data.results||[],true);
+    $("more").style.display=data.page<data.total_pages?"inline-block":"none";
+  }catch(e){$("message").textContent="Could not load more movies."}
+}
+
+function renderMovies(list,append=false){
+  if(!append)$("movies").innerHTML="";
+  list.forEach(movie=>{
+    const card=document.createElement("article");
+    card.className="movie";
+    const img=document.createElement("img");
+    img.loading="lazy";
+    img.src=movie.poster_path?IMG+movie.poster_path:"https://placehold.co/300x450/222/fff?text=No+Poster";
+    img.alt=movie.title||"Movie poster";
+    const info=document.createElement("div");
+    info.className="movie-info";
+    const title=document.createElement("h3");
+    title.textContent=movie.title||"Unknown title";
+    const year=document.createElement("div");
+    year.className="muted";
+    year.textContent=(movie.release_date||"").slice(0,4)+" · ⭐ "+(movie.vote_average||"N/A");
+    info.append(title,year);
+    card.append(img,info);
+    card.onclick=()=>openDetails(movie);
+    $("movies").append(card);
+  });
+}
+
+async function openDetails(movie){
+  selectedMovie=movie;
+  $("details").style.display="block";
+  $("detailTitle").textContent=movie.title||"Movie Details";
+  $("detailContent").innerHTML="<p>Loading movie details...</p>";
+
+  try{
+    const d=await api("/movie/"+movie.id+"?append_to_response=videos");
+    selectedMovie=d;
+    const trailer=(d.videos?.results||[]).find(v=>v.site==="YouTube"&&(v.type==="Trailer"||v.type==="Teaser"));
+    const isFav=saved("fz-favourites").some(x=>x.id===d.id);
+
+    $("detailContent").innerHTML=`
+      <div class="detail-layout">
+        <img src="${d.poster_path?IMG+d.poster_path:"https://placehold.co/300x450/222/fff?text=No+Poster"}" alt="Poster">
+        <div class="detail-text">
+          <h2>${safe(d.title)}</h2>
+          <p class="muted">${safe(d.release_date||"Release date unknown")} · ⭐ ${d.vote_average||"N/A"}</p>
+          <p>${safe((d.genres||[]).map(g=>g.name).join(", "))}</p>
+          <p>${safe(d.overview||"No description available.")}</p>
+        </div>
+      </div>
+      <div class="action-row">
+        ${trailer?`<a class="provider" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}"><button>▶ Watch Trailer</button></a>`:""}
+        <button class="secondary" onclick="toggleFavourite()"> ${isFav?"★ Remove Favourite":"☆ Add Favourite"} </button>
+      </div>
+      <h3>📺 Watch Online in Sri Lanka</h3>
+      <div id="providerBox"><p class="muted">Checking available services...</p></div>
+      <p class="muted">Provider availability is supplied by TMDB. You may need an account or payment with the provider.</p>
+    `;
+    loadProviders(d.id);
+  }catch(e){
+    $("detailContent").innerHTML="<p>Could not load movie details. Please try again.</p>";
+  }
+}
+
+async function loadProviders(id){
+  const box=$("providerBox");
+  try{
+    const data=await api("/movie/"+id+"/watch/providers");
+    const region=data.results?.LK;
+    if(!region){
+      box.innerHTML="<p class='muted'>No streaming provider information is currently listed for Sri Lanka.</p>";
+      return;
+    }
+
+    const groups=[
+      ["Subscription",region.flatrate||[]],
+      ["Free / Ad-supported",region.free||[]],
+      ["Rent",region.rent||[]],
+      ["Buy",region.buy||[]]
+    ];
+
+    let html="";
+    groups.forEach(([label,items])=>{
+      if(!items.length)return;
+      html+=`<div class="provider-group"><strong>${label}</strong><br>`;
+      items.forEach(p=>{
+        const logo=p.logo_path?"https://image.tmdb.org/t/p/w92"+p.logo_path:"";
+        html+=`<span class="provider">${logo?`<img src="${logo}" alt="">`:""}${safe(p.provider_name)}</span>`;
+      });
+      html+="</div>";
+    });
+
+    if(!html)html="<p class='muted'>No provider options listed.</p>";
+    if(region.link)html+=`<p><a href="${safe(region.link)}" target="_blank" rel="noopener">Open official viewing options ↗</a></p>`;
+    box.innerHTML=html;
+  }catch(e){
+    box.innerHTML="<p class='muted'>Could not check streaming providers right now.</p>";
+  }
+}
+
+function toggleFavourite(){
+  if(!selectedMovie)return;
+  let fav=saved("fz-favourites");
+  const exists=fav.some(x=>x.id===selectedMovie.id);
+  fav=exists?fav.filter(x=>x.id!==selectedMovie.id):[...fav,selectedMovie];
+  save("fz-favourites",fav);
+  openDetails(selectedMovie);
+}
+
+function showFavourites(){
+  const fav=saved("fz-favourites");
+  $("message").textContent="Your Favourite Movies";
+  $("movies").innerHTML="";
+  $("more").style.display="none";
+  if(!fav.length){
+    $("message").textContent="No favourites saved yet.";
+    return;
+  }
+  renderMovies(fav);
+  window.scrollTo({top:300,behavior:"smooth"});
+}
+
+function closeDetails(){
+  $("details").style.display="none";
+}
+$("details").addEventListener("click",e=>{
+  if(e.target===$("details"))closeDetails();
+});
+
+function toggleTheme(){
+  document.body.classList.toggle("light");
+  localStorage.setItem("fz-theme",document.body.classList.contains("light")?"light":"dark");
+}
 if(localStorage.getItem("fz-theme")==="light")document.body.classList.add("light");
-function toggleLanguage(){language=language==="en"?"si":"en";localStorage.setItem("fz-language",language);$("search").placeholder=language==="si"?"චිත්‍රපට සොයන්න...":"Search movies...";$("sectionHeading").textContent=language==="si"?"ජනප්‍රිය චිත්‍රපට":"Popular Movies";currentMode="popular";loadGenres();loadMovies()}
-function goHome(){currentMode="popular";currentQuery="";$("search").value="";$("sectionHeading").textContent="Popular Movies";$("genreSelect").value="";loadMovies()}
-async function start(){updateProfile();await loadGenres();await loadMovies()}
-start();
+
+/* Internet Archive search.
+   An uploader-listed licence is not proof of copyright permission.
+   Always inspect the original item page before watching or downloading. */
+async function searchArchive(){
+  const q=$("archiveSearch").value.trim();
+  if(!q)return;
+  const box=$("archiveResults");
+  box.innerHTML="<p>Searching Internet Archive...</p>";
+
+  try{
+    const params=new URLSearchParams({
+      q:'mediatype:movies AND title:('+q.split(/\s+/).map(w=>'"'+w.replace(/"/g,"")+'"').join(" AND ")+')',
+      fl:"identifier,title,year,licenseurl",
+      rows:"25",
+      page:"1",
+      output:"json"
+    });
+    const response=await fetch("https://archive.org/advancedsearch.php?"+params);
+    const data=await response.json();
+    const docs=data.response?.docs||[];
+    box.innerHTML="";
+
+    if(!docs.length){
+      box.innerHTML="<p class='muted'>No matching Archive items found.</p>";
+      return;
+    }
+
+    for(const item of docs){
+      const card=document.createElement("article");
+      card.className="archive-card";
+      const title=document.createElement("h3");
+      title.textContent=item.title||item.identifier;
+      const year=document.createElement("p");
+      year.className="muted";
+      year.textContent="Year: "+(item.year||"Unknown");
+      const licence=document.createElement("p");
+      licence.className="muted";
+      licence.textContent="Uploader-listed licence: "+(item.licenseurl||"Not specified");
+      const pageLink=document.createElement("a");
+      pageLink.href="https://archive.org/details/"+encodeURIComponent(item.identifier);
+      pageLink.target="_blank";
+      pageLink.rel="noopener";
+      pageLink.textContent="Check original item and licence ↗";
+      card.append(title,year,licence,pageLink);
+      box.append(card);
+    }
+  }catch(e){
+    box.innerHTML="<p class='muted'>Archive search is unavailable. Try again later.</p>";
+  }
+}
+
+loadMovies();
 </script>
 </body>
 </html>
