@@ -189,27 +189,83 @@ function formatDuration(seconds){
  return h?`${h}h ${m}m`:`${m} minutes`;
 }
 function makeArchiveCard(item){
- const card=document.createElement("article");card.className="archive-card";
- const h=document.createElement("h3");h.textContent=item.title;
- const year=document.createElement("p");year.className="muted";year.textContent="Year: "+(item.year||"Unknown")+" • Runtime: "+formatDuration(item.duration);
- const lic=document.createElement("p");lic.className="muted";lic.textContent="Uploader-listed licence: "+item.licence;
- const video=document.createElement("video");video.controls=true;video.preload="metadata";video.playsInline=true;
+ const card=document.createElement("article");
+ card.className="archive-card";
+
+ const h=document.createElement("h3");
+ h.textContent=item.title;
+
+ const year=document.createElement("p");
+ year.className="muted";
+ year.textContent="Year: "+(item.year||"Unknown")+" • Runtime: "+formatDuration(item.duration);
+
+ const lic=document.createElement("p");
+ lic.className="muted";
+ lic.textContent="Uploader-listed licence: "+item.licence;
+
+ const notice=document.createElement("p");
+ notice.className="notice";
+ notice.textContent="Before downloading, open the original item page and verify that the licence really permits downloading and redistribution.";
+
+ const video=document.createElement("video");
+ video.controls=true;
+ video.preload="metadata";
+ video.playsInline=true;
  video.src=item.video;
- const status=document.createElement("p");status.className="muted";status.textContent="Full-length candidate selected. Playback depends on the Archive file being available.";
- const actions=document.createElement("div");actions.className="archive-actions";
- const watch=document.createElement("button");watch.textContent="▶ Watch Full Film";
+
+ const status=document.createElement("p");
+ status.className="muted";
+ status.textContent="Check the original item's rights before using this film.";
+
+ const actions=document.createElement("div");
+ actions.className="archive-actions";
+
+ const watch=document.createElement("button");
+ watch.textContent="▶ Watch Full Film";
  watch.onclick=async()=>{
   video.scrollIntoView({behavior:"smooth",block:"center"});
-  try{await video.play();status.textContent="Playing: "+formatDuration(item.duration)}
-  catch(e){status.textContent="This full video file cannot play here. Open the original Archive item page to check its playback options.";}
+  try{
+   await video.play();
+   status.textContent="Playing: "+formatDuration(item.duration);
+  }catch(e){
+   status.textContent="Playback is unavailable. Check the original Archive page.";
+  }
  };
- const download=document.createElement("a");download.className="link-button";
- download.href=item.video+"?download=1";download.target="_blank";download.rel="noopener";
+
+ const page=document.createElement("a");
+ page.className="link-button secondary-link";
+ page.href=item.page;
+ page.target="_blank";
+ page.rel="noopener";
+ page.textContent="Check Original Licence";
+
+ const confirm=document.createElement("label");
+ confirm.style.display="block";
+ confirm.style.marginTop="14px";
+ confirm.style.color="var(--muted)";
+ const check=document.createElement("input");
+ check.type="checkbox";
+ check.style.marginRight="8px";
+ const confirmText=document.createTextNode(
+  "I checked the original page and confirmed downloading is permitted."
+ );
+ confirm.append(check,confirmText);
+
+ const download=document.createElement("a");
+ download.className="link-button";
+ download.href=item.video+"?download=1";
+ download.target="_blank";
+ download.rel="noopener";
  download.textContent="⬇ Download Full Film";
- const page=document.createElement("a");page.className="link-button secondary-link";
- page.href=item.page;page.target="_blank";page.rel="noopener";page.textContent="Open Original Page";
- actions.append(watch,download,page);
- card.append(h,year,lic,video,status,actions);
+ download.style.display="none";
+
+ check.addEventListener("change",()=>{
+  download.style.display=check.checked?"inline-block":"none";
+ });
+
+ actions.append(watch,page);
+ card.append(h,year,lic,notice,video,status,actions,confirm,download);
+
  return card;
 }
 async function searchFreeMovies(prefill=""){
