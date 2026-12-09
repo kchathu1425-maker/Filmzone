@@ -252,7 +252,7 @@ async function openDetails(movie){
         </div>
       </div>
       <div class="action-row">
-        ${trailer?`<a class="provider" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}"><button>▶ Watch Trailer</button></a>`:""}
+      ${trailer?`<button onclick="window.open('https://www.youtube.com/watch?v=${encodeURIComponent(trailer.key)}','_blank')">▶ Watch Trailer</button>`:""}  ""}
         <button class="secondary" onclick="toggleFavourite()"> ${isFav?"★ Remove Favourite":"☆ Add Favourite"} </button>
       </div>
       <h3>📺 Watch Online in Sri Lanka</h3>
