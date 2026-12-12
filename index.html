@@ -315,6 +315,16 @@ function startWorldQuiz(){
  worldQuizList=[...worldQuestions].sort(()=>Math.random()-.5).slice(0,5);
  worldQuizIndex=0;worldQuizScore=0;showWorldQuestion();
 }
+const worldQuestionSI = {
+ "🌍 What is one way people can build understanding across cultures?":"🌍 විවිධ සංස්කෘතීන් අතර අවබෝධය ගොඩනඟා ගැනීමට මිනිසුන්ට කළ හැකි එක් දෙයක් කුමක්ද?",
+ "🇱🇰 Which country is known as the Pearl of the Indian Ocean?":"🇱🇰 ඉන්දියන් සාගරයේ මුතු ඇටය ලෙස හැඳින්වෙන රට කුමක්ද?",
+ "🌐 What does the word 'multilingual' mean?":"🌐 'බහුභාෂා' යන්නෙන් අදහස් කරන්නේ කුමක්ද?",
+ "🤝 Which action helps create a welcoming community?":"🤝 පිළිගැනීමේ හැඟීමක් ඇති ප්‍රජාවක් ගොඩනැඟීමට උපකාරී වන ක්‍රියාව කුමක්ද?",
+ "🌊 Which is the largest ocean on Earth?":"🌊 පෘථිවියේ විශාලතම සාගරය කුමක්ද?",
+ "🌱 Which everyday action can help the environment?":"🌱 පරිසරයට උපකාරී විය හැකි දෛනික ක්‍රියාව කුමක්ද?",
+ "🇯🇵 Which country has Tokyo as its capital?":"🇯🇵 ටෝකියෝ අගනුවර වන රට කුමක්ද?",
+ "💡 What is a good way to share knowledge?":"💡 දැනුම බෙදාගැනීමට හොඳ ක්‍රමයක් කුමක්ද?"
+};
 const worldAnswerSI = {
  "Listen and learn from one another":"එකිනෙකාට සවන් දී ඉගෙනගැනීම",
  "Assume everyone is the same":"සියලුදෙනා එක සමානයි කියා සිතීම",
