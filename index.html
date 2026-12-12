@@ -3,465 +3,279 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FILMZONE</title>
+<meta name="theme-color" content="#10132b">
+<title>ONE WORLD | Together We Grow</title>
+<meta name="description" content="A global community for happiness, knowledge, creativity and kindness.">
 <style>
-:root{--bg:#090910;--panel:#171722;--text:#fff;--muted:#aaa;--accent:#a855f7;--line:#30303d}
-body.light{--bg:#f2f2f7;--panel:#fff;--text:#171722;--muted:#555;--line:#ddd}
+:root{
+ --bg:#0b1022;--panel:#151d38;--panel2:#1b2545;
+ --text:#f4f5ff;--muted:#aab3d0;--purple:#9875ff;
+ --blue:#51c9ef;--border:#293557;--green:#65e6b1;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:5;background:var(--panel);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.logo{font-size:25px;font-weight:900;color:var(--accent)}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-button,input{font:inherit}
-button{background:var(--accent);color:white;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
-button.secondary{background:#383844}
-input{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px}
-main{max-width:1200px;margin:auto;padding:22px}
-.hero{padding:35px 24px;background:linear-gradient(120deg,#271044,#101020);border-radius:16px;margin-bottom:25px}
-.hero h1{font-size:38px;margin:0 0 10px}
-.hero p{color:#ddd}
-.searchbar{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
-.searchbar input{flex:1;min-width:180px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:16px}
-.movie{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
-.movie:hover{transform:translateY(-4px)}
-.movie img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover;background:#222}
-.movie-info{padding:10px}
-.movie h3{font-size:14px;margin:0 0 7px}
-.muted{color:var(--muted);font-size:13px}
-section{margin:28px 0}
-#message{color:var(--muted);margin:15px 0}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;overflow:auto;padding:20px}
-.modal-box{max-width:800px;margin:30px auto;background:var(--panel);padding:22px;border-radius:14px}
-.modal-top{display:flex;justify-content:space-between;gap:10px}
-.detail-layout{display:flex;gap:18px;flex-wrap:wrap;margin:18px 0}
-.detail-layout img{width:155px;max-width:40%;border-radius:10px;object-fit:cover}
-.detail-text{flex:1;min-width:180px}
-.provider-group,.archive-card{margin:15px 0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
-.provider{display:inline-flex;align-items:center;gap:7px;margin:7px 10px 7px 0;color:var(--text)}
-.provider img{width:35px;height:35px;border-radius:8px}
-.action-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.archive-card video{width:100%;max-height:450px;background:#000;margin-top:12px}
-.notice{padding:12px;background:#342813;border-radius:8px;color:#ffe1a3;font-size:13px}
-a{color:#c084fc}
-footer{text-align:center;padding:30px;color:var(--muted)}
-@media(max-width:500px){.hero h1{font-size:29px}main{padding:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit}
+header{position:sticky;top:0;z-index:10;background:#0b1022ed;
+ border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:14px 20px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:24px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{font-size:13px;color:var(--muted)}
+nav a:hover{color:white}
+.menu{display:none}
+.hero{max-width:1150px;margin:35px auto;padding:65px 25px;
+ background:radial-gradient(circle at 80% 20%,#6344a7 0%,transparent 35%),
+ linear-gradient(120deg,#17264a,#282052);
+ border:1px solid #41406f;border-radius:25px;overflow:hidden}
+.hero small{color:#b9b0ff;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.1;
+ max-width:700px;margin:17px 0}
+.hero h1 span{color:#b39cff}
+.hero p{max-width:570px;color:#d1d7ee;font-size:17px}
+.btn{display:inline-block;padding:12px 21px;border-radius:12px;
+ background:linear-gradient(100deg,#8c6bff,#4ebee9);
+ color:white;font-weight:bold;border:0;margin-top:12px}
+.btn:hover{filter:brightness(1.12)}
+.wrap{max-width:1150px;margin:auto;padding:15px 20px 60px}
+.heading{margin:35px 0 18px}
+.heading h2{font-size:27px;margin:0}
+.heading p{color:var(--muted);margin:5px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.card{background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:23px;min-width:0}
+.card:hover{border-color:#7564c7}
+.icon{font-size:30px}
+.card h3{font-size:20px;margin:9px 0}
+.card p{color:var(--muted)}
+.tag{display:inline-block;font-size:11px;color:#c5b6ff;
+ background:#342a5b;padding:5px 10px;border-radius:30px}
+.quote{font-size:23px;line-height:1.5;font-weight:bold}
+.fact{border-left:3px solid var(--blue);padding-left:15px}
+.options{display:grid;gap:9px;margin-top:15px}
+.option{background:var(--panel2);border:1px solid var(--border);
+ color:white;padding:12px;text-align:left;border-radius:10px}
+.option:hover{border-color:var(--purple)}
+.result{margin-top:13px;padding:13px;border-radius:10px;
+ background:#202d47;color:var(--green);display:none}
+.mission{background:linear-gradient(120deg,#192c3c,#25204a)}
+.game-number{font-size:38px;letter-spacing:8px;text-align:center;
+ color:#b9a5ff;font-weight:bold;margin:15px}
+input,textarea{width:100%;padding:13px;border-radius:10px;
+ border:1px solid var(--border);background:#0d1530;
+ color:white;font:inherit;margin-top:10px}
+textarea{resize:vertical}
+footer{border-top:1px solid var(--border);text-align:center;
+ padding:30px 15px;color:var(--muted)}
+footer strong{color:white}
+@media(max-width:700px){
+ .nav{flex-wrap:wrap}
+ nav{width:100%;gap:13px}
+ nav a{font-size:12px}
+ .hero{margin:15px 12px;padding:40px 22px}
+ .grid{grid-template-columns:1fr}
+ .wrap{padding:10px 13px 45px}
+ .quote{font-size:20px}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">🎬 FILMZONE</div>
-<nav>
-<button onclick="goHome()">Home</button>
-<button class="secondary" onclick="showFavourites()">Favourites</button>
-<button class="secondary" onclick="toggleTheme()">Theme</button>
-</nav>
+ <div class="nav">
+  <a href="#" class="logo">ONE <span>WORLD</span> 🌍</a>
+  <nav>
+   <a href="#home">Home</a>
+   <a href="#happiness">Happiness</a>
+   <a href="#knowledge">Knowledge</a>
+   <a href="#quiz">Quiz</a>
+   <a href="#games">Games</a>
+   <a href="#community">Community</a>
+  </nav>
+ </div>
 </header>
 
-<main>
-<div class="hero">
-<h1>FILMZONE</h1>
-<p>Discover movies. Find full-length films. Watch legally.</p>
-<button onclick="document.getElementById('search').focus()">Explore Movies</button>
-</div>
-
-<section>
-<h2>🔎 Search All Movies</h2>
-<div class="searchbar">
-<input id="search" placeholder="Search any movie..." onkeydown="if(event.key==='Enter')searchMovies()">
-<button onclick="searchMovies()">Search</button>
-</div>
-<div id="message"></div>
-<div class="grid" id="movies"></div>
-<div style="text-align:center;margin:20px">
-<button id="more" class="secondary" onclick="loadMore()" style="display:none">Load More</button>
-</div>
+<section class="hero" id="home">
+ <small>ONE PLANET · ONE COMMUNITY · ONE FUTURE</small>
+ <h1>A Better World <span>Starts With Us.</span></h1>
+ <p>
+  Discover something new. Share a little kindness.
+  Challenge your mind. Connect with people around the world.
+ </p>
+ <a class="btn" href="#daily">Explore Today's World →</a>
 </section>
 
-<section>
-<h2>🎞️ Legal Full Movies</h2>
-<p class="muted">Search Internet Archive for full-length films. Check the original item's rights before watching or downloading.</p>
-<div class="searchbar">
-<input id="archiveSearch" placeholder="Search full movies...">
-<button onclick="searchArchive()">Search Full Movies</button>
-</div>
-<div id="archiveResults"></div>
-</section>
+<main class="wrap" id="daily">
 
-<section>
-<h2>📤 My Uploads</h2>
-<div class="archive-card">
-<p>Public uploads are coming soon.</p>
-<p class="muted">Shared uploads require secure video storage and a backend service.</p>
-</div>
-</section>
+ <div class="heading">
+  <h2>✨ Your Daily World</h2>
+  <p>A little inspiration, knowledge and fun every day.</p>
+ </div>
+
+ <div class="grid">
+  <article class="card" id="happiness">
+   <div class="icon">🌞</div>
+   <span class="tag">DAILY HAPPINESS</span>
+   <h3>A Thought for Today</h3>
+   <p class="quote">
+    "You don't need to change the whole world today.
+    One kind action can make someone's world brighter."
+   </p>
+   <p>Small positive actions can create meaningful moments.</p>
+  </article>
+
+  <article class="card" id="knowledge">
+   <div class="icon">🧠</div>
+   <span class="tag">DAILY KNOWLEDGE</span>
+   <h3>Did You Know?</h3>
+   <p class="fact">
+    An octopus has three hearts. Two pump blood toward
+    the gills, while the third pumps blood to the rest
+    of its body.
+   </p>
+   <p>Nature is full of fascinating discoveries. Keep learning!</p>
+  </article>
+ </div>
+
+ <div class="heading" id="quiz">
+  <h2>❓ Question of the Day</h2>
+  <p>Test your knowledge and learn something new.</p>
+ </div>
+
+ <section class="card">
+  <span class="tag">DAILY QUIZ</span>
+  <h3>Which planet has the shortest day in our Solar System?</h3>
+  <div class="options">
+   <button class="option" onclick="checkQuiz(this,false)">A. Earth</button>
+   <button class="option" onclick="checkQuiz(this,true)">B. Jupiter</button>
+   <button class="option" onclick="checkQuiz(this,false)">C. Mars</button>
+   <button class="option" onclick="checkQuiz(this,false)">D. Venus</button>
+  </div>
+  <div class="result" id="quizResult"></div>
+ </section>
+
+ <div class="heading">
+  <h2>💚 Kindness Mission</h2>
+  <p>Make the world a little better through simple actions.</p>
+ </div>
+
+ <section class="card mission">
+  <div class="icon">🤝</div>
+  <span class="tag">TODAY'S MISSION</span>
+  <h3>Share What You Know</h3>
+  <p>
+   Help someone learn something useful today.
+   It could be a school topic, a language,
+   a useful skill or a simple phone feature.
+  </p>
+  <p><strong>Mission goal:</strong> Make knowledge easier for someone else.</p>
+ </section>
+
+ <div class="heading" id="games">
+  <h2>🎮 ONE WORLD Games</h2>
+  <p>Small challenges for curious minds.</p>
+ </div>
+
+ <section class="card">
+  <span class="tag">NUMBER CHALLENGE</span>
+  <h3>The Missing Number</h3>
+  <p>Find the missing number in this pattern:</p>
+  <div class="game-number">2 · 6 · 12 · 20 · ?</div>
+  <div class="options">
+   <button class="option" onclick="checkGame(this,false)">A. 30</button>
+   <button class="option" onclick="checkGame(this,false)">B. 32</button>
+   <button class="option" onclick="checkGame(this,true)">C. 42</button>
+   <button class="option" onclick="checkGame(this,false)">D. 48</button>
+  </div>
+  <div class="result" id="gameResult"></div>
+ </section>
+
+ <div class="heading" id="community">
+  <h2>🌍 Global Community</h2>
+  <p>Different ideas. Different people. One world.</p>
+ </div>
+
+ <section class="card">
+  <div class="icon">💬</div>
+  <span class="tag">COMMUNITY QUESTION</span>
+  <h3>Share Your Idea</h3>
+  <p>
+   What is one simple idea that could make your local
+   community a happier and more welcoming place?
+  </p>
+  <textarea id="idea" rows="4" maxlength="500"
+   placeholder="Write your idea here..."></textarea>
+  <button class="btn" onclick="saveIdea()">Save My Idea</button>
+  <div class="result" id="ideaResult"></div>
+  <p style="font-size:12px">
+   Your idea is saved only in this browser for now.
+   Global sharing will be added in a future version.
+  </p>
+ </section>
+
+ <div class="heading">
+  <h2>🌟 Our Purpose</h2>
+ </div>
+
+ <section class="card" style="text-align:center">
+  <div class="icon">🌍</div>
+  <h3>One World. Many Voices.</h3>
+  <p>
+   We believe knowledge, creativity, kindness and
+   cooperation can bring people closer together.
+  </p>
+  <p><strong>Small Actions. Shared Knowledge. A Kinder World.</strong></p>
+ </section>
+
 </main>
 
-<div class="modal" id="details">
-<div class="modal-box">
-<div class="modal-top">
-<h2 id="detailTitle">Movie Details</h2>
-<button class="secondary" onclick="closeDetails()">✕ Close</button>
-</div>
-<div id="detailContent"></div>
-</div>
-</div>
-
-<footer>FILMZONE © 2026 · Movie information provided by TMDB</footer>
+<footer>
+ <strong>ONE WORLD 🌍</strong>
+ <p>Made for curious minds around the world.</p>
+ <p>© 2026 ONE WORLD. All rights reserved.</p>
+</footer>
 
 <script>
-const API="https://filmzone-api.kchathu1425.workers.dev/3";
-const IMG="https://image.tmdb.org/t/p/w500";
-
-let page=1;
-let currentQuery="";
-let mode="popular";
-let selectedMovie=null;
-
-const $=id=>document.getElementById(id);
-
-function saved(key){
-try{return JSON.parse(localStorage.getItem(key)||"[]")}
-catch(e){return []}
+function checkQuiz(button,correct){
+ const result=document.getElementById('quizResult');
+ result.style.display='block';
+ if(correct){
+  result.textContent='Correct! 🎉 Jupiter rotates once in about 9 hours and 56 minutes.';
+ }else{
+  result.textContent='Not quite! Try again. The correct answer is Jupiter.';
+ }
 }
-function save(key,value){
-localStorage.setItem(key,JSON.stringify(value));
+function checkGame(button,correct){
+ const result=document.getElementById('gameResult');
+ result.style.display='block';
+ if(correct){
+  result.textContent='Excellent! 🎉 The answer is 42. The differences are +4, +6, +8 and +10. The next difference is +12.';
+ }else{
+  result.textContent='Try again! Look at the differences between consecutive numbers.';
+ }
 }
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function saveIdea(){
+ const idea=document.getElementById('idea').value.trim();
+ const result=document.getElementById('ideaResult');
+ result.style.display='block';
+ if(!idea){
+  result.textContent='Please write an idea first.';
+  return;
+ }
+ try{
+  const ideas=JSON.parse(localStorage.getItem('oneWorldIdeas')||'[]');
+  ideas.push({text:idea,date:new Date().toISOString()});
+  localStorage.setItem('oneWorldIdeas',JSON.stringify(ideas));
+  result.textContent='Your idea has been saved on this device. Thank you for sharing! 💚';
+  document.getElementById('idea').value='';
+ }catch(e){
+  result.textContent='Unable to save right now. Please try again.';
+ }
 }
-
-async function api(path){
-const sep=path.includes("?")?"&":"?";
-const response=await fetch(API+path+sep+"language=en-US");
-if(!response.ok)throw new Error("Movie service error");
-return response.json();
-}
-
-function goHome(){
-$("search").value="";
-currentQuery="";
-mode="popular";
-page=1;
-loadMovies();
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-async function loadMovies(){
-$("message").textContent="Loading movies...";
-$("movies").innerHTML="";
-$("more").style.display="none";
-try{
-const data=await api("/movie/popular?page="+page);
-renderMovies(data.results||[]);
-$("message").textContent="Popular movies";
-$("more").style.display=data.page<data.total_pages?"inline-block":"none";
-}catch(e){
-$("message").textContent="Could not load movies. Please try again.";
-}
-}
-
-async function searchMovies(){
-const q=$("search").value.trim();
-if(!q){goHome();return}
-currentQuery=q;
-mode="search";
-page=1;
-await runSearch();
-}
-
-async function runSearch(){
-$("message").textContent="Searching movies...";
-$("movies").innerHTML="";
-$("more").style.display="none";
-try{
-const data=await api("/search/movie?query="+encodeURIComponent(currentQuery)+"&page="+page+"&include_adult=false");
-renderMovies(data.results||[]);
-$("message").textContent=data.total_results+" results found";
-$("more").style.display=data.page<data.total_pages?"inline-block":"none";
-}catch(e){
-$("message").textContent="Search failed.";
-}
-}
-
-function loadMore(){
-page++;
-if(mode==="search")runSearch();
-else loadMorePopular();
-}
-
-async function loadMorePopular(){
-try{
-const data=await api("/movie/popular?page="+page);
-renderMovies(data.results||[],true);
-$("more").style.display=data.page<data.total_pages?"inline-block":"none";
-}catch(e){}
-}
-
-function renderMovies(list,append=false){
-if(!append)$("movies").innerHTML="";
-list.forEach(movie=>{
-const card=document.createElement("article");
-card.className="movie";
-const img=document.createElement("img");
-img.loading="lazy";
-img.src=movie.poster_path?IMG+movie.poster_path:"https://placehold.co/300x450/222/fff?text=No+Poster";
-img.alt=movie.title||"Movie poster";
-const info=document.createElement("div");
-info.className="movie-info";
-const title=document.createElement("h3");
-title.textContent=movie.title||"Unknown title";
-const year=document.createElement("div");
-year.className="muted";
-year.textContent=(movie.release_date||"").slice(0,4)+" · ⭐ "+(movie.vote_average||"N/A");
-info.append(title,year);
-card.append(img,info);
-card.onclick=()=>openDetails(movie);
-$("movies").append(card);
-});
-}
-
-async function openDetails(movie){
-selectedMovie=movie;
-$("details").style.display="block";
-$("detailTitle").textContent=movie.title||"Movie Details";
-$("detailContent").innerHTML="<p>Loading details...</p>";
-
-try{
-const d=await api("/movie/"+movie.id);
-selectedMovie=d;
-const isFav=saved("fz-favourites").some(x=>x.id===d.id);
-
-$("detailContent").innerHTML=`
-<div class="detail-layout">
-<img src="${d.poster_path?IMG+d.poster_path:"https://placehold.co/300x450/222/fff?text=No+Poster"}" alt="Poster">
-<div class="detail-text">
-<h2>${safe(d.title)}</h2>
-<p class="muted">${safe(d.release_date||"Release date unknown")} · ⭐ ${d.vote_average||"N/A"}</p>
-<p>${safe((d.genres||[]).map(g=>g.name).join(", "))}</p>
-<p>${safe(d.overview||"No description available.")}</p>
-</div>
-</div>
-<div class="action-row">
-<button class="secondary" onclick="toggleFavourite()">${isFav?"★ Remove Favourite":"☆ Add Favourite"}</button>
-<button onclick="findFullMovie()">🎬 Find Full Movie</button>
-</div>
-<h3>📺 Official Streaming Services in Sri Lanka</h3>
-<div id="providerBox"><p class="muted">Checking services...</p></div>
-`;
-
-loadProviders(d.id);
-}catch(e){
-$("detailContent").innerHTML="<p>Could not load movie details.</p>";
-}
-}
-
-function findFullMovie(){
-if(!selectedMovie)return;
-$("archiveSearch").value=selectedMovie.title;
-closeDetails();
-searchArchive();
-$("archiveSection").scrollIntoView({behavior:"smooth"});
-}
-
-async function loadProviders(id){
-const box=$("providerBox");
-try{
-const data=await api("/movie/"+id+"/watch/providers");
-const region=data.results?.LK;
-if(!region){
-box.innerHTML="<p class='muted'>No provider information currently listed for Sri Lanka.</p>";
-return;
-}
-const groups=[
-["Subscription",region.flatrate||[]],
-["Free / Ad-supported",region.free||[]],
-["Rent",region.rent||[]],
-["Buy",region.buy||[]]
-];
-let html="";
-groups.forEach(([label,items])=>{
-if(!items.length)return;
-html+=`<div class="provider-group"><strong>${label}</strong><br>`;
-items.forEach(p=>{
-const logo=p.logo_path?"https://image.tmdb.org/t/p/w92"+p.logo_path:"";
-html+=`<span class="provider">${logo?`<img src="${logo}" alt="">`:""}${safe(p.provider_name)}</span>`;
-});
-html+="</div>";
-});
-if(!html)html="<p class='muted'>No provider options listed.</p>";
-if(region.link)html+=`<p><a href="${safe(region.link)}" target="_blank" rel="noopener">Open viewing options ↗</a></p>`;
-box.innerHTML=html;
-}catch(e){
-box.innerHTML="<p class='muted'>Could not check streaming providers.</p>";
-}
-}
-
-function toggleFavourite(){
-if(!selectedMovie)return;
-let fav=saved("fz-favourites");
-const exists=fav.some(x=>x.id===selectedMovie.id);
-fav=exists?fav.filter(x=>x.id!==selectedMovie.id):[...fav,selectedMovie];
-save("fz-favourites",fav);
-openDetails(selectedMovie);
-}
-
-function showFavourites(){
-const fav=saved("fz-favourites");
-$("message").textContent="Your Favourite Movies";
-$("movies").innerHTML="";
-$("more").style.display="none";
-if(!fav.length){
-$("message").textContent="No favourites saved yet.";
-return;
-}
-renderMovies(fav);
-window.scrollTo({top:300,behavior:"smooth"});
-}
-
-function closeDetails(){
-$("details").style.display="none";
-}
-$("details").addEventListener("click",e=>{
-if(e.target===$("details"))closeDetails();
-});
-
-function toggleTheme(){
-document.body.classList.toggle("light");
-localStorage.setItem("fz-theme",document.body.classList.contains("light")?"light":"dark");
-}
-if(localStorage.getItem("fz-theme")==="light")document.body.classList.add("light");
-
-/* Internet Archive full-length video search.
-   The uploader-listed licence is not independent proof of rights. */
-async function searchArchive(){
-const q=$("archiveSearch").value.trim();
-if(!q)return;
-const box=$("archiveResults");
-box.innerHTML="<p>Searching for full-length films...</p>";
-
-try{
-const terms=q.split(/\s+/).map(w=>'"'+w.replace(/"/g,"")+'"').join(" AND ");
-const params=new URLSearchParams({
-q:"mediatype:movies AND title:("+terms+")",
-fl:"identifier,title,year,licenseurl",
-rows:"20",
-page:"1",
-output:"json"
-});
-const response=await fetch("https://archive.org/advancedsearch.php?"+params);
-const data=await response.json();
-const docs=data.response?.docs||[];
-box.innerHTML="";
-
-if(!docs.length){
-box.innerHTML="<p class='muted'>No matching Archive films found.</p>";
-return;
-}
-
-for(const item of docs){
-const card=document.createElement("article");
-card.className="archive-card";
-const title=document.createElement("h3");
-title.textContent=item.title||item.identifier;
-const status=document.createElement("p");
-status.className="muted";
-status.textContent="Checking available video files...";
-card.append(title,status);
-box.append(card);
-checkArchiveItem(item,card,status);
-}
-}catch(e){
-box.innerHTML="<p class='muted'>Archive search unavailable. Please try again.</p>";
-}
-}
-
-async function checkArchiveItem(item,card,status){
-try{
-const response=await fetch("https://archive.org/metadata/"+encodeURIComponent(item.identifier));
-const meta=await response.json();
-const license=String(item.licenseurl||"").toLowerCase();
-
-const accepted=
-license.includes("creativecommons.org/publicdomain/")||
-license.includes("creativecommons.org/licenses/zero/")||
-license.includes("creativecommons.org/licenses/by/")||
-license.includes("creativecommons.org/licenses/by-sa/");
-
-const files=meta.files||[];
-const videos=files.filter(f=>{
-const name=String(f.name||"").toLowerCase();
-const format=String(f.format||"").toLowerCase();
-const isVideo=/\.(mp4|webm|ogv|m4v)$/.test(name)||
-format.includes("mpeg4")||format.includes("webm")||format.includes("ogg video");
-const duration=Number(f.length||0);
-const seconds=Number(f.runtime||0);
-return isVideo && (seconds>=1800 || (seconds===0 && duration>100000000));
-});
-
-const original="https://archive.org/details/"+encodeURIComponent(item.identifier);
-const pageLink=document.createElement("a");
-pageLink.href=original;
-pageLink.target="_blank";
-pageLink.rel="noopener";
-pageLink.textContent="Check Original Licence ↗";
-
-if(!accepted){
-status.textContent="No supported licence listed. Check the original page; playback and download are not offered here.";
-card.append(pageLink);
-return;
-}
-
-if(!videos.length){
-status.textContent="No suitable full-length video file found.";
-card.append(pageLink);
-return;
-}
-
-videos.sort((a,b)=>Number(b.runtime||0)-Number(a.runtime||0));
-const videoFile=videos[0];
-const videoURL="https://archive.org/download/"+encodeURIComponent(item.identifier)+"/"+videoFile.name.split("/").map(encodeURIComponent).join("/");
-
-const warning=document.createElement("p");
-warning.className="notice";
-warning.textContent="Uploader-listed licence: "+item.licenseurl+". This is not independent verification. Check the original page and licence conditions before using or downloading.";
-
-const video=document.createElement("video");
-video.controls=true;
-video.preload="none";
-video.playsInline=true;
-video.src=videoURL;
-
-const download=document.createElement("a");
-download.href=videoURL;
-download.target="_blank";
-download.rel="noopener";
-download.textContent="⬇ Download video file";
-
-const actions=document.createElement("div");
-actions.className="action-row";
-const play=document.createElement("button");
-play.textContent="▶ Watch Full Movie";
-play.onclick=()=>{
-video.scrollIntoView({behavior:"smooth",block:"center"});
-video.play().catch(()=>status.textContent="Playback unavailable. Open the original Archive page.");
-};
-actions.append(play);
-
-card.append(warning,video,actions,pageLink);
-if(license.includes("publicdomain/")||license.includes("licenses/zero/")){
-card.append(download);
-}
-status.textContent="Possible full-length video found. Verify the original item's rights first.";
-}catch(e){
-status.textContent="Could not inspect this Archive item.";
-}
-}
-
-loadMovies();
 </script>
 </body>
 </html>
