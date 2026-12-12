@@ -230,18 +230,20 @@ function chooseWord(word,button){
  const result=document.getElementById('wordResult');
  if(word!==wordPath[wordStep].answer){
   button.classList.add('wrong');button.disabled=true;
-  result.textContent='Not quite! Try another word.';result.style.display='block';return;
+  result.textContent='Not quite — try one of the other words.';
+  result.style.display='block';return;
  }
  button.classList.add('correct');
  [...document.getElementById('wordOptions').children].forEach(b=>b.disabled=true);
  wordStep++;
- if(wordStep===wordPath.length){
+ if(wordStep>=wordPath.length){
   wordDone=true;document.getElementById('wordCurrent').textContent='WARM';
   result.textContent='🎉 Excellent! You completed the Word Path! +20 points.';
   result.style.display='block';addPoints(20);return;
  }
- result.textContent='Correct! Next word unlocked.';result.style.display='block';
- setTimeout(()=>{if(!wordDone){result.style.display='none';showWordPath();}},650);
+ result.textContent='Correct! Choose the next word.';
+ result.style.display='block';
+ showWordPath();
 }
 
 // MEMORY MATCH GAME
