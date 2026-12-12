@@ -10,7 +10,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
 body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 18%,#164b4b55,transparent 35%),radial-gradient(ellipse at 10% 75%,#4d347044,transparent 38%),#07121b}
 header{position:sticky;top:0;z-index:20;background:#07121bea;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff16}
-.nav{max-width:1160px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand b{color:var(--mint)}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--mint)}.navright{display:flex;gap:10px;align-items:center}.pill{border:1px solid #42606a;border-radius:30px;padding:8px 13px;color:var(--mint);font-size:12px;background:#10232d}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.nav{max-width:1160px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand b{color:var(--mint)}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--mint)}.navright{display:flex;gap:10px;align-items:center}
+.language-select{background:#10232d;color:var(--mint);border:1px solid #42606a;border-radius:20px;padding:7px 9px;font:inherit;font-size:12px;max-width:118px}
+.admin-open{border:1px solid #42606a;border-radius:20px;padding:7px 11px;background:#10232d;color:var(--white);font-size:12px}
+.admin-overlay{display:none;position:fixed;inset:0;z-index:100;background:#02090ddc;place-items:center;padding:16px}
+.admin-box{width:min(720px,100%);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px}
+.admin-box input{width:100%;background:#091922;border:1px solid #36515b;color:white;padding:12px;border-radius:9px;margin:6px 0 12px}
+.admin-report{background:#091922;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;overflow-wrap:anywhere}
+.admin-close{float:right;background:transparent;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:6px 10px}
+@media(max-width:650px){.navright{gap:5px}.language-select{max-width:105px;padding:6px}.admin-open{padding:6px 8px}}
+.pill{border:1px solid #42606a;border-radius:30px;padding:8px 13px;color:var(--mint);font-size:12px;background:#10232d}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
 .wrap{width:min(1160px,92%);margin:auto}
 .hero{min-height:670px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:20px;padding:55px 0 35px;position:relative}
 .hero-copy{position:relative;z-index:3}.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2.5px;border:1px solid #72f0c155;background:#72f0c10c;border-radius:30px;padding:9px 14px}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
@@ -103,7 +112,7 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <header><div class="nav">
 <a class="brand" href="#home">ONE <b>WORLD</b> 🌍</a>
 <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#daily">Daily World</a><a href="#games">Games</a><a href="#community">Community</a></nav>
-<div class="navright"><span class="pill">● ONE PLANET · ONE COMMUNITY</span><button class="menu" onclick="toggleMenu()">☰</button></div>
+<div class="navright"><select id="languageSelect" class="language-select" aria-label="Choose language" onchange="setLanguage(this.value)"><option value="en">🇬🇧 English</option><option value="si">🇱🇰 සිංහල</option></select><button class="admin-open" onclick="openAdminPanel()">Admin</button><span class="pill">● ONE PLANET · ONE COMMUNITY</span><button class="menu" onclick="toggleMenu()">☰</button></div>
 </div></header>
 <main>
 <div class="wrap">
@@ -191,6 +200,18 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 </div>
 </main>
 <footer><div class="wrap foot"><div><a class="brand" href="#home">ONE <b style="color:var(--mint)">WORLD</b> 🌍</a><p>Discover · Play · Connect · Create</p></div><p>© 2026 ONE WORLD · A community concept built with hope.</p></div></footer>
+
+<div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="admin-box"><button class="admin-close" onclick="closeAdminPanel()">✕</button>
+  <h2 id="adminTitle">ONE WORLD Admin</h2><p id="adminNotice" role="status">Sign in with your admin account.</p>
+  <form id="adminLoginForm" onsubmit="adminLogin(event)">
+   <label for="adminEmail">Email</label><input id="adminEmail" type="email" autocomplete="username" required>
+   <label for="adminPassword">Password</label><input id="adminPassword" type="password" autocomplete="current-password" required>
+   <button class="btn primary" type="submit" id="adminLoginBtn">Sign in</button>
+  </form>
+  <div id="adminContent" hidden><h3>Community reports</h3><button class="btn" onclick="loadAdminReports()">↻ Refresh</button><div id="adminReports"></div><button class="btn" onclick="adminLogout()">Sign out</button></div>
+ </div>
+</div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -459,6 +480,46 @@ async function helpfulIdea(id, button){
   localStorage.setItem(voteKey,'1');
   button.textContent='♡ Helpful ('+(data??'✓')+')';
 }
+
+const OW_SI={
+"Home":"මුල් පිටුව","Daily World":"දිනපතා ලෝකය","Games":"ක්‍රීඩා","Community":"ප්‍රජාව","● ONE PLANET · ONE COMMUNITY":"● එකම පෘථිවිය · එකම ප්‍රජාව",
+"A GLOBAL SPACE FOR GOOD IDEAS":"හොඳ අදහස් සඳහා ලෝක ව්‍යාප්ත අවකාශයක්","Different":"වෙනස්","People.":"මිනිසුන්.","One World.":"එකම ලෝකයක්.",
+"Discover new knowledge. Play thoughtful games. Share ideas with people everywhere. Small actions can connect us all.":"අලුත් දැනුම සොයාගන්න. සිතන්නට පොළඹවන ක්‍රීඩා කරන්න. ලොව පුරා සිටින අය සමඟ අදහස් බෙදාගන්න. කුඩා ක්‍රියාවලින් අප සියල්ලන් එක් කළ හැකියි.",
+"Be Part of It ↗":"එකට එක්වන්න ↗","▷ Explore Games":"▷ ක්‍රීඩා බලන්න","✦ Learn something. Share something. Make a difference.":"✦ අලුත් දෙයක් ඉගෙනගන්න. දෙයක් බෙදාගන්න. වෙනසක් කරන්න.",
+"🌱 Ideas grow when shared":"🌱 බෙදාගන්නා විට අදහස් වර්ධනය වේ","🤝 Connected by kindness":"🤝 කරුණාවෙන් එකට බැඳී","🌐 Many places. One home.":"🌐 ස්ථාන බොහොමයක්. එකම නිවහනක්.",
+"LEARN TOGETHER　✦　CREATE TOGETHER　✦　HELP EACH OTHER　✦　ONE PLANET, MANY POSSIBILITIES　✦":"එකට ඉගෙනගමු　✦　එකට නිර්මාණය කරමු　✦　එකිනෙකාට උදව් කරමු　✦　එකම පෘථිවිය, හැකියාවන් බොහොමයක්　✦",
+"SHARED PLANET":"අපේ පොදු පෘථිවිය","YOUR POINTS":"ඔබේ ලකුණු","IDEAS ON THIS DEVICE":"ප්‍රජාවේ අදහස්","A LITTLE INSPIRATION":"කුඩා ආශ්වාදයක්",
+"HAPPINESS NOTE":"සතුටු පණිවිඩය","Kindness Connects Us":"කරුණාව අප එක් කරයි","“A small act of kindness can connect people across the world.”":"“කුඩා කරුණාවන්ත ක්‍රියාවකට ලොව පුරා මිනිසුන් එක් කළ හැකියි.”",
+"A kind word, a shared laugh or a patient conversation can brighten an ordinary day.":"කරුණාවන්ත වචනයක්, එකට සිනාසීමක් හෝ ඉවසීමෙන් කරන කතාබහක් සාමාන්‍ය දවසක් වුවත් ලස්සන කළ හැකියි.",
+"DID YOU KNOW?":"ඔබ දැන සිටියාද?","One World, Many Cultures":"එකම ලෝකය, සංස්කෘතීන් බොහොමයක්","The world is commonly counted as having 195 countries. Each has its own cultures, traditions and stories, and we can learn something valuable from one another.":"ලෝකයේ රටවල් 195ක් ඇති බව සාමාන්‍යයෙන් සැලකේ. සෑම රටකටම තමන්ගේම සංස්කෘති, සම්ප්‍රදායන් සහ කතාන්දර තිබෙනවා. අපට එකිනෙකාගෙන් වටිනා දේ ඉගෙනගත හැකියි.",
+"QUESTION OF THE DAY":"අද දවසේ ප්‍රශ්නය","What is one simple way to build friendship between people from different countries?":"වෙනස් රටවල මිනිසුන් අතර මිත්‍රත්වය ගොඩනැගීමට කළ හැකි සරල දෙයක් කුමක්ද?","Learn about each other’s cultures":"එකිනෙකාගේ සංස්කෘතීන් ගැන ඉගෙනගැනීම","Respect different opinions":"වෙනස් අදහස්වලට ගරු කිරීම","Share knowledge and kindness":"දැනුම සහ කරුණාව බෙදාගැනීම","All of the above":"ඉහත සියල්ලම",
+"SMALL ACTION · REAL KINDNESS":"කුඩා ක්‍රියාවක් · සැබෑ කරුණාව","Today's Kindness Mission":"අද දවසේ කරුණාවේ මෙහෙවර","Choose a simple action that respects other people and their boundaries.":"අන් අයට සහ ඔවුන්ගේ සීමාවන්ට ගරු කරන සරල ක්‍රියාවක් තෝරන්න.",
+"KINDNESS IN ACTION":"ක්‍රියාවෙන් කරුණාව","Help Someone Learn Something New":"කෙනෙකුට අලුත් දෙයක් ඉගෙනගැනීමට උදව් කරන්න","Share a useful fact, skill or idea with someone today. Small acts of learning can bring people closer.":"අද ඔබ දන්නා ප්‍රයෝජනවත් කරුණක්, කුසලතාවක් හෝ අදහසක් කෙනෙකු සමඟ බෙදාගන්න. කුඩා ඉගෙනුම් ක්‍රියා මිනිසුන් තවත් සමීප කළ හැකියි.",
+"Share something useful you know.":"ඔබ දන්නා ප්‍රයෝජනවත් දෙයක් බෙදාගන්න.","Listen to what the other person knows.":"අනෙක් පුද්ගලයා දන්නා දේට සවන් දෙන්න.","Be kind and encourage questions.":"කරුණාවෙන් සිටිමින් ප්‍රශ්න අසන්න දිරිගන්වන්න.","I did this today ✓":"අද මම මෙය කළා ✓",
+"THINK · PLAY · DISCOVER":"සිතන්න · ක්‍රීඩා කරන්න · සොයාගන්න","Game Station":"ක්‍රීඩා මධ්‍යස්ථානය","Quick brain games designed for a few minutes of fun. Play at your own pace.":"මිනිත්තු කිහිපයක විනෝදය සඳහා කෙටි මනස පුහුණු කරන ක්‍රීඩා. ඔබේ වේගයෙන් ක්‍රීඩා කරන්න.",
+"NUMBER PATTERN":"සංඛ්‍යා රටාව","What Comes Next?":"ඊළඟට එන්නේ කුමක්ද?","SPACE QUIZ":"අභ්‍යවකාශ ප්‍රශ්නාවලිය","Which planet has the most prominent ring system?":"වඩාත් කැපී පෙනෙන වළලු පද්ධතියක් ඇති ග්‍රහලෝකය කුමක්ද?","Jupiter":"බ්‍රහස්පති","Saturn":"ශනි","Venus":"සිකුරු","Mercury":"බුධ",
+"WORD PATH":"වචන මාර්ගය","Change one letter at a time":"වරකට එක් අකුරක් වෙනස් කරන්න","Turn COLD into WARM. Choose a real four-letter word at every step.":"COLD යන්න WARM කරන්න. සෑම පියවරකදීම සැබෑ අකුරු හතරේ වචනයක් තෝරන්න.","↻ Restart":"↻ නැවත අරඹන්න","MEMORY MATCH":"මතක ගැළපීම","Find all three pairs":"යුගල තුනම සොයාගන්න","Turn over two tiles at a time and remember where each symbol is.":"වරකට කොටු දෙකක් පෙරළා සෑම සංකේතයක්ම තිබෙන තැන මතක තබාගන්න.",
+"Explore Our World":"අපේ ලෝකය ගවේෂණය කරන්න","Press Start to begin your world adventure!":"ලෝක චාරිකාව ආරම්භ කිරීමට Start ඔබන්න!","🌎 Start World Quiz":"🌎 ලෝක ප්‍රශ්නාවලිය අරඹන්න",
+"YOUR VOICE MATTERS":"ඔබේ හඬ වැදගත්","Global Community":"ගෝලීය ප්‍රජාව","What positive idea, skill or small improvement would you like to share with people around the world?":"ලොව පුරා සිටින අය සමඟ බෙදාගැනීමට ඔබ කැමති හොඳ අදහසක්, කුසලතාවක් හෝ කුඩා දියුණුවක් කුමක්ද?","COMMUNITY PROMPT":"ප්‍රජාවට ආරාධනයක්","One idea can inspire another.":"එක් අදහසකින් තවත් අදහසක් දල්වන්න පුළුවන්.","Share an idea about learning, creativity, kindness, nature or making your neighbourhood better.":"ඉගෙනීම, නිර්මාණශීලීත්වය, කරුණාව, සොබාදහම හෝ ඔබේ ප්‍රදේශය යහපත් කිරීම ගැන අදහසක් බෙදාගන්න.",
+"Display name (optional — use a nickname)":"පෙන්වන නම (අත්‍යවශ්‍ය නැහැ — අන්වර්ථ නමක් භාවිතා කරන්න)","Choose a topic":"මාතෘකාවක් තෝරන්න","Kindness":"කරුණාව","Learning":"ඉගෙනීම","Creativity":"නිර්මාණශීලීත්වය","Nature":"සොබාදහම","Community":"ප්‍රජාව","Share My Idea ↗":"මගේ අදහස බෙදාගන්න ↗","Community ideas":"ප්‍රජාවේ අදහස්","↻ Refresh":"↻ යාවත්කාලීන කරන්න",
+"ONE PLANET · MANY POSSIBILITIES":"එකම පෘථිවිය · හැකියාවන් බොහොමයක්","The future is something":"අනාගතය අපි එකට","we build together.":"ගොඩනඟන දෙයකි.","Different backgrounds make our world richer. Curiosity, respect and cooperation help us move forward.":"විවිධ පසුබිම් අපේ ලෝකය තවත් පොහොසත් කරයි. කුතුහලය, ගෞරවය සහ සහයෝගය අප ඉදිරියට ගෙන යයි.","Discover · Play · Connect · Create":"සොයාගන්න · ක්‍රීඩා කරන්න · සම්බන්ධ වන්න · නිර්මාණය කරන්න","© 2026 ONE WORLD · A community concept built with hope.":"© 2026 ONE WORLD · බලාපොරොත්තුවෙන් ගොඩනැගූ ප්‍රජා සංකල්පයක්.",
+"Email":"විද්‍යුත් තැපෑල","Password":"මුරපදය","Sign in":"ඇතුළු වන්න","Admin":"පරිපාලක","Community reports":"ප්‍රජා වාර්තා","Sign out":"ඉවත් වන්න"
+};
+let owLanguage='en';const owTextState=new WeakMap();
+function translateDocument(){document.documentElement.lang=owLanguage;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!n.nodeValue||!n.nodeValue.trim())continue;const raw=n.nodeValue,old=owTextState.get(n);let original=old?old.original:raw;if(old&&raw!==old.last)original=raw;const translated=owLanguage==='si'?(OW_SI[original.trim()]||original):original;if(translated!==raw)n.nodeValue=raw.replace(original.trim(),translated);owTextState.set(n,{original,last:n.nodeValue})}document.querySelectorAll('[placeholder]').forEach(el=>{const original=el.dataset.owPlaceholder||el.getAttribute('placeholder');if(!el.dataset.owPlaceholder)el.dataset.owPlaceholder=original;const map={'e.g. OceanFriend':'උදා: OceanFriend','Share a positive idea (do not include your full name, address, phone number, school or other private details)...':'හොඳ අදහසක් බෙදාගන්න (නම, ලිපිනය, දුරකථන අංකය, පාසල හෝ පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න)...'};el.setAttribute('placeholder',owLanguage==='si'?(map[original]||original):original)})}
+function setLanguage(lang){owLanguage=lang==='si'?'si':'en';try{localStorage.setItem('ow_language',owLanguage)}catch(e){}const sel=document.getElementById('languageSelect');if(sel)sel.value=owLanguage;translateDocument()}
+function initLanguage(){let saved='en';try{saved=localStorage.getItem('ow_language')||'en'}catch(e){}setLanguage(saved);const obs=new MutationObserver(()=>translateDocument());obs.observe(document.body,{subtree:true,childList:true,characterData:true})}
+let owAdminSession=null;
+function adminNotice(t){const e=document.getElementById('adminNotice');if(e)e.textContent=t}
+function openAdminPanel(){document.getElementById('adminOverlay').style.display='grid';if(!owSupabase){adminNotice('Online database connection is unavailable.');return}owSupabase.auth.getSession().then(({data})=>{owAdminSession=data.session;if(owAdminSession)verifyAdminSession();else{document.getElementById('adminLoginForm').hidden=false;document.getElementById('adminContent').hidden=true;adminNotice('Sign in with your admin account.')}})}
+function closeAdminPanel(){document.getElementById('adminOverlay').style.display='none'}
+async function verifyAdminSession(){const {data,error}=await owSupabase.from('admin_users').select('user_id').eq('user_id',owAdminSession.user.id).maybeSingle();if(error||!data){await owSupabase.auth.signOut();owAdminSession=null;document.getElementById('adminLoginForm').hidden=false;document.getElementById('adminContent').hidden=true;adminNotice('This account is not authorised as an administrator.');return}document.getElementById('adminLoginForm').hidden=true;document.getElementById('adminContent').hidden=false;adminNotice('Admin access verified.');await loadAdminReports()}
+async function adminLogin(ev){ev.preventDefault();const b=document.getElementById('adminLoginBtn');b.disabled=true;const email=document.getElementById('adminEmail').value.trim(),password=document.getElementById('adminPassword').value;const {data,error}=await owSupabase.auth.signInWithPassword({email,password});b.disabled=false;if(error){adminNotice('Sign-in failed. Check the email and password.');return}owAdminSession=data.session;document.getElementById('adminPassword').value='';await verifyAdminSession()}
+async function adminLogout(){await owSupabase.auth.signOut();owAdminSession=null;document.getElementById('adminLoginForm').hidden=false;document.getElementById('adminContent').hidden=true;adminNotice('You have signed out.')}
+async function loadAdminReports(){const root=document.getElementById('adminReports');root.textContent='Loading reports…';const {data:reports,error}=await owSupabase.from('idea_reports').select('id,idea_id,reason,details,created_at').order('created_at',{ascending:false}).limit(100);if(error){root.textContent='Could not load reports. Database admin policies need checking.';return}if(!reports||!reports.length){root.textContent='No reports have been submitted.';return}const ids=[...new Set(reports.map(x=>x.idea_id))];const {data:ideas}=await owSupabase.from('community_ideas').select('id,idea,nickname,category').in('id',ids);const byId=new Map((ideas||[]).map(x=>[String(x.id),x]));root.innerHTML='';reports.forEach(report=>{const card=document.createElement('article');card.className='admin-report';const idea=byId.get(String(report.idea_id));const h=document.createElement('strong');h.textContent='Report #'+report.id+' · '+report.reason;const p=document.createElement('p');p.textContent=idea?(idea.idea||''):'The reported idea is no longer available.';const meta=document.createElement('small');meta.textContent=idea?((idea.nickname||'Community member')+' · '+(idea.category||'Community')):'';const d=document.createElement('p');d.textContent=report.details||'No extra details.';card.append(h,p,meta,d);if(idea){const del=document.createElement('button');del.className='btn';del.textContent='Remove this idea';del.onclick=()=>adminDeleteIdea(report.idea_id);card.append(del)}root.append(card)})}
+async function adminDeleteIdea(id){if(!confirm('Remove this community idea? Its linked reports will also be removed.'))return;const {error}=await owSupabase.from('community_ideas').delete().eq('id',id);if(error){adminNotice('Could not remove this idea. Check the admin delete policy.');return}adminNotice('Idea removed.');await loadAdminReports();await loadIdeas()}
+
+initLanguage();
 startWordPath();
 startMemory();
 initCommunity();
