@@ -190,7 +190,7 @@ async function shareIdea(){
   const btn=document.getElementById('shareIdeaBtn');btn.disabled=true;btn.textContent='Sharing…';
   const {error}=await owSupabase.from('community_ideas').insert({nickname,category,idea});
   btn.disabled=false;btn.textContent='Share My Idea ↗';
-  if(error){toast('Could not share yet. Please try again later.');return}
+  if(error){toast('Database error: '+error.message);console.error(error);return}
   input.value='';toast('Your idea has been shared with the community.');await loadIdeas();
 }
 async function helpfulIdea(id, button){
