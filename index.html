@@ -310,10 +310,10 @@ const worldQuestions = [
  {q:"🇯🇵 Which country has Tokyo as its capital?",a:["China","Thailand","Japan","South Korea"],c:2},
  {q:"💡 What is a good way to share knowledge?",a:["Keep useful information secret","Explain it clearly and kindly","Laugh at questions","Refuse to listen"],c:1}
 ];
-let worldQuizList=[],worldQuizIndex=0,worldQuizScore=0,worldQuizAnswered=false;
+let worldQuizList=[],worldQuizIndex=0,worldQuizScore=0,worldQuizAnswered=false,worldQuizLastChoice=-1;
 function startWorldQuiz(){
  worldQuizList=[...worldQuestions].sort(()=>Math.random()-.5).slice(0,5);
- worldQuizIndex=0;worldQuizScore=0;showWorldQuestion();
+ worldQuizIndex=0;worldQuizScore=0;worldQuizLastChoice=-1;showWorldQuestion();
 }
 const worldQuestionSI = {
  "🌍 What is one way people can build understanding across cultures?":"🌍 විවිධ සංස්කෘතීන් අතර අවබෝධය ගොඩනඟා ගැනීමට මිනිසුන්ට කළ හැකි එක් දෙයක් කුමක්ද?",
@@ -352,7 +352,7 @@ function showWorldQuestion(){
  const box=document.getElementById('worldQuizOptions');
  const result=document.getElementById('worldQuizResult');
  const start=document.getElementById('worldQuizStart');
- worldQuizAnswered=false;result.style.display='none';box.innerHTML='';
+ worldQuizAnswered=false;worldQuizLastChoice=-1;result.style.display='none';box.innerHTML='';
  const isSinhala=(document.getElementById('languageSelect')?.value||owLanguage)==='si';
  document.getElementById('worldQuizQuestion').textContent=isSinhala?'ප්‍රශ්නය '+(worldQuizIndex+1)+' / 5: '+(worldQuestionSI[q.q]||q.q):'Question '+(worldQuizIndex+1)+' of 5: '+q.q;
  q.a.forEach((answer,i)=>{
@@ -362,7 +362,7 @@ function showWorldQuestion(){
  start.style.display='none';
 }
 function answerWorldQuiz(choice,button){
- if(worldQuizAnswered)return;worldQuizAnswered=true;
+ if(worldQuizAnswered)return;worldQuizAnswered=true;worldQuizLastChoice=choice;
  const q=worldQuizList[worldQuizIndex];
  const buttons=document.querySelectorAll('#worldQuizOptions button');
  const result=document.getElementById('worldQuizResult');
@@ -373,6 +373,37 @@ function answerWorldQuiz(choice,button){
  const next=document.getElementById('worldQuizStart');
  next.textContent=owLanguage==='si'?(worldQuizIndex===4?'මගේ ප්‍රතිඵලය බලන්න':'ඊළඟ ප්‍රශ්නය →'):(worldQuizIndex===4?'See My Result':'Next Question →');
  next.style.display='inline-flex';next.onclick=nextWorldQuestion;
+}
+function refreshWorldQuizLanguage(){
+ if(!worldQuizList.length)return;
+ const isSI=owLanguage==='si';
+ const question=document.getElementById('worldQuizQuestion');
+ const box=document.getElementById('worldQuizOptions');
+ const result=document.getElementById('worldQuizResult');
+ const next=document.getElementById('worldQuizStart');
+ if(worldQuizIndex>=5){
+  question.textContent=isSI?'ඔබ ලෝක ප්‍රශ්නාවලිය සම්පූර්ණ කළා! 🌍':'You completed the World Quiz! 🌍';
+  result.textContent=isSI?'ඔබේ ලකුණු: '+worldQuizScore+' / 5. ඔබ ලබාගත් ලකුණු: '+(worldQuizScore*5)+'!':'Your score: '+worldQuizScore+' / 5. You earned '+(worldQuizScore*5)+' points!';
+  next.textContent=isSI?'↻ නැවත ක්‍රීඩා කරන්න':'↻ Play Again';
+  return;
+ }
+ const q=worldQuizList[worldQuizIndex];
+ question.textContent=isSI?'ප්‍රශ්නය '+(worldQuizIndex+1)+' / 5: '+(worldQuestionSI[q.q]||q.q):'Question '+(worldQuizIndex+1)+' of 5: '+q.q;
+ [...box.querySelectorAll('button')].forEach((b,i)=>{
+  b.textContent=isSI?(worldAnswerSI[q.a[i]]||q.a[i]):q.a[i];
+  if(worldQuizAnswered){
+   b.disabled=true;
+   if(i===q.c)b.classList.add('correct');else b.classList.remove('correct');
+   if(i===worldQuizLastChoice&&worldQuizLastChoice!==q.c)b.classList.add('wrong');else b.classList.remove('wrong');
+  }
+ });
+ if(worldQuizAnswered){
+  result.textContent=worldQuizLastChoice===q.c
+   ?(isSI?'නිවැරදියි! +5 ලකුණු 🌟':'Correct! +5 points 🌟')
+   :(isSI?'හරි පිළිතුර: '+(worldAnswerSI[q.a[q.c]]||q.a[q.c])+'.':'Not quite! The correct answer is '+q.a[q.c]+'.');
+  result.style.display='block';
+  next.textContent=isSI?(worldQuizIndex===4?'මගේ ප්‍රතිඵලය බලන්න':'ඊළඟ ප්‍රශ්නය →'):(worldQuizIndex===4?'See My Result':'Next Question →');
+ }
 }
 function nextWorldQuestion(){
  worldQuizIndex++;
@@ -592,7 +623,7 @@ const OW_SI={
 };
 let owLanguage='en';const owTextState=new WeakMap();
 function translateDocument(){document.documentElement.lang=owLanguage;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const raw=n.nodeValue;if(!raw||!raw.trim())continue;const old=owTextState.get(n);const original=old&&raw===old.last?old.original:raw;const key=original.trim();const translated=owLanguage==='si'?(OW_SI[key]||original):original;if(translated!==raw){const lead=(original.match(/^\\s*/)||[''])[0],trail=(original.match(/\\s*$/)||[''])[0];n.nodeValue=lead+translated.trim()+trail;}owTextState.set(n,{original,last:n.nodeValue})}document.querySelectorAll('[placeholder]').forEach(el=>{const original=el.dataset.owPlaceholder||el.getAttribute('placeholder');if(!el.dataset.owPlaceholder)el.dataset.owPlaceholder=original;const map={'e.g. OceanFriend':'උදා: OceanFriend','Share a positive idea (do not include your full name, address, phone number, school or other private details)...':'හොඳ අදහසක් බෙදාගන්න (නම, ලිපිනය, දුරකථන අංකය, පාසල හෝ පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න)...'};el.setAttribute('placeholder',owLanguage==='si'?(map[original]||original):original)})}
-function setLanguage(lang){owLanguage=lang==='si'?'si':'en';try{localStorage.setItem('ow_language',owLanguage)}catch(e){}const sel=document.getElementById('languageSelect');if(sel)sel.value=owLanguage;translateDocument()}
+function setLanguage(lang){owLanguage=lang==='si'?'si':'en';try{localStorage.setItem('ow_language',owLanguage)}catch(e){}const sel=document.getElementById('languageSelect');if(sel)sel.value=owLanguage;translateDocument();refreshWorldQuizLanguage()}
 function initLanguage(){let saved='en';try{saved=localStorage.getItem('ow_language')||'en'}catch(e){}const sel=document.getElementById('languageSelect');if(sel){sel.value=saved;sel.addEventListener('change',()=>setLanguage(sel.value))}const adminBtn=document.getElementById('adminOpenBtn');if(adminBtn)adminBtn.addEventListener('click',openAdminPanel);window.setLanguage=setLanguage;window.openAdminPanel=openAdminPanel;setLanguage(saved);}
 let owAdminSession=null;
 function adminNotice(t){const e=document.getElementById('adminNotice');if(e)e.textContent=t}
