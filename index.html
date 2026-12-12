@@ -141,14 +141,14 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <section id="daily">
 <div class="section-top"><div><div class="eyebrow">A LITTLE INSPIRATION</div><h2>Daily World</h2></div><p>A small moment to feel good, discover something new and look at the world with curiosity.</p></div>
 <div class="grid">
-<article class="card"><div class="emoji">☀️</div><span class="chip">HAPPINESS NOTE</span><h3>Make Space for Joy</h3><p class="quote">“Happiness grows when we notice the good moments we create for one another.”</p><p>A kind word, a shared laugh or a patient conversation can brighten an ordinary day.</p></article>
-<article class="card"><div class="emoji">🦋</div><span class="chip">DID YOU KNOW?</span><h3>Butterflies taste with their feet</h3><p>Butterflies have taste sensors on their feet. When they land on a plant, these sensors help them check whether it is suitable for feeding or laying eggs.</p></article>
+<article class="card"><div class="emoji">☀️</div><span class="chip">HAPPINESS NOTE</span><h3>Kindness Connects Us</h3><p class="quote">“A small act of kindness can connect people across the world.”</p><p>A kind word, a shared laugh or a patient conversation can brighten an ordinary day.</p></article>
+<article class="card"><div class="emoji">🦋</div><span class="chip">DID YOU KNOW?</span><h3>One World, Many Cultures</h3><p>The world is commonly counted as having 195 countries. Each has its own cultures, traditions and stories, and we can learn something valuable from one another.</p></article>
 </div>
-<div class="card" style="margin-top:16px"><div class="emoji">💬</div><span class="chip">QUESTION OF THE DAY</span><h3>Which action can help a new person feel welcome?</h3><div class="options" id="dailyQuestion"><button class="option" onclick="dailyAnswer(this,false)">Ignore them until they speak</button><button class="option" onclick="dailyAnswer(this,true)">Offer a friendly greeting and let them choose whether to chat</button><button class="option" onclick="dailyAnswer(this,false)">Ask for private information</button><button class="option" onclick="dailyAnswer(this,false)">Make jokes about their differences</button></div><div class="result" id="dailyQuestionResult"></div></div>
+<div class="card" style="margin-top:16px"><div class="emoji">💬</div><span class="chip">QUESTION OF THE DAY</span><h3>What is one simple way to build friendship between people from different countries?</h3><div class="options" id="dailyQuestion"><button class="option" onclick="dailyAnswer(this,false)">Learn about each other’s cultures</button><button class="option" onclick="dailyAnswer(this,false)">Respect different opinions</button><button class="option" onclick="dailyAnswer(this,false)">Share knowledge and kindness</button><button class="option" onclick="dailyAnswer(this,true)">All of the above</button></div><div class="result" id="dailyQuestionResult"></div></div>
 </section>
 <section>
 <div class="section-top"><div><div class="eyebrow">SMALL ACTION · REAL KINDNESS</div><h2>Today's Kindness Mission</h2></div><p>Choose a simple action that respects other people and their boundaries.</p></div>
-<div class="card mission"><div><div class="emoji">💚</div><span class="chip">KINDNESS IN ACTION</span><h3>Give Someone Your Full Attention</h3><p>Have a short conversation with someone and listen without interrupting.</p><ul><li>Put distractions aside if you can.</li><li>Let them finish what they want to say.</li><li>Thank them for sharing their thoughts.</li></ul></div><div><button class="btn primary" onclick="completeMission()">I did this today ✓</button></div></div>
+<div class="card mission"><div><div class="emoji">💚</div><span class="chip">KINDNESS IN ACTION</span><h3>Help Someone Learn Something New</h3><p>Share a useful fact, skill or idea with someone today. Small acts of learning can bring people closer.</p><ul><li>Share something useful you know.</li><li>Listen to what the other person knows.</li><li>Be kind and encourage questions.</li></ul></div><div><button class="btn primary" onclick="completeMission()">I did this today ✓</button></div></div>
 </section>
 <section id="games">
 <div class="section-top"><div><div class="eyebrow">THINK · PLAY · DISCOVER</div><h2>Game Station</h2></div><p>Quick brain games designed for a few minutes of fun. Play at your own pace.</p></div>
@@ -279,14 +279,14 @@ function flipMemory(button,round){
 
 // WORLD QUIZ: five randomly selected questions per round.
 const worldQuestions = [
+ {q:"🌍 What is one way people can build understanding across cultures?",a:["Listen and learn from one another","Assume everyone is the same","Avoid asking respectful questions","Ignore different traditions"],c:0},
  {q:"🇱🇰 Which country is known as the Pearl of the Indian Ocean?",a:["India","Sri Lanka","Japan","Nepal"],c:1},
+ {q:"🌐 What does the word 'multilingual' mean?",a:["Speaking one language","Speaking or using several languages","Living in one country","Travelling by sea"],c:1},
+ {q:"🤝 Which action helps create a welcoming community?",a:["Respecting different opinions","Making fun of accents","Leaving people out","Spreading rumours"],c:0},
+ {q:"🌊 Which is the largest ocean on Earth?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
+ {q:"🌱 Which everyday action can help the environment?",a:["Wasting clean water","Reusing items when possible","Leaving litter behind","Keeping lights on unnecessarily"],c:1},
  {q:"🇯🇵 Which country has Tokyo as its capital?",a:["China","Thailand","Japan","South Korea"],c:2},
- {q:"🌍 Which is the largest ocean?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
- {q:"🇫🇷 What is the capital of France?",a:["Rome","Paris","Madrid","Berlin"],c:1},
- {q:"🐪 Which continent is the Sahara Desert in?",a:["Asia","Africa","Europe","Australia"],c:1},
- {q:"🇧🇷 Which country is famous for the Amazon rainforest?",a:["Brazil","Canada","Egypt","Italy"],c:0},
- {q:"🏔️ What is the world's highest mountain above sea level?",a:["K2","Mount Everest","Kilimanjaro","Fuji"],c:1},
- {q:"🦘 Which country is famous for kangaroos?",a:["Canada","Australia","Germany","Mexico"],c:1}
+ {q:"💡 What is a good way to share knowledge?",a:["Keep useful information secret","Explain it clearly and kindly","Laugh at questions","Refuse to listen"],c:1}
 ];
 let worldQuizList=[],worldQuizIndex=0,worldQuizScore=0,worldQuizAnswered=false;
 function startWorldQuiz(){
