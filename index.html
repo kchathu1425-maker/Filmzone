@@ -155,7 +155,15 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <div class="game-grid">
 <article class="card game-card game-number"><div class="emoji">🔢</div><span class="chip">NUMBER PATTERN</span><h3>What Comes Next?</h3><p>3 · 8 · 15 · 24 · ?</p><div class="options" id="numberOpts"><button class="option" onclick="numberAnswer(this,35)">32</button><button class="option" onclick="numberAnswer(this,35)">35</button><button class="option" onclick="numberAnswer(this,35)">36</button><button class="option" onclick="numberAnswer(this,35)">40</button></div><div class="result" id="numberResult"></div></article>
 <article class="card game-card game-space"><div class="emoji">🌌</div><span class="chip">SPACE QUIZ</span><h3>Which planet has the most prominent ring system?</h3><div class="options" id="quizOpts"><button class="option" onclick="quizAnswer(this,false)">Jupiter</button><button class="option" onclick="quizAnswer(this,true)">Saturn</button><button class="option" onclick="quizAnswer(this,false)">Venus</button><button class="option" onclick="quizAnswer(this,false)">Mercury</button></div><div class="result" id="quizResult"></div></article>
-<article class="card game-card game-wordpath"><div class="emoji">🔤</div><span class="chip">WORD PATH</span><h3>Change one letter at a time</h3><p>Turn COLD into WARM. Every step must be a real four-letter word.</p><div class="game-word">COLD → ? → ? → ? → WARM</div><button class="btn" onclick="document.getElementById('wordResult').style.display='block'">Reveal one solution</button><div class="result" id="wordResult">COLD → CORD → CARD → WARD → WARM</div></article>
+<article class="card game-card game-wordpath">
+<div class="emoji">🔤</div><span class="chip">WORD PATH</span>
+<h3>Change one letter at a time</h3>
+<p>Turn COLD into WARM. Choose a real four-letter word at every step.</p>
+<div class="game-word" id="wordCurrent">COLD</div>
+<div class="options" id="wordOptions"></div>
+<div class="result" id="wordResult"></div>
+<button class="btn" style="margin-top:10px" onclick="startWordPath()">↻ Restart</button>
+</article>
 <article class="card game-card game-memory"><div class="emoji">🧩</div><span class="chip">MEMORY MATCH</span><h3>Find all three pairs</h3><p>Turn over two tiles at a time and remember where each symbol is.</p><div class="memory" id="memory"></div><p id="memoryResult" style="color:var(--mint);margin-top:10px"></p><button class="btn" style="margin-top:10px" onclick="startMemory()">↻ Restart</button></article>
 <!-- NEW WORLD QUIZ GAME -->
 <article class="card game-card game-space">
@@ -195,9 +203,77 @@ document.getElementById('points').textContent=points();
 function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast('You have already completed today’s mission.');return}localStorage.setItem('ow5mission',d);addPoints(10);toast('+10 points — thanks for listening with kindness!')}
 function numberAnswer(btn,answer){let box=document.getElementById('numberOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(+b.textContent===answer)b.classList.add('correct')});if(+btn.textContent===answer){document.getElementById('numberResult').textContent='Correct! The differences are +5, +7, +9, then +11. +10 points.';addPoints(10)}else{btn.classList.add('wrong');document.getElementById('numberResult').textContent='The answer is 35. Add consecutive odd numbers: +5, +7, +9, +11.'}document.getElementById('numberResult').style.display='block'}
 function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(b.textContent==='Saturn')b.classList.add('correct')});let r=document.getElementById('quizResult');if(ok){addPoints(10);r.textContent='Correct! Saturn is famous for its bright, extensive ring system. +10 points.'}else{btn.classList.add('wrong');r.textContent='The answer is Saturn, whose rings are especially prominent.'}r.style.display='block'}
-let cards=[],first=null,busy=false,pairs=0;
-function startMemory(){cards=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>Math.random()-.5);first=null;busy=false;pairs=0;document.getElementById('memoryResult').textContent='';let m=document.getElementById('memory');m.innerHTML='';cards.forEach((s,i)=>{let b=document.createElement('button');b.className='option';b.textContent='?';b.dataset.s=s;b.dataset.i=i;b.onclick=()=>flip(b);m.appendChild(b)})}
-function flip(b){if(busy||b.disabled||b.textContent!=='?')return;b.textContent=b.dataset.s;if(!first){first=b;return}if(first.dataset.s===b.dataset.s){first.disabled=b.disabled=true;first.classList.add('correct');b.classList.add('correct');first=null;if(++pairs===3){document.getElementById('memoryResult').textContent='All pairs found! +15 points.';addPoints(15)}}else{busy=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';busy=false},700)}}
+// WORD PATH GAME
+const wordPath = [
+ {from:"COLD", choices:["CORD","GOLD","SOLD"], answer:"CORD"},
+ {from:"CORD", choices:["CARD","WORD","CORK"], answer:"CARD"},
+ {from:"CARD", choices:["WARD","HARD","CARE"], answer:"WARD"},
+ {from:"WARD", choices:["WARM","WALL","WORD"], answer:"WARM"}
+];
+let wordStep=0, wordDone=false;
+function startWordPath(){
+ wordStep=0;wordDone=false;
+ const result=document.getElementById('wordResult');
+ result.style.display='none';result.textContent='';
+ showWordPath();
+}
+function showWordPath(){
+ document.getElementById('wordCurrent').textContent=wordPath[wordStep].from;
+ const box=document.getElementById('wordOptions');box.innerHTML='';
+ [...wordPath[wordStep].choices].sort(()=>Math.random()-.5).forEach(word=>{
+  const b=document.createElement('button');b.className='option';b.textContent=word;
+  b.onclick=()=>chooseWord(word,b);box.appendChild(b);
+ });
+}
+function chooseWord(word,button){
+ if(wordDone||button.disabled)return;
+ const result=document.getElementById('wordResult');
+ if(word!==wordPath[wordStep].answer){
+  button.classList.add('wrong');button.disabled=true;
+  result.textContent='Not quite! Try another word.';result.style.display='block';return;
+ }
+ button.classList.add('correct');
+ [...document.getElementById('wordOptions').children].forEach(b=>b.disabled=true);
+ wordStep++;
+ if(wordStep===wordPath.length){
+  wordDone=true;document.getElementById('wordCurrent').textContent='WARM';
+  result.textContent='🎉 Excellent! You completed the Word Path! +20 points.';
+  result.style.display='block';addPoints(20);return;
+ }
+ result.textContent='Correct! Next word unlocked.';result.style.display='block';
+ setTimeout(()=>{if(!wordDone){result.style.display='none';showWordPath();}},650);
+}
+
+// MEMORY MATCH GAME
+let memoryFirst=null,memoryBusy=false,memoryPairs=0,memoryRound=0;
+function startMemory(){
+ memoryRound++;const round=memoryRound;
+ const symbols=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>Math.random()-.5);
+ memoryFirst=null;memoryBusy=false;memoryPairs=0;
+ document.getElementById('memoryResult').textContent='';
+ const box=document.getElementById('memory');box.innerHTML='';
+ symbols.forEach(symbol=>{
+  const b=document.createElement('button');b.className='option';b.textContent='?';
+  b.dataset.symbol=symbol;b.onclick=()=>flipMemory(b,round);box.appendChild(b);
+ });
+}
+function flipMemory(button,round){
+ if(round!==memoryRound||memoryBusy||button.disabled||button.textContent!=='?')return;
+ button.textContent=button.dataset.symbol;
+ if(!memoryFirst){memoryFirst=button;return;}
+ const first=memoryFirst;memoryFirst=null;
+ if(first.dataset.symbol===button.dataset.symbol){
+  first.disabled=true;button.disabled=true;first.classList.add('correct');button.classList.add('correct');
+  memoryPairs++;
+  if(memoryPairs===3){document.getElementById('memoryResult').textContent='🎉 All pairs found! +15 points.';addPoints(15);}
+ }else{
+  memoryBusy=true;
+  setTimeout(()=>{
+   if(round!==memoryRound)return;
+   first.textContent='?';button.textContent='?';memoryBusy=false;
+  },800);
+ }
+}
 
 // WORLD QUIZ: five randomly selected questions per round.
 const worldQuestions = [
@@ -335,6 +411,7 @@ async function helpfulIdea(id, button){
   localStorage.setItem(voteKey,'1');
   button.textContent='♡ Helpful ('+(data??'✓')+')';
 }
+startWordPath();
 startMemory();
 initCommunity();
 </script>
