@@ -195,9 +195,29 @@ async function shareIdea(){
 }
 async function helpfulIdea(id, button){
   if(!owSupabase)return;
-  button.disabled=true;
-  const {data,error}=await owSupabase.rpc('increment_idea_helpful',{idea_id:id});
-  if(error){button.disabled=false;toast('Could not add your vote.');return}
+
+  const voteKey = 'ow_helpful_voted_' + id;
+
+  if(localStorage.getItem(voteKey)){
+    button.disabled = true;
+    toast('You already marked this idea helpful.');
+    return;
+  }
+
+  button.disabled = true;
+
+  const {data,error}=await owSupabase.rpc(
+    'increment_idea_helpful',
+    {idea_id:id}
+  );
+
+  if(error){
+    button.disabled=false;
+    toast('Could not add your vote.');
+    return;
+  }
+
+  localStorage.setItem(voteKey,'1');
   button.textContent='♡ Helpful ('+(data??'✓')+')';
 }
 startMemory();
