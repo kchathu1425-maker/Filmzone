@@ -222,9 +222,9 @@ function toast(s){let t=document.getElementById('toast');t.textContent=s;t.class
 function points(){return +(localStorage.getItem('ow5points')||0)}
 function addPoints(n){let p=points()+n;localStorage.setItem('ow5points',p);document.getElementById('points').textContent=p}
 document.getElementById('points').textContent=points();
-function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast('You have already completed today’s mission.');return}localStorage.setItem('ow5mission',d);addPoints(10);toast('+10 points — thanks for listening with kindness!')}
-function numberAnswer(btn,answer){let box=document.getElementById('numberOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(+b.textContent===answer)b.classList.add('correct')});if(+btn.textContent===answer){document.getElementById('numberResult').textContent='Correct! The differences are +5, +7, +9, then +11. +10 points.';addPoints(10)}else{btn.classList.add('wrong');document.getElementById('numberResult').textContent='The answer is 35. Add consecutive odd numbers: +5, +7, +9, +11.'}document.getElementById('numberResult').style.display='block'}
-function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(b.textContent==='Saturn')b.classList.add('correct')});let r=document.getElementById('quizResult');if(ok){addPoints(10);r.textContent='Correct! Saturn is famous for its bright, extensive ring system. +10 points.'}else{btn.classList.add('wrong');r.textContent='The answer is Saturn, whose rings are especially prominent.'}r.style.display='block'}
+function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast(owText('You have already completed today’s mission.','ඔබ අද දවසේ මෙහෙවර දැනටමත් සම්පූර්ණ කර තිබෙනවා.'));return}localStorage.setItem('ow5mission',d);addPoints(10);toast(owText('+10 points — thanks for listening with kindness!','+10 ලකුණු — කරුණාවෙන් සවන් දීම ගැන ස්තුතියි!'))}
+function numberAnswer(btn,answer){let box=document.getElementById('numberOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(+b.textContent===answer)b.classList.add('correct')});if(+btn.textContent===answer){document.getElementById('numberResult').textContent=owText('Correct! The differences are +5, +7, +9, then +11. +10 points.','නිවැරදියි! වෙනස්කම් +5, +7, +9 සහ +11 වේ. +10 ලකුණු.');addPoints(10)}else{btn.classList.add('wrong');document.getElementById('numberResult').textContent=owText('The answer is 35. Add consecutive odd numbers: +5, +7, +9, +11.','පිළිතුර 35යි. අනුපිළිවෙළින් ඔත්තේ සංඛ්‍යා එකතු කරන්න: +5, +7, +9, +11.')}document.getElementById('numberResult').style.display='block'}
+function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(b.textContent==='Saturn'||b.textContent==='ශනි')b.classList.add('correct')});let r=document.getElementById('quizResult');if(ok){addPoints(10);r.textContent=owText('Correct! Saturn is famous for its bright, extensive ring system. +10 points.','නිවැරදියි! ශනි ග්‍රහයාගේ දීප්තිමත්, විශාල වළලු පද්ධතිය ප්‍රසිද්ධයි. +10 ලකුණු.')}else{btn.classList.add('wrong');r.textContent=owText('The answer is Saturn, whose rings are especially prominent.','පිළිතුර ශනි ග්‍රහයායි. එහි වළලු විශේෂයෙන් කැපී පෙනේ.')}r.style.display='block'}
 // WORD PATH GAME
 const wordPath = [
  {from:"COLD", choices:["CORD","GOLD","SOLD"], answer:"CORD"},
@@ -252,7 +252,7 @@ function chooseWord(word,button){
  const result=document.getElementById('wordResult');
  if(word!==wordPath[wordStep].answer){
   button.classList.add('wrong');button.disabled=true;
-  result.textContent='Not quite — try one of the other words.';
+  result.textContent=owText('Not quite — try one of the other words.','තවම හරි නැහැ — වෙනත් වචනයක් උත්සාහ කරන්න.');
   result.style.display='block';return;
  }
  button.classList.add('correct');
@@ -260,10 +260,10 @@ function chooseWord(word,button){
  wordStep++;
  if(wordStep>=wordPath.length){
   wordDone=true;document.getElementById('wordCurrent').textContent='WARM';
-  result.textContent='🎉 Excellent! You completed the Word Path! +20 points.';
+  result.textContent=owText('🎉 Excellent! You completed the Word Path! +20 points.','🎉 විශිෂ්ටයි! ඔබ වචන මාර්ගය සම්පූර්ණ කළා! +20 ලකුණු.');
   result.style.display='block';addPoints(20);return;
  }
- result.textContent='Correct! Choose the next word.';
+ result.textContent=owText('Correct! Choose the next word.','නිවැරදියි! ඊළඟ වචනය තෝරන්න.');
  result.style.display='block';
  showWordPath();
 }
@@ -289,7 +289,7 @@ function flipMemory(button,round){
  if(first.dataset.symbol===button.dataset.symbol){
   first.disabled=true;button.disabled=true;first.classList.add('correct');button.classList.add('correct');
   memoryPairs++;
-  if(memoryPairs===3){document.getElementById('memoryResult').textContent='🎉 All pairs found! +15 points.';addPoints(15);}
+  if(memoryPairs===3){document.getElementById('memoryResult').textContent=owText('🎉 All pairs found! +15 points.','🎉 යුගල සියල්ලම සොයාගත්තා! +15 ලකුණු.');addPoints(15);}
  }else{
   memoryBusy=true;
   setTimeout(()=>{
@@ -422,7 +422,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_eBa8nnawR5q9rZ4OpdOl3A_JfBOfKcS";
 let owSupabase = null;
 function setDbStatus(message, good=false){
   const el=document.getElementById('dbStatus');
-  if(el){el.textContent=message;el.style.color=good?'var(--mint)':'var(--muted)'}
+  const si={'Loading shared community ideas…':'ප්‍රජාවේ අදහස් ලබාගනිමින්…','Connected: ideas shared here can be seen by other ONE WORLD visitors.':'සම්බන්ධයි: මෙහි බෙදාගන්නා අදහස් ONE WORLD වෙත පැමිණෙන අයට පෙනේ.','Could not load ideas. Check that the SQL setup has been completed and database policies are enabled.':'අදහස් ලබාගත නොහැකියි. SQL සැකසුම සහ Database අවසර පරීක්ෂා කරන්න.','Connecting to the ONE WORLD community…':'ONE WORLD ප්‍රජාවට සම්බන්ධ වෙමින්…','Could not load the database library. Check your internet connection and refresh.':'Database පහසුකම ලබාගත නොහැකියි. Internet සම්බන්ධතාව පරීක්ෂා කර නැවත Refresh කරන්න.','Online database setup needed: add your Supabase Project URL and anon/public key in this file. Ideas are not public until configured.':'Online Database සැකසුම අවශ්‍යයි. සැකසුම අවසන් වන තුරු අදහස් අන් අයට පෙනෙන්නේ නැහැ.','Database connection failed. Check the project URL and public key.':'Database සම්බන්ධතාව අසාර්ථකයි. Project URL සහ Public Key පරීක්ෂා කරන්න.'};
+  if(el){el.textContent=owLanguage==='si'?(si[message]||message):message;el.style.color=good?'var(--mint)':'var(--muted)'}
 }
 function dailyAnswer(btn, ok){
   const box=document.getElementById('dailyQuestion');
@@ -453,29 +454,20 @@ function dailyAnswer(btn, ok){
 }
 function getLocalIdeas(){try{return JSON.parse(localStorage.getItem('ow7ideas')||'[]')}catch(e){return []}}
 function renderIdeaList(rows, localOnly=false){
-  const root=document.getElementById('ideas'); root.innerHTML='';
-  if(!rows.length){root.innerHTML='<p style="color:var(--muted)">No ideas yet. You can be the first to share a positive idea.</p>';document.getElementById('ideaCount').textContent='0';return}
+  const root=document.getElementById('ideas');root.innerHTML='';
+  if(!rows.length){const empty=document.createElement('p');empty.style.color='var(--muted)';empty.textContent=owText('No ideas yet. You can be the first to share a positive idea.','තවම අදහස් නැහැ. හොඳ අදහසක් බෙදාගන්නා පළමු පුද්ගලයා ඔබ විය හැකියි.');root.appendChild(empty);document.getElementById('ideaCount').textContent='0';return}
+  const cats={'Kindness':'කරුණාව','Learning':'ඉගෙනීම','Creativity':'නිර්මාණශීලීත්වය','Nature':'සොබාදහම','Community':'ප්‍රජාව'};
   rows.forEach(v=>{
     const d=document.createElement('div');d.className='idea';
     const p=document.createElement('div');p.textContent=v.idea||v.text||'';
-    const sm=document.createElement('small');sm.textContent=(v.category||'Community')+' · '+(v.nickname||'Community member')+' · '+new Date(v.created_at||v.date||Date.now()).toLocaleDateString();
-    const bt=document.createElement('button');bt.textContent='♡ Helpful ('+(v.helpful_count??v.likes??0)+')';
-    if(localOnly){bt.disabled=true;bt.title='Helpful votes are available when online database is connected'}
-    else{
-      const voteKey='ow_helpful_voted_'+v.id;
-      if(localStorage.getItem(voteKey)){bt.disabled=true;bt.textContent='✓ Helpful ('+(v.helpful_count??v.likes??0)+')';}
-      bt.onclick=()=>helpfulIdea(v.id,bt);
-    }
-    const reportBtn=document.createElement('button');
-    reportBtn.textContent='⚑ Report';
-    reportBtn.style.marginLeft='12px';
-    const reportKey='ow_reported_'+v.id;
-    if(localStorage.getItem(reportKey)){
-      reportBtn.disabled=true;
-      reportBtn.textContent='✓ Reported';
-    }
-    reportBtn.onclick=()=>reportIdea(v.id,reportBtn);
-    d.append(p,sm,bt,reportBtn);root.appendChild(d);
+    const sm=document.createElement('small');const cat=v.category||'Community';sm.textContent=(owLanguage==='si'?(cats[cat]||cat):cat)+' · '+(v.nickname||'Community member')+' · '+new Date(v.created_at||v.date||Date.now()).toLocaleDateString(owLanguage==='si'?'si-LK':'en');
+    const count=v.helpful_count??v.likes??0;
+    const bt=document.createElement('button');bt.textContent=owText('♡ Helpful (','♡ ප්‍රයෝජනවත් (')+count+')';
+    if(localOnly){bt.disabled=true;bt.title=owText('Helpful votes are available when online database is connected','Helpful ඡන්ද ලබාදීමට Online Database සම්බන්ධතාව අවශ්‍යයි')}
+    else{const voteKey='ow_helpful_voted_'+v.id;if(localStorage.getItem(voteKey)){bt.disabled=true;bt.textContent=owText('✓ Helpful (','✓ ප්‍රයෝජනවත් (')+count+')';}bt.onclick=()=>helpfulIdea(v.id,bt);}
+    const reportBtn=document.createElement('button');reportBtn.textContent=owText('⚑ Report','⚑ වාර්තා කරන්න');reportBtn.style.marginLeft='12px';
+    const reportKey='ow_reported_'+v.id;if(localStorage.getItem(reportKey)){reportBtn.disabled=true;reportBtn.textContent=owText('✓ Reported','✓ වාර්තා කළා');}
+    reportBtn.onclick=()=>reportIdea(v.id,reportBtn);d.append(p,sm,bt,reportBtn);root.appendChild(d);
   });
   document.getElementById('ideaCount').textContent=rows.length;
 }
@@ -499,67 +491,40 @@ async function loadIdeas(){
   renderIdeaList(data||[]);
   setDbStatus('Connected: ideas shared here can be seen by other ONE WORLD visitors.',true);
 }
+async function containsPrivateDetails(value){return /\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b/.test(value)||/(?:\+?\d[\d\s().-]{7,}\d)/.test(value)||/(?:https?:\/\/|www\.)\S+/i.test(value)}
 async function shareIdea(){
-  const input=document.getElementById('ideaInput'), idea=input.value.trim();
-  const nickname=document.getElementById('ideaName').value.trim().replace(/[<>]/g,'').slice(0,24)||'Community member';
+  const input=document.getElementById('ideaInput'),idea=input.value.trim();
+  const rawNickname=document.getElementById('ideaName').value.trim().replace(/[<>]/g,'').slice(0,24);
+  const nickname=containsPrivateDetails(rawNickname)?'Community member':(rawNickname||'Community member');
   const category=document.getElementById('ideaCategory').value;
-  if(idea.length<12){toast('Please write at least 12 characters.');return}
-  if(/(\+?\d[\d\s-]{7,}|\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b)/.test(idea)){toast('Please remove phone numbers or email addresses before sharing.');return}
-  if(!owSupabase){toast('Online community is not connected yet. Your idea is saved on this device for now.');const a=getLocalIdeas();a.unshift({text:idea,nickname,category,date:new Date().toISOString(),likes:0});localStorage.setItem('ow7ideas',JSON.stringify(a.slice(0,30)));input.value='';renderIdeaList(getLocalIdeas(),true);return}
-  const btn=document.getElementById('shareIdeaBtn');btn.disabled=true;btn.textContent='Sharing…';
+  if(idea.length<12){toast(owText('Please write at least 12 characters.','කරුණාකර අවම වශයෙන් අකුරු 12ක් ලියන්න.'));return}
+  if(idea.length>500){toast(owText('Please keep your idea under 500 characters.','ඔබගේ අදහස අකුරු 500කට සීමා කරන්න.'));return}
+  if(containsPrivateDetails(idea)){toast(owText('Please remove phone numbers, email addresses or personal links before sharing. Do not include your full name, home address or school.','බෙදාගැනීමට පෙර දුරකථන අංක, Email ලිපින සහ පුද්ගලික සබැඳි ඉවත් කරන්න. සම්පූර්ණ නම, නිවසේ ලිපිනය හෝ පාසල සඳහන් කරන්න එපා.'));return}
+  if(!owSupabase){toast(owText('Online community is not connected yet. Your idea is saved on this device for now.','Online ප්‍රජාව සම්බන්ධ වී නැහැ. ඔබගේ අදහස දැනට මෙම උපාංගයේ පමණක් සුරකිනවා.'));const a=getLocalIdeas();a.unshift({text:idea,nickname,category,date:new Date().toISOString(),likes:0});localStorage.setItem('ow7ideas',JSON.stringify(a.slice(0,30)));input.value='';renderIdeaList(getLocalIdeas(),true);return}
+  const btn=document.getElementById('shareIdeaBtn');btn.disabled=true;btn.textContent=owText('Sharing…','බෙදාගනිමින්…');
   const {error}=await owSupabase.from('community_ideas').insert({nickname,category,idea});
-  btn.disabled=false;btn.textContent='Share My Idea ↗';
-  if(error){toast('Database error: '+error.message);console.error(error);return}
-  input.value='';toast('Your idea has been shared with the community.');await loadIdeas();
+  btn.disabled=false;btn.textContent=owText('Share My Idea ↗','මගේ අදහස බෙදාගන්න ↗');
+  if(error){toast(owText('Database error: ','Database දෝෂයක්: ')+error.message);console.error(error);return}
+  input.value='';toast(owText('Your idea has been shared with the community.','ඔබගේ අදහස ප්‍රජාව සමඟ බෙදාගත්තා.'));await loadIdeas();
 }
-async function reportIdea(id, button){
-  if(!owSupabase){toast('Reports need the online community connection.');return;}
-  const choices=[
-    'Spam',
-    'Personal information',
-    'Inappropriate content',
-    'Other'
-  ];
-  const answer=window.prompt('Why are you reporting this idea? Enter 1, 2, 3 or 4:\n1. Spam\n2. Personal information\n3. Inappropriate content\n4. Other');
-  if(answer===null)return;
-  const index=Number(answer)-1;
-  if(!Number.isInteger(index)||index<0||index>=choices.length){
-    toast('Please choose a number from 1 to 4.');
-    return;
-  }
-  const reportKey='ow_reported_'+id;
-  if(localStorage.getItem(reportKey)){
-    button.disabled=true;button.textContent='✓ Reported';
-    toast('You have already reported this idea on this device.');
-    return;
-  }
-  button.disabled=true;
-  const {error}=await owSupabase.from('idea_reports').insert({
-    idea_id:id,
-    reason:choices[index]
-  });
-  if(error){
-    button.disabled=false;
-    toast('Report could not be sent. Please try again later.');
-    console.error(error);
-    return;
-  }
-  localStorage.setItem(reportKey,'1');
-  button.textContent='✓ Reported';
-  toast('Thank you. Your report has been submitted.');
+async function reportIdea(id,button){
+  if(!owSupabase){toast(owText('Reports need the online community connection.','Report යැවීමට Online ප්‍රජා සම්බන්ධතාව අවශ්‍යයි.'));return}
+  const choices=['Spam','Personal information','Inappropriate content','Other'];
+  const promptText=owText('Why are you reporting this idea? Enter 1, 2, 3 or 4:\n1. Spam\n2. Personal information\n3. Inappropriate content\n4. Other','මෙම අදහස වාර්තා කරන්නේ ඇයි? 1, 2, 3 හෝ 4 තෝරන්න:\n1. අනවශ්‍ය පණිවිඩ\n2. පුද්ගලික තොරතුරු\n3. නුසුදුසු අන්තර්ගතය\n4. වෙනත්');
+  const answer=window.prompt(promptText);if(answer===null)return;const index=Number(answer)-1;
+  if(!Number.isInteger(index)||index<0||index>=choices.length){toast(owText('Please choose a number from 1 to 4.','කරුණාකර 1 සිට 4 දක්වා අංකයක් තෝරන්න.'));return}
+  const reportKey='ow_reported_'+id;if(localStorage.getItem(reportKey)){button.disabled=true;button.textContent=owText('✓ Reported','✓ වාර්තා කළා');toast(owText('You have already reported this idea on this device.','ඔබ මෙම උපාංගයෙන් මෙම අදහස දැනටමත් වාර්තා කර තිබෙනවා.'));return}
+  button.disabled=true;const {error}=await owSupabase.from('idea_reports').insert({idea_id:id,reason:choices[index]});
+  if(error){button.disabled=false;toast(owText('Report could not be sent. Please try again later.','වාර්තාව යැවීමට නොහැකි වුණා. පසුව නැවත උත්සාහ කරන්න.'));console.error(error);return}
+  localStorage.setItem(reportKey,'1');button.textContent=owText('✓ Reported','✓ වාර්තා කළා');toast(owText('Thank you. Your report has been submitted.','ස්තුතියි. ඔබගේ වාර්තාව යවා ඇත.'));
 }
 
-async function helpfulIdea(id, button){
-  if(!owSupabase)return;
-  const voteKey='ow_helpful_voted_'+id;
-  if(localStorage.getItem(voteKey)){
-    button.disabled=true;toast('You already marked this idea helpful.');return;
-  }
-  button.disabled=true;
-  const {data,error}=await owSupabase.rpc('increment_idea_helpful',{idea_id:id});
-  if(error){button.disabled=false;toast('Could not add your vote.');return;}
-  localStorage.setItem(voteKey,'1');
-  button.textContent='♡ Helpful ('+(data??'✓')+')';
+async function helpfulIdea(id,button){
+  if(!owSupabase)return;const voteKey='ow_helpful_voted_'+id;
+  if(localStorage.getItem(voteKey)){button.disabled=true;toast(owText('You already marked this idea helpful.','ඔබ මෙම අදහසට දැනටමත් ප්‍රයෝජනවත් ලෙස සලකුණු කර තිබෙනවා.'));return}
+  button.disabled=true;const {data,error}=await owSupabase.rpc('increment_idea_helpful',{idea_id:id});
+  if(error){button.disabled=false;toast(owText('Could not add your vote.','ඔබගේ ඡන්දය එක් කිරීමට නොහැකි වුණා.'));return}
+  localStorage.setItem(voteKey,'1');button.textContent=owText('♡ Helpful (','♡ ප්‍රයෝජනවත් (')+(data??'✓')+')';
 }
 
 const OW_SI={
@@ -621,7 +586,7 @@ const OW_SI={
 "Could not load reports. Database admin policies need checking.":"Reports ලබාගත නොහැකියි. Database Admin අවසර පරීක්ෂා කළ යුතුයි.",
 "Remove this idea":"මෙම අදහස ඉවත් කරන්න","Idea removed.":"අදහස ඉවත් කළා.","Could not remove this idea. Check the admin delete policy.":"අදහස ඉවත් කළ නොහැකියි. Admin Delete අවසර පරීක්ෂා කරන්න."
 };
-let owLanguage='en';const owTextState=new WeakMap();
+let owLanguage='en';const owTextState=new WeakMap();function owText(en,si){return owLanguage==='si'?si:en;}
 function translateDocument(){document.documentElement.lang=owLanguage;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const raw=n.nodeValue;if(!raw||!raw.trim())continue;const old=owTextState.get(n);const original=old&&raw===old.last?old.original:raw;const key=original.trim();const translated=owLanguage==='si'?(OW_SI[key]||original):original;if(translated!==raw){const lead=(original.match(/^\\s*/)||[''])[0],trail=(original.match(/\\s*$/)||[''])[0];n.nodeValue=lead+translated.trim()+trail;}owTextState.set(n,{original,last:n.nodeValue})}document.querySelectorAll('[placeholder]').forEach(el=>{const original=el.dataset.owPlaceholder||el.getAttribute('placeholder');if(!el.dataset.owPlaceholder)el.dataset.owPlaceholder=original;const map={'e.g. OceanFriend':'උදා: OceanFriend','Share a positive idea (do not include your full name, address, phone number, school or other private details)...':'හොඳ අදහසක් බෙදාගන්න (නම, ලිපිනය, දුරකථන අංකය, පාසල හෝ පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න)...'};el.setAttribute('placeholder',owLanguage==='si'?(map[original]||original):original)})}
 function setLanguage(lang){owLanguage=lang==='si'?'si':'en';try{localStorage.setItem('ow_language',owLanguage)}catch(e){}const sel=document.getElementById('languageSelect');if(sel)sel.value=owLanguage;translateDocument();refreshWorldQuizLanguage()}
 function initLanguage(){let saved='en';try{saved=localStorage.getItem('ow_language')||'en'}catch(e){}window.setLanguage=setLanguage;window.openAdminPanel=openAdminPanel;const sel=document.getElementById('languageSelect');if(sel){sel.value=saved;sel.onchange=function(){setLanguage(this.value)}}const adminBtn=document.getElementById('adminOpenBtn');if(adminBtn)adminBtn.addEventListener('click',openAdminPanel);setLanguage(saved);}
