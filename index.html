@@ -5,1037 +5,193 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d1d">
 <title>ONE WORLD | Together We Can</title>
-
 <style>
-:root{
- --bg:#080d1d;
- --card:#111c35;
- --line:#293956;
- --purple:#a88bff;
- --blue:#58d9ff;
- --green:#5ee6b1;
- --text:#f5f7ff;
- --muted:#a5b2cc;
-}
+:root{--bg:#080d1d;--card:#111c35;--line:#293956;--purple:#a88bff;--blue:#58d9ff;--green:#5ee6b1;--text:#f5f7ff;--muted:#a5b2cc}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:85px}
-body{
- background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;line-height:1.6;
- overflow-x:hidden;
-}
-button,input,textarea{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-
-/* ANIMATED WORLD BACKGROUND */
-
-.world-background{
- position:fixed;inset:0;z-index:-2;
- overflow:hidden;pointer-events:none;
- background:
- radial-gradient(ellipse at 50% 48%,#172b4b,#080d1d 75%);
-}
-.world-background:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,#080d1d88,transparent 50%,#080d1d88);
-}
-.glow{
- position:absolute;width:400px;height:400px;
- border-radius:50%;filter:blur(100px);
- background:#795cff;opacity:.16;
- left:10%;top:10%;
- animation:glowMove 18s ease-in-out infinite alternate;
-}
-.glow.second{
- left:70%;top:55%;background:#20c7e8;
- animation-delay:-8s;
-}
-@keyframes glowMove{
- to{transform:translate(120px,70px)}
-}
-.world-art{
- position:absolute;width:100%;height:100%;
- inset:0;opacity:.8;
-}
-.world-art .planet{
- transform-origin:600px 390px;
- animation:planetFloat 12s ease-in-out infinite;
-}
-@keyframes planetFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-12px)}
-}
-.orbit{
- transform-origin:600px 390px;
- animation:orbitMove 30s linear infinite;
-}
-.orbit.reverse{animation-direction:reverse;animation-duration:40s}
+body{background:var(--bg);color:var(--text);font-family:Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.world-background{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,#172b4b,#080d1d 75%)}
+.world-background:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080d1d88,transparent 50%,#080d1d88)}
+.glow{position:absolute;width:400px;height:400px;border-radius:50%;filter:blur(100px);background:#795cff;opacity:.16;left:10%;top:10%;animation:glowMove 18s ease-in-out infinite alternate}
+.glow.second{left:70%;top:55%;background:#20c7e8;animation-delay:-8s}
+@keyframes glowMove{to{transform:translate(120px,70px)}}
+.world-art{position:absolute;width:100%;height:100%;inset:0;opacity:.30;transform:translateX(17%)}
+.world-art .planet{transform-origin:600px 390px;animation:planetFloat 12s ease-in-out infinite}
+@keyframes planetFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.orbit{transform-origin:600px 390px;animation:orbitMove 30s linear infinite}.orbit.reverse{animation-direction:reverse;animation-duration:40s}
 @keyframes orbitMove{to{transform:rotate(360deg)}}
-.human{
- transform-box:fill-box;
- transform-origin:center bottom;
- animation:humanMove 4s ease-in-out infinite;
-}
-.human:nth-of-type(even){animation-delay:-2s}
-@keyframes humanMove{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-7px)}
-}
-.lightline{
- stroke-dasharray:10 15;
- animation:lineMove 8s linear infinite;
-}
+.human{transform-box:fill-box;transform-origin:center bottom;animation:humanMove 4s ease-in-out infinite}
+@keyframes humanMove{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.lightline{stroke-dasharray:10 15;animation:lineMove 8s linear infinite}
 @keyframes lineMove{to{stroke-dashoffset:-200}}
-.spark{
- animation:sparkle 3s ease-in-out infinite alternate;
-}
-@keyframes sparkle{
- from{opacity:.2}
- to{opacity:1}
-}
-.floating-dot{
- animation:dotFloat 7s ease-in-out infinite;
-}
-@keyframes dotFloat{
- 50%{transform:translateY(-18px)}
-}
-
-/* HEADER */
-
-header{
- position:sticky;top:0;z-index:50;
- background:#080d1deF;
- backdrop-filter:blur(15px);
- border-bottom:1px solid #ffffff14;
-}
+.spark{animation:sparkle 3s ease-in-out infinite alternate}
+@keyframes sparkle{from{opacity:.2}to{opacity:1}}
 .container{width:min(1120px,92%);margin:auto}
-.nav{
- min-height:72px;display:flex;
- align-items:center;justify-content:space-between;
- gap:15px;
-}
-.logo{font-size:22px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--blue)}
-.navlinks{display:flex;gap:22px}
-.navlinks a{font-size:13px;color:var(--muted)}
-.navlinks a:hover{color:white}
-.smallbtn,.btn{
- border:1px solid var(--line);border-radius:10px;
- padding:10px 15px;color:white;background:#ffffff0b;
-}
-.btn.primary{
- background:linear-gradient(110deg,#8968f8,#42bfe8);
- border:0;font-weight:bold;
-}
-.btn:hover,.smallbtn:hover{filter:brightness(1.2)}
-.menu{display:none}
-
-/* HERO */
-
-.hero{
- min-height:560px;
- display:grid;grid-template-columns:1fr .9fr;
- align-items:center;gap:25px;padding:60px 0 45px;
-}
-.eyebrow{
- display:inline-block;border:1px solid #8b79e966;
- background:#8b79e91a;color:#d3c9ff;
- border-radius:30px;padding:7px 13px;
- font-size:11px;letter-spacing:2px;font-weight:bold;
-}
-.hero h1{
- font-size:clamp(43px,6vw,72px);
- line-height:1.08;margin:23px 0;letter-spacing:-2px;
-}
-.gradient{
- background:linear-gradient(100deg,#b8a4ff,#63dfff);
- background-clip:text;color:transparent;
-}
-.hero p{max-width:530px;color:var(--muted);font-size:16px}
+header{position:sticky;top:0;z-index:50;background:#080d1deF;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff14}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}
+.navlinks{display:flex;gap:22px}.navlinks a{font-size:13px;color:var(--muted)}.navlinks a:hover{color:white}
+.smallbtn,.btn{border:1px solid var(--line);border-radius:10px;padding:10px 15px;color:white;background:#ffffff0b}
+.btn.primary{background:linear-gradient(110deg,#8968f8,#42bfe8);border:0;font-weight:bold}
+.btn:hover,.smallbtn:hover{filter:brightness(1.2)}.menu{display:none}
+.hero{min-height:560px;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:25px;padding:60px 0 45px}
+.hero-copy{position:relative;z-index:3}.eyebrow{display:inline-block;border:1px solid #8b79e966;background:#8b79e91a;color:#d3c9ff;border-radius:30px;padding:7px 13px;font-size:11px;letter-spacing:2px;font-weight:bold}
+.hero h1{font-size:clamp(43px,6vw,72px);line-height:1.08;margin:23px 0;letter-spacing:-2px;text-shadow:0 3px 20px #080d1d}
+.gradient{background:linear-gradient(100deg,#b8a4ff,#63dfff);background-clip:text;color:transparent}
+.hero p{max-width:530px;color:var(--muted);font-size:16px;text-shadow:0 2px 12px #080d1d}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
-.hero-visual{height:390px;display:grid;place-items:center;position:relative}
-.hero-earth{
- width:min(270px,65vw);aspect-ratio:1;
- border-radius:50%;border:1px solid #80dfff80;
- background:
- radial-gradient(circle at 30% 30%,#66dfff65,transparent 40%),
- linear-gradient(145deg,#273f72,#171638);
- box-shadow:0 0 70px #8069ff40,inset -25px -20px 40px #0009;
- position:relative;animation:planetFloat 8s infinite;
-}
-.hero-earth:before{
- content:"";position:absolute;inset:0;border-radius:50%;
- background:
- repeating-linear-gradient(0deg,transparent 0 25px,#9bdcff27 26px 27px),
- repeating-linear-gradient(90deg,transparent 0 25px,#9bdcff27 26px 27px);
-}
-.hero-orbit{
- position:absolute;width:360px;height:120px;
- border:1px solid #a78cff8a;border-radius:50%;
- transform:rotate(-25deg);
-}
-.hero-orbit.two{transform:rotate(30deg);width:390px;height:140px}
-.earth-caption{
- position:absolute;bottom:0;background:#111c35e8;
- border:1px solid var(--line);border-radius:30px;
- padding:9px 17px;font-size:12px;
-}
-
-/* COMMON SECTIONS */
-
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- border:1px solid var(--line);border-radius:17px;
- background:#101a31dd;margin-bottom:45px;
-}
-.stat{text-align:center;padding:18px}
-.stat:not(:last-child){border-right:1px solid var(--line)}
-.stat strong{display:block;font-size:24px;color:var(--blue)}
-.stat span{font-size:12px;color:var(--muted)}
-section.content{padding:35px 0 45px}
-.heading{margin-bottom:22px}
-.heading small{color:var(--purple);letter-spacing:2px;font-weight:bold}
-.heading h2{font-size:29px;margin:5px 0}
-.heading p{color:var(--muted);font-size:13px}
+.hero-visual{height:390px;display:grid;place-items:center;position:relative;z-index:2}
+.hero-earth{width:min(270px,65vw);aspect-ratio:1;border-radius:50%;border:1px solid #80dfff80;background:radial-gradient(circle at 30% 30%,#66dfff65,transparent 40%),linear-gradient(145deg,#273f72,#171638);box-shadow:0 0 70px #8069ff40,inset -25px -20px 40px #0009;position:relative;animation:planetFloat 8s infinite}
+.hero-earth:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 25px,#9bdcff27 26px 27px),repeating-linear-gradient(90deg,transparent 0 25px,#9bdcff27 26px 27px)}
+.hero-orbit{position:absolute;width:360px;height:120px;border:1px solid #a78cff8a;border-radius:50%;transform:rotate(-25deg)}.hero-orbit.two{transform:rotate(30deg);width:390px;height:140px}
+.earth-caption{position:absolute;bottom:0;background:#111c35e8;border:1px solid var(--line);border-radius:30px;padding:9px 17px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:17px;background:#101a31dd;margin-bottom:45px}
+.stat{text-align:center;padding:18px}.stat:not(:last-child){border-right:1px solid var(--line)}.stat strong{display:block;font-size:24px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+section.content{padding:35px 0 45px}.heading{margin-bottom:22px}.heading small{color:var(--purple);letter-spacing:2px;font-weight:bold}.heading h2{font-size:29px;margin:5px 0}.heading p{color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
-.card{
- background:linear-gradient(145deg,#111d37f2,#0e172cf2);
- border:1px solid var(--line);border-radius:21px;
- padding:23px;min-width:0;transition:.2s;
-}
-.card:hover{border-color:#8875da88;transform:translateY(-2px)}
-.icon{font-size:30px}
-.card h3{font-size:20px;margin:8px 0}
-.card p{color:var(--muted);font-size:14px}
-.tag{
- font-size:10px;letter-spacing:1px;color:#c9b8ff;
- border:1px solid #9b7bff55;padding:5px 10px;
- border-radius:30px;display:inline-block;
-}
+.card{background:linear-gradient(145deg,#111d37f2,#0e172cf2);border:1px solid var(--line);border-radius:21px;padding:23px;min-width:0;transition:.2s}
+.card:hover{border-color:#8875da88;transform:translateY(-2px)}.icon{font-size:30px}.card h3{font-size:20px;margin:8px 0}.card p{color:var(--muted);font-size:14px}
+.tag{font-size:10px;letter-spacing:1px;color:#c9b8ff;border:1px solid #9b7bff55;padding:5px 10px;border-radius:30px;display:inline-block}
 .quote{font-size:21px!important;color:white!important;margin:15px 0}
 .answergrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-.answer{
- padding:12px;text-align:left;color:white;
- background:#192846;border:1px solid #314361;
- border-radius:10px;
-}
-.answer:hover{border-color:var(--purple)}
-.answer:disabled{opacity:.85;cursor:default}
-.correct{background:#164d3d!important;border-color:var(--green)!important}
-.wrong{background:#542a38!important;border-color:#ff8282!important}
-.result{
- display:none;margin-top:14px;padding:12px;
- background:#172c40;border-radius:10px;
- color:var(--green);font-size:13px;
-}
-.points{color:#e5d7ff;font-size:12px;margin-top:12px}
-.gamebox{background:#0b152c;border-radius:14px;padding:16px;margin-top:15px}
-.gamebig{
- text-align:center;font-size:28px;letter-spacing:4px;
- color:#c8b8ff;font-weight:bold;margin:15px 0;
-}
-input,textarea{
- width:100%;background:#0a142a;border:1px solid #30415f;
- color:white;padding:12px;border-radius:10px;outline:none;
-}
-input:focus,textarea:focus{border-color:var(--purple)}
-textarea{min-height:100px;resize:vertical;margin:12px 0}
-.mission{background:linear-gradient(120deg,#102e35,#1d2045)}
-.mission li{margin:8px 0;color:#dce8f3;font-size:14px}
-.mission ul{padding-left:20px;margin-top:12px}
-.community{background:linear-gradient(145deg,#162847,#242044)}
-.idea{
- background:#0d1930;border:1px solid var(--line);
- border-radius:12px;padding:14px;margin-top:10px;
- overflow-wrap:anywhere;
-}
-.idea small{display:block;color:var(--muted);margin-top:7px}
-.idea-actions{display:flex;gap:12px;margin-top:9px}
-.idea-actions button{background:none;color:#a8dfff;border:0;font-size:12px}
-.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.row input{flex:1;min-width:100px}
-footer{border-top:1px solid var(--line);padding:35px 0;margin-top:30px}
-.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer p{color:var(--muted);font-size:12px;margin-top:8px}
-.toast{
- position:fixed;bottom:20px;left:50%;
- transform:translate(-50%,100px);
- opacity:0;background:#19334a;border:1px solid #43819a;
- border-radius:12px;padding:12px 18px;z-index:100;
- transition:.3s;font-size:13px;
-}
-.toast.show{transform:translate(-50%,0);opacity:1}
-
-@media(max-width:760px){
- .nav{flex-wrap:wrap;padding:12px 0}
- .menu{display:block}
- .navlinks{
-  display:none;width:100%;flex-direction:column;
-  gap:13px;padding:10px 0;
- }
- .navlinks.open{display:flex}
- .hero{grid-template-columns:1fr;text-align:center;padding-top:45px}
- .hero p{margin:auto}
- .actions{justify-content:center}
- .hero-visual{height:320px}
- .hero h1{font-size:48px}
-}
-@media(max-width:550px){
- .grid{grid-template-columns:1fr}
- .stats .stat{padding:13px 5px}
- .stat strong{font-size:19px}
- .stat span{font-size:10px}
- .heading h2{font-size:24px}
- .card{padding:19px}
- .answergrid{grid-template-columns:1fr}
- .world-art{opacity:.55}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{
-  animation-duration:.01ms!important;
-  animation-iteration-count:1!important;
-  scroll-behavior:auto!important;
- }
-}
+.answer{padding:12px;text-align:left;color:white;background:#192846;border:1px solid #314361;border-radius:10px}
+.answer:hover{border-color:var(--purple)}.answer:disabled{opacity:.85;cursor:default}
+.correct{background:#164d3d!important;border-color:var(--green)!important}.wrong{background:#542a38!important;border-color:#ff8282!important}
+.result{display:none;margin-top:14px;padding:12px;background:#172c40;border-radius:10px;color:var(--green);font-size:13px}
+.mission{background:linear-gradient(120deg,#102e35,#1d2045)}.mission li{margin:8px 0;color:#dce8f3;font-size:14px}.mission ul{padding-left:20px;margin-top:12px}
+.gamebox{background:#0b152c;border-radius:14px;padding:16px;margin-top:15px}.gamebig{text-align:center;font-size:25px;letter-spacing:3px;color:#c8b8ff;font-weight:bold;margin:15px 0}
+input,textarea{width:100%;background:#0a142a;border:1px solid #30415f;color:white;padding:12px;border-radius:10px;outline:none}
+input:focus,textarea:focus{border-color:var(--purple)}textarea{min-height:100px;resize:vertical;margin:12px 0}
+.community{background:linear-gradient(145deg,#162847,#242044)}.idea{background:#0d1930;border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
+.idea small{display:block;color:var(--muted);margin-top:7px}.idea-actions{display:flex;gap:12px;margin-top:9px}.idea-actions button{background:none;color:#a8dfff;border:0;font-size:12px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.row input{flex:1;min-width:100px}
+footer{border-top:1px solid var(--line);padding:35px 0;margin-top:30px}.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer p{color:var(--muted);font-size:12px;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);opacity:0;background:#19334a;border:1px solid #43819a;border-radius:12px;padding:12px 18px;z-index:100;transition:.3s;font-size:13px}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:760px){.nav{flex-wrap:wrap;padding:12px 0}.menu{display:block}.navlinks{display:none;width:100%;flex-direction:column;gap:13px;padding:10px 0}.navlinks.open{display:flex}.hero{grid-template-columns:1fr;text-align:center;padding-top:45px}.hero p{margin:auto}.actions{justify-content:center}.hero-visual{height:320px}.hero h1{font-size:48px}.world-art{opacity:.22;transform:translateX(12%)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}.stats .stat{padding:13px 5px}.stat strong{font-size:19px}.stat span{font-size:10px}.heading h2{font-size:24px}.card{padding:19px}.answergrid{grid-template-columns:1fr}.world-art{opacity:.18}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<!-- WORLD ANIMATION -->
 <div class="world-background">
- <div class="glow"></div>
- <div class="glow second"></div>
-
- <svg class="world-art" viewBox="0 0 1200 800"
-      preserveAspectRatio="xMidYMid slice"
-      xmlns="http://www.w3.org/2000/svg">
-
+ <div class="glow"></div><div class="glow second"></div>
+ <svg class="world-art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
   <defs>
-   <radialGradient id="earth" cx="35%" cy="30%">
-    <stop offset="0%" stop-color="#65eaff"/>
-    <stop offset="55%" stop-color="#245b91"/>
-    <stop offset="100%" stop-color="#10183e"/>
-   </radialGradient>
-
-   <linearGradient id="land" x2="1" y2="1">
-    <stop stop-color="#65efc1"/>
-    <stop offset="1" stop-color="#55a8cf"/>
-   </linearGradient>
-
-   <filter id="lightGlow">
-    <feGaussianBlur stdDeviation="8" result="blur"/>
-    <feMerge>
-     <feMergeNode in="blur"/>
-     <feMergeNode in="SourceGraphic"/>
-    </feMerge>
-   </filter>
-
-   <clipPath id="planetClip">
-    <circle cx="600" cy="390" r="190"/>
-   </clipPath>
+   <radialGradient id="earth" cx="35%" cy="30%"><stop offset="0%" stop-color="#65eaff"/><stop offset="55%" stop-color="#245b91"/><stop offset="100%" stop-color="#10183e"/></radialGradient>
+   <linearGradient id="land" x2="1" y2="1"><stop stop-color="#65efc1"/><stop offset="1" stop-color="#55a8cf"/></linearGradient>
+   <filter id="lightGlow"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   <clipPath id="planetClip"><circle cx="600" cy="390" r="190"/></clipPath>
   </defs>
-
-  <!-- Planet glow -->
-  <circle cx="600" cy="390" r="230"
-   fill="#37baff" opacity=".09" filter="url(#lightGlow)"/>
-
-  <!-- Planet -->
+  <circle cx="600" cy="390" r="230" fill="#37baff" opacity=".09" filter="url(#lightGlow)"/>
   <g class="planet">
-   <circle cx="600" cy="390" r="190"
-    fill="url(#earth)" stroke="#78eaff" stroke-width="2"/>
-
-   <g clip-path="url(#planetClip)">
-    <g fill="none" stroke="#8cecff" opacity=".28">
-     <ellipse cx="600" cy="390" rx="80" ry="190"/>
-     <ellipse cx="600" cy="390" rx="145" ry="190"/>
-     <path d="M405 320 Q600 365 795 320"/>
-     <path d="M405 390 Q600 435 795 390"/>
-     <path d="M405 460 Q600 505 795 460"/>
-    </g>
-
-    <g fill="url(#land)" opacity=".9">
-     <path d="M475 255 L520 240 555 265 540 295
-      570 320 548 350 510 340 490 370
-      455 350 445 310Z"/>
-     <path d="M555 410 L595 420 615 465
-      595 510 580 565 555 520 550 470Z"/>
-     <path d="M630 265 L685 240 730 270
-      770 310 745 340 710 330 690 370
-      650 345 615 310Z"/>
-     <path d="M650 385 L700 370 735 410
-      720 460 680 485 650 450Z"/>
-    </g>
+   <circle cx="600" cy="390" r="190" fill="url(#earth)" stroke="#78eaff" stroke-width="2"/>
+   <g clip-path="url(#planetClip)" fill="none" stroke="#8cecff" opacity=".28">
+    <ellipse cx="600" cy="390" rx="80" ry="190"/><ellipse cx="600" cy="390" rx="145" ry="190"/>
+    <path d="M405 320 Q600 365 795 320"/><path d="M405 390 Q600 435 795 390"/><path d="M405 460 Q600 505 795 460"/>
+   </g>
+   <g clip-path="url(#planetClip)" fill="url(#land)" opacity=".9">
+    <path d="M475 255 L520 240 555 265 540 295 570 320 548 350 510 340 490 370 455 350 445 310Z"/>
+    <path d="M555 410 L595 420 615 465 595 510 580 565 555 520 550 470Z"/>
+    <path d="M630 265 L685 240 730 270 770 310 745 340 710 330 690 370 650 345 615 310Z"/>
+    <path d="M650 385 L700 370 735 410 720 460 680 485 650 450Z"/>
    </g>
   </g>
-
-  <!-- Orbit rings -->
-  <ellipse class="orbit" cx="600" cy="390" rx="365" ry="120"
-   fill="none" stroke="#a98cff" stroke-width="2" opacity=".65"
-   transform="rotate(-22 600 390)"/>
-
-  <ellipse class="orbit reverse" cx="600" cy="390" rx="340" ry="155"
-   fill="none" stroke="#58d9ff" stroke-width="1.5" opacity=".5"
-   transform="rotate(28 600 390)"/>
-
-  <!-- Connection paths -->
+  <ellipse class="orbit" cx="600" cy="390" rx="365" ry="120" fill="none" stroke="#a98cff" stroke-width="2" opacity=".65"/>
+  <ellipse class="orbit reverse" cx="600" cy="390" rx="340" ry="155" fill="none" stroke="#58d9ff" stroke-width="1.5" opacity=".5"/>
   <g fill="none" stroke="#63e8ff" stroke-width="2" opacity=".7">
-   <path class="lightline" d="M155 250 Q350 120 600 390"/>
-   <path class="lightline" d="M1040 250 Q850 120 600 390"/>
-   <path class="lightline" d="M310 590 Q430 700 600 390"/>
-   <path class="lightline" d="M890 590 Q770 700 600 390"/>
+   <path class="lightline" d="M155 250 Q350 120 600 390"/><path class="lightline" d="M1040 250 Q850 120 600 390"/>
+   <path class="lightline" d="M310 590 Q430 700 600 390"/><path class="lightline" d="M890 590 Q770 700 600 390"/>
    <path class="lightline" d="M600 100 Q600 200 600 390"/>
   </g>
-
-  <!-- People -->
-  <g class="human" fill="#8cecff">
-   <circle cx="155" cy="250" r="17"/>
-   <path d="M125 275 Q155 260 185 275 L195 360
-    Q155 380 115 360Z"/>
-   <path d="M125 350 L120 405 M180 350 L190 405"
-    stroke="#8cecff" stroke-width="13" stroke-linecap="round"/>
-  </g>
-
-  <g class="human" fill="#b9a4ff">
-   <circle cx="1040" cy="250" r="17"/>
-   <path d="M1010 275 Q1040 260 1070 275 L1080 360
-    Q1040 380 1000 360Z"/>
-   <path d="M1015 350 L1005 405 M1065 350 L1075 405"
-    stroke="#b9a4ff" stroke-width="13" stroke-linecap="round"/>
-  </g>
-
-  <g class="human" fill="#5ee6b1">
-   <circle cx="310" cy="590" r="17"/>
-   <path d="M282 615 Q310 595 338 615 L345 680
-    Q310 695 275 680Z"/>
-   <path d="M290 675 L285 720 M330 675 L338 720"
-    stroke="#5ee6b1" stroke-width="12" stroke-linecap="round"/>
-  </g>
-
-  <g class="human" fill="#8cecff">
-   <circle cx="890" cy="590" r="17"/>
-   <path d="M862 615 Q890 595 918 615 L925 680
-    Q890 695 855 680Z"/>
-   <path d="M870 675 L865 720 M910 675 L918 720"
-    stroke="#8cecff" stroke-width="12" stroke-linecap="round"/>
-  </g>
-
-  <g class="human" fill="#b9a4ff">
-   <circle cx="600" cy="90" r="16"/>
-   <path d="M575 115 Q600 100 625 115 L635 175
-    Q600 190 565 175Z"/>
-  </g>
-
-  <!-- Connection lights -->
-  <g fill="#75f6d2" filter="url(#lightGlow)">
-   <circle class="spark" cx="155" cy="250" r="5"/>
-   <circle class="spark" cx="1040" cy="250" r="5"/>
-   <circle class="spark" cx="310" cy="590" r="5"/>
-   <circle class="spark" cx="890" cy="590" r="5"/>
-   <circle class="spark" cx="600" cy="390" r="6"/>
-  </g>
-
-  <!-- Stars -->
-  <g fill="#fff">
-   <circle class="spark" cx="100" cy="120" r="3"/>
-   <circle class="spark" cx="350" cy="150" r="2"/>
-   <circle class="spark" cx="900" cy="130" r="3"/>
-   <circle class="spark" cx="1100" cy="450" r="2"/>
-   <circle class="spark" cx="200" cy="490" r="3"/>
-   <circle class="spark" cx="1000" cy="700" r="2"/>
-   <circle class="spark" cx="450" cy="700" r="2"/>
-  </g>
+  <g class="human" fill="#8cecff"><circle cx="155" cy="250" r="17"/><path d="M125 275 Q155 260 185 275 L195 360 Q155 380 115 360Z"/><path d="M125 350 L120 405 M180 350 L190 405" stroke="#8cecff" stroke-width="13" stroke-linecap="round"/></g>
+  <g class="human" fill="#b9a4ff"><circle cx="1040" cy="250" r="17"/><path d="M1010 275 Q1040 260 1070 275 L1080 360 Q1040 380 1000 360Z"/><path d="M1015 350 L1005 405 M1065 350 L1075 405" stroke="#b9a4ff" stroke-width="13" stroke-linecap="round"/></g>
+  <g class="human" fill="#5ee6b1"><circle cx="310" cy="590" r="17"/><path d="M282 615 Q310 595 338 615 L345 680 Q310 695 275 680Z"/><path d="M290 675 L285 720 M330 675 L338 720" stroke="#5ee6b1" stroke-width="12" stroke-linecap="round"/></g>
+  <g class="human" fill="#8cecff"><circle cx="890" cy="590" r="17"/><path d="M862 615 Q890 595 918 615 L925 680 Q890 695 855 680Z"/><path d="M870 675 L865 720 M910 675 L918 720" stroke="#8cecff" stroke-width="12" stroke-linecap="round"/></g>
+  <g class="human" fill="#b9a4ff"><circle cx="600" cy="90" r="16"/><path d="M575 115 Q600 100 625 115 L635 175 Q600 190 565 175Z"/></g>
+  <g fill="#75f6d2" filter="url(#lightGlow)"><circle class="spark" cx="155" cy="250" r="5"/><circle class="spark" cx="1040" cy="250" r="5"/><circle class="spark" cx="310" cy="590" r="5"/><circle class="spark" cx="890" cy="590" r="5"/><circle class="spark" cx="600" cy="390" r="6"/></g>
+  <g fill="#fff"><circle class="spark" cx="100" cy="120" r="3"/><circle class="spark" cx="350" cy="150" r="2"/><circle class="spark" cx="900" cy="130" r="3"/><circle class="spark" cx="1100" cy="450" r="2"/><circle class="spark" cx="200" cy="490" r="3"/><circle class="spark" cx="1000" cy="700" r="2"/><circle class="spark" cx="450" cy="700" r="2"/></g>
  </svg>
 </div>
-
-<header>
- <div class="container nav">
-  <a href="#home" class="logo">ONE <span>WORLD</span> 🌍</a>
-
-  <button class="smallbtn menu" onclick="toggleMenu()">☰</button>
-
-  <nav class="navlinks" id="navlinks">
-   <a href="#home">Home</a>
-   <a href="#daily">Daily World</a>
-   <a href="#games">Games</a>
-   <a href="#community">Community</a>
-  </nav>
-
-  <button class="smallbtn" onclick="showToast('Welcome to ONE WORLD!')">
-   🌐 World
-  </button>
- </div>
-</header>
-
+<header><div class="container nav">
+ <a href="#home" class="logo">ONE <span>WORLD</span> 🌍</a>
+ <button class="smallbtn menu" onclick="toggleMenu()">☰</button>
+ <nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#daily">Daily World</a><a href="#games">Games</a><a href="#community">Community</a></nav>
+ <button class="smallbtn" onclick="showToast('Welcome to ONE WORLD!')">🌐 World</button>
+</div></header>
 <main>
-
-<!-- HOME -->
 <section class="container hero" id="home">
- <div>
+ <div class="hero-copy">
   <span class="eyebrow">🌍 ONE PLANET · ONE COMMUNITY</span>
-
-  <h1>Different People.<br>
-   <span class="gradient">One World.</span>
-  </h1>
-
-  <p>
-   A place where people connect, share knowledge,
-   play creative games and build a kinder world together.
-  </p>
-
-  <div class="actions">
-   <a class="btn primary" href="#community">Join the Community →</a>
-   <a class="btn" href="#games">🎮 Explore Games</a>
-  </div>
-
-  <p style="margin-top:20px">
-   ✨ Together, even small ideas can make a difference.
-  </p>
+  <h1>Different People.<br><span class="gradient">One World.</span></h1>
+  <p>A place where people connect, share knowledge, play creative games and build a kinder world together.</p>
+  <div class="actions"><a class="btn primary" href="#community">Join the Community →</a><a class="btn" href="#games">🎮 Explore Games</a></div>
+  <p style="margin-top:20px">✨ Together, even small ideas can make a difference.</p>
  </div>
-
- <div class="hero-visual">
-  <div class="hero-orbit"></div>
-  <div class="hero-orbit two"></div>
-  <div class="hero-earth"></div>
-  <div class="earth-caption">💙 Connected by kindness</div>
- </div>
+ <div class="hero-visual"><div class="hero-orbit"></div><div class="hero-orbit two"></div><div class="hero-earth"></div><div class="earth-caption">💙 Connected by kindness</div></div>
 </section>
-
-<!-- STATS -->
 <div class="container stats">
- <div class="stat">
-  <strong>01</strong>
-  <span>Shared Planet</span>
- </div>
- <div class="stat">
-  <strong id="pointDisplay">0</strong>
-  <span>Your Points</span>
- </div>
- <div class="stat">
-  <strong id="ideaCount">0</strong>
-  <span>Local Ideas</span>
- </div>
+ <div class="stat"><strong>01</strong><span>Shared Planet</span></div>
+ <div class="stat"><strong id="pointDisplay">0</strong><span>Your Points</span></div>
+ <div class="stat"><strong id="ideaCount">0</strong><span>Local Ideas</span></div>
 </div>
-
-<!-- DAILY -->
 <section class="container content" id="daily">
- <div class="heading">
-  <small>DAILY INSPIRATION</small>
-  <h2>✨ A Little Goodness Every Day</h2>
-  <p>Discover, learn and make someone's day better.</p>
- </div>
-
+ <div class="heading"><small>DAILY INSPIRATION</small><h2>✨ A Little Goodness Every Day</h2><p>Discover, learn and make someone's day better.</p></div>
  <div class="grid">
-  <article class="card">
-   <div class="icon">🌅</div>
-   <span class="tag">HAPPINESS</span>
-   <h3>A Thought for Today</h3>
-   <p class="quote">
-    "A better world begins when we make room for someone else's happiness."
-   </p>
-   <p>Kindness does not need to be big to be meaningful.</p>
-  </article>
-
-  <article class="card">
-   <div class="icon">🧠</div>
-   <span class="tag">KNOWLEDGE</span>
-   <h3>Did You Know?</h3>
-   <p style="margin:15px 0">
-    A group of flamingos is called a flamboyance.
-   </p>
-   <p>It is a delightful collective noun used for these social birds.</p>
-  </article>
+  <article class="card"><div class="icon">🌅</div><span class="tag">HAPPINESS</span><h3>A Thought for Today</h3><p class="quote">"A better world begins when we make room for someone else's happiness."</p><p>Kindness does not need to be big to be meaningful.</p></article>
+  <article class="card"><div class="icon">🧠</div><span class="tag">KNOWLEDGE</span><h3>Did You Know?</h3><p style="margin:15px 0">A group of flamingos is called a flamboyance.</p><p>It is a delightful collective noun used for these social birds.</p></article>
  </div>
 </section>
-
-<!-- KINDNESS -->
 <section class="container content">
- <div class="heading">
-  <small>MAKE A DIFFERENCE</small>
-  <h2>💚 Kindness Mission</h2>
- </div>
-
- <div class="card mission">
-  <div class="icon">🤝</div>
-  <span class="tag">TODAY'S MISSION</span>
-  <h3>Help Someone Learn</h3>
-  <p>Share one useful thing you know with someone who may find it helpful.</p>
-
-  <ul>
-   <li>Teach a simple skill.</li>
-   <li>Share a helpful learning resource.</li>
-   <li>Listen patiently to someone's question.</li>
-  </ul>
-
-  <button class="btn primary" style="margin-top:16px"
-   onclick="completeMission()">
-   I Completed This Mission ✓
-  </button>
- </div>
+ <div class="heading"><small>MAKE A DIFFERENCE</small><h2>💚 Kindness Mission</h2></div>
+ <div class="card mission"><div class="icon">🤝</div><span class="tag">TODAY'S MISSION</span><h3>Help Someone Learn</h3><p>Share one useful thing you know with someone who may find it helpful.</p>
+ <ul><li>Teach a simple skill.</li><li>Share a helpful learning resource.</li><li>Listen patiently to someone's question.</li></ul>
+ <button class="btn primary" style="margin-top:16px" onclick="completeMission()">I Completed This Mission ✓</button></div>
 </section>
-
-<!-- GAMES -->
 <section class="container content" id="games">
- <div class="heading">
-  <small>PLAY · THINK · DISCOVER</small>
-  <h2>🎮 ONE WORLD Game Zone</h2>
-  <p>Play, earn points and challenge your mind.</p>
- </div>
-
+ <div class="heading"><small>PLAY · THINK · DISCOVER</small><h2>🎮 ONE WORLD Game Zone</h2><p>Play, earn points and challenge your mind.</p></div>
  <div class="grid">
-
-  <!-- NUMBER PUZZLE -->
-  <article class="card">
-   <div class="icon">🔢</div>
-   <span class="tag">NUMBER PUZZLE</span>
-   <h3>Find the Missing Number</h3>
-   <p>2 · 6 · 12 · 20 · ?</p>
-
-   <div class="answergrid" id="numberAnswers">
-    <button class="answer" onclick="numberAnswer(this,30)">30</button>
-    <button class="answer" onclick="numberAnswer(this,32)">32</button>
-    <button class="answer" onclick="numberAnswer(this,42)">42</button>
-    <button class="answer" onclick="numberAnswer(this,48)">48</button>
-   </div>
-
-   <div class="result" id="numberResult"></div>
+  <article class="card"><div class="icon">🔢</div><span class="tag">NUMBER PUZZLE</span><h3>Find the Missing Number</h3><p>2 · 6 · 12 · 20 · ?</p>
+   <div class="answergrid" id="numberAnswers"><button class="answer" onclick="numberAnswer(this,30)">30</button><button class="answer" onclick="numberAnswer(this,32)">32</button><button class="answer" onclick="numberAnswer(this,42)">42</button><button class="answer" onclick="numberAnswer(this,48)">48</button></div><div class="result" id="numberResult"></div>
   </article>
-
-  <!-- QUIZ -->
-  <article class="card">
-   <div class="icon">🧠</div>
-   <span class="tag">WORLD QUIZ</span>
-   <h3>Which planet is famous for its rings?</h3>
-
-   <div class="answergrid" id="worldAnswers">
-    <button class="answer" onclick="worldAnswer(this,false)">Earth</button>
-    <button class="answer" onclick="worldAnswer(this,true)">Saturn</button>
-    <button class="answer" onclick="worldAnswer(this,false)">Mars</button>
-    <button class="answer" onclick="worldAnswer(this,false)">Mercury</button>
-   </div>
-
-   <div class="result" id="worldResult"></div>
+  <article class="card"><div class="icon">🧠</div><span class="tag">WORLD QUIZ</span><h3>Which planet is famous for its rings?</h3>
+   <div class="answergrid" id="worldAnswers"><button class="answer" onclick="worldAnswer(this,false)">Earth</button><button class="answer" onclick="worldAnswer(this,true)">Saturn</button><button class="answer" onclick="worldAnswer(this,false)">Mars</button><button class="answer" onclick="worldAnswer(this,false)">Mercury</button></div><div class="result" id="worldResult"></div>
   </article>
-
-  <!-- WORD GAME -->
-  <article class="card">
-   <div class="icon">🔤</div>
-   <span class="tag">WORD CHALLENGE</span>
-   <h3>Build the Word Bridge</h3>
-   <p>Change one letter at a time to connect COLD to WARM.</p>
-
-   <div class="gamebig">COLD → ? → ? → ? → WARM</div>
-
-   <button class="btn primary" onclick="wordSolution()">
-    Show Solution
-   </button>
-
-   <div class="result" id="wordResult"></div>
-  </article>
-
-  <!-- MEMORY GAME -->
-  <article class="card">
-   <div class="icon">🧩</div>
-   <span class="tag">MEMORY GAME</span>
-   <h3>Find the Matching Pairs</h3>
-   <p>Choose two cards. Find all three matching pairs.</p>
-
-   <div id="memoryBoard"
-    style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px">
-   </div>
-
-   <p id="memoryResult" style="margin-top:12px;color:var(--green)"></p>
-
-   <button class="btn" style="margin-top:12px" onclick="startMemory()">
-    ↻ Restart Game
-   </button>
-  </article>
-
+  <article class="card"><div class="icon">🔤</div><span class="tag">WORD CHALLENGE</span><h3>Build the Word Bridge</h3><p>Change one letter at a time to connect COLD to WARM.</p><div class="gamebig">COLD → ? → ? → ? → WARM</div><button class="btn primary" onclick="wordSolution()">Show Solution</button><div class="result" id="wordResult"></div></article>
+  <article class="card"><div class="icon">🧩</div><span class="tag">MEMORY GAME</span><h3>Find the Matching Pairs</h3><p>Choose two cards. Find all three matching pairs.</p><div id="memoryBoard" style="display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px"></div><p id="memoryResult" style="margin-top:12px;color:var(--green)"></p><button class="btn" style="margin-top:12px" onclick="startMemory()">↻ Restart Game</button></article>
  </div>
 </section>
-
-<!-- COMMUNITY -->
 <section class="container content" id="community">
- <div class="heading">
-  <small>ONE PLANET · MANY VOICES</small>
-  <h2>🌍 Global Community</h2>
-  <p>Share an idea that could make the world a little better.</p>
- </div>
-
- <div class="card community">
-  <div class="icon">💬</div>
-  <span class="tag">COMMUNITY QUESTION</span>
-
-  <h3>What is one helpful idea you would share with the world?</h3>
-
-  <p>
-   It could be about learning, creativity, nature,
-   kindness or helping your community.
-  </p>
-
-  <textarea id="ideaInput" maxlength="400"
-   placeholder="Write your idea here..."></textarea>
-
-  <button class="btn primary" onclick="publishIdea()">
-   Share My Idea ✨
-  </button>
-
-  <p style="font-size:11px;margin-top:12px">
-   Demo version: ideas are stored in this browser only.
-   Do not share private details.
-  </p>
-
-  <div style="margin-top:25px">
-   <h3>💡 Community Ideas</h3>
-   <div id="ideaList"></div>
-  </div>
+ <div class="heading"><small>ONE PLANET · MANY VOICES</small><h2>🌍 Global Community</h2><p>Share an idea that could make the world a little better.</p></div>
+ <div class="card community"><div class="icon">💬</div><span class="tag">COMMUNITY QUESTION</span><h3>What is one helpful idea you would share with the world?</h3><p>It could be about learning, creativity, nature, kindness or helping your community.</p>
+ <textarea id="ideaInput" maxlength="400" placeholder="Write your idea here..."></textarea><button class="btn primary" onclick="publishIdea()">Share My Idea ✨</button>
+ <p style="font-size:11px;margin-top:12px">Demo version: ideas are stored in this browser only. Do not share private details.</p>
+ <div style="margin-top:25px"><h3>💡 Community Ideas</h3><div id="ideaList"></div></div>
  </div>
 </section>
-
-<!-- END -->
-<section class="container content">
- <div class="card" style="text-align:center;padding:38px 20px">
-  <div style="font-size:45px">🌎</div>
-  <h2>One World. Many Dreams.</h2>
-
-  <p style="max-width:600px;margin:12px auto">
-   We may come from different places, speak different languages
-   and have different ideas. But we can learn and create together.
-  </p>
-
-  <h3 class="gradient" style="margin-top:15px">
-   Together We Can Make a Difference.
-  </h3>
- </div>
-</section>
-
+<section class="container content"><div class="card" style="text-align:center;padding:38px 20px"><div style="font-size:45px">🌎</div><h2>One World. Many Dreams.</h2><p style="max-width:600px;margin:12px auto">We may come from different places, speak different languages and have different ideas. But we can learn and create together.</p><h3 class="gradient" style="margin-top:15px">Together We Can Make a Difference.</h3></div></section>
 </main>
-
-<footer>
- <div class="container footerrow">
-  <div>
-   <div class="logo">ONE <span>WORLD</span> 🌍</div>
-   <p>Discover. Play. Connect. Create.</p>
-  </div>
-  <p>© 2026 ONE WORLD · Built for a better tomorrow.</p>
- </div>
-</footer>
-
+<footer><div class="container footerrow"><div><div class="logo">ONE <span>WORLD</span> 🌍</div><p>Discover. Play. Connect. Create.</p></div><p>© 2026 ONE WORLD · Built for a better tomorrow.</p></div></footer>
 <div class="toast" id="toast"></div>
-
 <script>
-
-/* MENU */
-
-function toggleMenu(){
- document.getElementById('navlinks').classList.toggle('open');
-}
-
-document.querySelectorAll('.navlinks a').forEach(a=>{
- a.onclick=()=>{
-  document.getElementById('navlinks').classList.remove('open');
- };
-});
-
-/* NOTIFICATIONS */
-
-function showToast(msg){
- const t=document.getElementById('toast');
- t.textContent=msg;
- t.classList.add('show');
-
- clearTimeout(window.toastTimer);
-
- window.toastTimer=setTimeout(()=>{
-  t.classList.remove('show');
- },2500);
-}
-
-/* POINTS */
-
-function getPoints(){
- return Number(localStorage.getItem('owPoints')||0);
-}
-
-function updatePoints(n){
- const total=getPoints()+n;
- localStorage.setItem('owPoints',total);
- document.getElementById('pointDisplay').textContent=total;
-}
-
-function loadPoints(){
- document.getElementById('pointDisplay').textContent=getPoints();
-}
-
-/* KINDNESS MISSION */
-
-function completeMission(){
- const today=new Date().toDateString();
-
- if(localStorage.getItem('owMission')===today){
-  showToast('You already completed today’s mission!');
-  return;
- }
-
- localStorage.setItem('owMission',today);
- updatePoints(10);
- showToast('+10 points! Thank you for spreading kindness 💚');
-}
-
-/* NUMBER GAME */
-
-function numberAnswer(btn,n){
- const buttons=document.querySelectorAll('#numberAnswers button');
-
- if(buttons[0].disabled)return;
-
- buttons.forEach(b=>b.disabled=true);
-
- const result=document.getElementById('numberResult');
-
- if(n===42){
-  btn.classList.add('correct');
-  result.textContent='Correct! Differences: +4, +6, +8, +10, +12. +10 points!';
-  updatePoints(10);
- }else{
-  btn.classList.add('wrong');
-
-  buttons.forEach(b=>{
-   if(b.textContent==='42')b.classList.add('correct');
-  });
-
-  result.textContent='The answer is 42. Look at the increasing differences.';
- }
-
- result.style.display='block';
-}
-
-/* WORLD QUIZ */
-
-function worldAnswer(btn,correct){
- const buttons=document.querySelectorAll('#worldAnswers button');
-
- if(buttons[0].disabled)return;
-
- buttons.forEach(b=>b.disabled=true);
-
- const result=document.getElementById('worldResult');
-
- if(correct){
-  btn.classList.add('correct');
-  result.textContent='Correct! Saturn is famous for its beautiful rings. +10 points!';
-  updatePoints(10);
- }else{
-  btn.classList.add('wrong');
-
-  buttons.forEach(b=>{
-   if(b.textContent==='Saturn')b.classList.add('correct');
-  });
-
-  result.textContent='The correct answer is Saturn.';
- }
-
- result.style.display='block';
-}
-
-/* WORD GAME */
-
-function wordSolution(){
- const r=document.getElementById('wordResult');
-
- r.textContent='COLD → CORD → CARD → WARD → WARM. Change one letter at each step!';
-
- r.style.display='block';
-}
-
-/* MEMORY GAME */
-
-let memoryCards=[];
-let firstCard=null;
-let locked=false;
-let matches=0;
-
-function startMemory(){
-
- const symbols=['🌍','💚','⭐','🌍','💚','⭐'];
-
- memoryCards=symbols.sort(()=>Math.random()-.5);
-
- firstCard=null;
- locked=false;
- matches=0;
-
- document.getElementById('memoryResult').textContent='';
-
- const board=document.getElementById('memoryBoard');
-
- board.innerHTML='';
-
- memoryCards.forEach((symbol,index)=>{
-
-  const b=document.createElement('button');
-
-  b.className='answer';
-  b.textContent='?';
-  b.style.textAlign='center';
-  b.style.fontSize='25px';
-  b.style.minHeight='62px';
-
-  b.dataset.symbol=symbol;
-  b.dataset.index=index;
-
-  b.onclick=()=>flipCard(b);
-
-  board.appendChild(b);
- });
-}
-
-function flipCard(btn){
-
- if(locked||btn.disabled||btn.textContent!=='?')return;
-
- btn.textContent=btn.dataset.symbol;
-
- if(!firstCard){
-  firstCard=btn;
-  return;
- }
-
- if(firstCard.dataset.symbol===btn.dataset.symbol){
-
-  firstCard.disabled=true;
-  btn.disabled=true;
-
-  firstCard.classList.add('correct');
-  btn.classList.add('correct');
-
-  firstCard=null;
-  matches++;
-
-  if(matches===3){
-
-   document.getElementById('memoryResult').textContent=
-    'Amazing! You found all pairs. +15 points!';
-
-   updatePoints(15);
-  }
-
- }else{
-
-  locked=true;
-
-  const previous=firstCard;
-  firstCard=null;
-
-  setTimeout(()=>{
-   previous.textContent='?';
-   btn.textContent='?';
-   locked=false;
-  },750);
- }
-}
-
-/* COMMUNITY */
-
-function getIdeas(){
-
- try{
-  return JSON.parse(localStorage.getItem('owIdeas')||'[]');
- }catch(e){
-  return [];
- }
-}
-
-function publishIdea(){
-
- const input=document.getElementById('ideaInput');
- const text=input.value.trim();
-
- if(text.length<5){
-  showToast('Please write a little more about your idea.');
-  return;
- }
-
- const ideas=getIdeas();
-
- ideas.unshift({
-  text:text,
-  date:new Date().toLocaleDateString(),
-  likes:0
- });
-
- try{
-
-  localStorage.setItem('owIdeas',JSON.stringify(ideas.slice(0,40)));
-
-  input.value='';
-
-  renderIdeas();
-
-  showToast('Your idea has been saved! 💚');
-
- }catch(e){
-
-  showToast('Could not save this idea.');
-
- }
-}
-
-function likeIdea(index){
-
- const ideas=getIdeas();
-
- if(!ideas[index])return;
-
- ideas[index].likes++;
-
- localStorage.setItem('owIdeas',JSON.stringify(ideas));
-
- renderIdeas();
-}
-
-function renderIdeas(){
-
- const list=document.getElementById('ideaList');
- const ideas=getIdeas();
-
- list.innerHTML='';
-
- ideas.forEach((idea,index)=>{
-
-  const box=document.createElement('div');
-  box.className='idea';
-
-  const content=document.createElement('div');
-  content.textContent=idea.text;
-
-  const date=document.createElement('small');
-  date.textContent='Shared on '+idea.date;
-
-  const actions=document.createElement('div');
-  actions.className='idea-actions';
-
-  const like=document.createElement('button');
-  like.textContent='💚 Helpful ('+idea.likes+')';
-  like.onclick=()=>likeIdea(index);
-
-  actions.appendChild(like);
-
-  box.append(content,date,actions);
-
-  list.appendChild(box);
- });
-
- document.getElementById('ideaCount').textContent=ideas.length;
-}
-
-/* START */
-
-loadPoints();
-renderIdeas();
-startMemory();
-
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
+document.querySelectorAll('.navlinks a').forEach(a=>a.onclick=()=>document.getElementById('navlinks').classList.remove('open'));
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+function getPoints(){return Number(localStorage.getItem('owPoints')||0)}
+function updatePoints(n){const total=getPoints()+n;localStorage.setItem('owPoints',total);document.getElementById('pointDisplay').textContent=total}
+function loadPoints(){document.getElementById('pointDisplay').textContent=getPoints()}
+function completeMission(){const today=new Date().toDateString();if(localStorage.getItem('owMission')===today){showToast('You already completed today’s mission!');return}localStorage.setItem('owMission',today);updatePoints(10);showToast('+10 points! Thank you for spreading kindness 💚')}
+function numberAnswer(btn,n){const buttons=document.querySelectorAll('#numberAnswers button');if(buttons[0].disabled)return;buttons.forEach(b=>b.disabled=true);const result=document.getElementById('numberResult');if(n===42){btn.classList.add('correct');result.textContent='Correct! Differences: +4, +6, +8, +10, +12. +10 points!';updatePoints(10)}else{btn.classList.add('wrong');buttons.forEach(b=>{if(b.textContent==='42')b.classList.add('correct')});result.textContent='The answer is 42. Look at the increasing differences.'}result.style.display='block'}
+function worldAnswer(btn,correct){const buttons=document.querySelectorAll('#worldAnswers button');if(buttons[0].disabled)return;buttons.forEach(b=>b.disabled=true);const result=document.getElementById('worldResult');if(correct){btn.classList.add('correct');result.textContent='Correct! Saturn is famous for its beautiful rings. +10 points!';updatePoints(10)}else{btn.classList.add('wrong');buttons.forEach(b=>{if(b.textContent==='Saturn')b.classList.add('correct')});result.textContent='The correct answer is Saturn.'}result.style.display='block'}
+function wordSolution(){const r=document.getElementById('wordResult');r.textContent='COLD → CORD → CARD → WARD → WARM. Change one letter at each step!';r.style.display='block'}
+let memoryCards=[],firstCard=null,locked=false,matches=0;
+function startMemory(){const symbols=['🌍','💚','⭐','🌍','💚','⭐'];memoryCards=symbols.sort(()=>Math.random()-.5);firstCard=null;locked=false;matches=0;document.getElementById('memoryResult').textContent='';const board=document.getElementById('memoryBoard');board.innerHTML='';memoryCards.forEach((symbol,index)=>{const b=document.createElement('button');b.className='answer';b.textContent='?';b.style.textAlign='center';b.style.fontSize='25px';b.style.minHeight='62px';b.dataset.symbol=symbol;b.dataset.index=index;b.onclick=()=>flipCard(b);board.appendChild(b)})}
+function flipCard(btn){if(locked||btn.disabled||btn.textContent!=='?')return;btn.textContent=btn.dataset.symbol;if(!firstCard){firstCard=btn;return}if(firstCard.dataset.symbol===btn.dataset.symbol){firstCard.disabled=true;btn.disabled=true;firstCard.classList.add('correct');btn.classList.add('correct');firstCard=null;matches++;if(matches===3){document.getElementById('memoryResult').textContent='Amazing! You found all pairs. +15 points!';updatePoints(15)}}else{locked=true;const previous=firstCard;firstCard=null;setTimeout(()=>{previous.textContent='?';btn.textContent='?';locked=false},750)}}
+function getIdeas(){try{return JSON.parse(localStorage.getItem('owIdeas')||'[]')}catch(e){return []}}
+function publishIdea(){const input=document.getElementById('ideaInput');const text=input.value.trim();if(text.length<5){showToast('Please write a little more about your idea.');return}const ideas=getIdeas();ideas.unshift({text:text,date:new Date().toLocaleDateString(),likes:0});try{localStorage.setItem('owIdeas',JSON.stringify(ideas.slice(0,40)));input.value='';renderIdeas();showToast('Your idea has been saved! 💚')}catch(e){showToast('Could not save this idea.')}}
+function likeIdea(index){const ideas=getIdeas();if(!ideas[index])return;ideas[index].likes++;localStorage.setItem('owIdeas',JSON.stringify(ideas));renderIdeas()}
+function renderIdeas(){const list=document.getElementById('ideaList');const ideas=getIdeas();list.innerHTML='';ideas.forEach((idea,index)=>{const box=document.createElement('div');box.className='idea';const content=document.createElement('div');content.textContent=idea.text;const date=document.createElement('small');date.textContent='Shared on '+idea.date;const actions=document.createElement('div');actions.className='idea-actions';const like=document.createElement('button');like.textContent='💚 Helpful ('+idea.likes+')';like.onclick=()=>likeIdea(index);actions.appendChild(like);box.append(content,date,actions);list.appendChild(box)});document.getElementById('ideaCount').textContent=ideas.length}
+loadPoints();renderIdeas();startMemory();
 </script>
 </body>
 </html>
