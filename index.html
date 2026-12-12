@@ -353,9 +353,10 @@ function showWorldQuestion(){
  const result=document.getElementById('worldQuizResult');
  const start=document.getElementById('worldQuizStart');
  worldQuizAnswered=false;result.style.display='none';box.innerHTML='';
- document.getElementById('worldQuizQuestion').textContent=owLanguage==='si'?'ප්‍රශ්නය '+(worldQuizIndex+1)+' / 5: '+(OW_SI[q.q]||q.q):'Question '+(worldQuizIndex+1)+' of 5: '+q.q;
+ const isSinhala=(document.getElementById('languageSelect')?.value||owLanguage)==='si';
+ document.getElementById('worldQuizQuestion').textContent=isSinhala?'ප්‍රශ්නය '+(worldQuizIndex+1)+' / 5: '+(worldQuestionSI[q.q]||q.q):'Question '+(worldQuizIndex+1)+' of 5: '+q.q;
  q.a.forEach((answer,i)=>{
-  const b=document.createElement('button');b.className='option';b.textContent=owLanguage==='si'?(worldAnswerSI[answer]||answer):answer;
+  const b=document.createElement('button');b.className='option';b.textContent=isSinhala?(worldAnswerSI[answer]||answer):answer;
   b.onclick=()=>answerWorldQuiz(i,b);box.appendChild(b);
  });
  start.style.display='none';
