@@ -128,8 +128,8 @@ function startMemory(){cards=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>
 function flip(b){if(busy||b.disabled||b.textContent!=='?')return;b.textContent=b.dataset.s;if(!first){first=b;return}if(first.dataset.s===b.dataset.s){first.disabled=b.disabled=true;first.classList.add('correct');b.classList.add('correct');first=null;if(++pairs===3){document.getElementById('memoryResult').textContent='All pairs found! +15 points.';addPoints(15)}}else{busy=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';busy=false},700)}}
 // ONE WORLD online community setup.
 // Paste your Supabase Project URL and anon/public key below after creating the database.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+const SUPABASE_URL = "https://vzejzldpbnhiprjqjkvp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eBa8nnawR5q9rZ4OpdOl3A_JfBOfKcS";
 let owSupabase = null;
 function setDbStatus(message, good=false){
   const el=document.getElementById('dbStatus');
