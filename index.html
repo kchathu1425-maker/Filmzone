@@ -364,7 +364,16 @@ function renderIdeaList(rows, localOnly=false){
       if(localStorage.getItem(voteKey)){bt.disabled=true;bt.textContent='✓ Helpful ('+(v.helpful_count??v.likes??0)+')';}
       bt.onclick=()=>helpfulIdea(v.id,bt);
     }
-    d.append(p,sm,bt);root.appendChild(d);
+    const reportBtn=document.createElement('button');
+    reportBtn.textContent='⚑ Report';
+    reportBtn.style.marginLeft='12px';
+    const reportKey='ow_reported_'+v.id;
+    if(localStorage.getItem(reportKey)){
+      reportBtn.disabled=true;
+      reportBtn.textContent='✓ Reported';
+    }
+    reportBtn.onclick=()=>reportIdea(v.id,reportBtn);
+    d.append(p,sm,bt,reportBtn);root.appendChild(d);
   });
   document.getElementById('ideaCount').textContent=rows.length;
 }
@@ -401,6 +410,43 @@ async function shareIdea(){
   if(error){toast('Database error: '+error.message);console.error(error);return}
   input.value='';toast('Your idea has been shared with the community.');await loadIdeas();
 }
+async function reportIdea(id, button){
+  if(!owSupabase){toast('Reports need the online community connection.');return;}
+  const choices=[
+    'Spam',
+    'Personal information',
+    'Inappropriate content',
+    'Other'
+  ];
+  const answer=window.prompt('Why are you reporting this idea? Enter 1, 2, 3 or 4:\n1. Spam\n2. Personal information\n3. Inappropriate content\n4. Other');
+  if(answer===null)return;
+  const index=Number(answer)-1;
+  if(!Number.isInteger(index)||index<0||index>=choices.length){
+    toast('Please choose a number from 1 to 4.');
+    return;
+  }
+  const reportKey='ow_reported_'+id;
+  if(localStorage.getItem(reportKey)){
+    button.disabled=true;button.textContent='✓ Reported';
+    toast('You have already reported this idea on this device.');
+    return;
+  }
+  button.disabled=true;
+  const {error}=await owSupabase.from('idea_reports').insert({
+    idea_id:id,
+    reason:choices[index]
+  });
+  if(error){
+    button.disabled=false;
+    toast('Report could not be sent. Please try again later.');
+    console.error(error);
+    return;
+  }
+  localStorage.setItem(reportKey,'1');
+  button.textContent='✓ Reported';
+  toast('Thank you. Your report has been submitted.');
+}
+
 async function helpfulIdea(id, button){
   if(!owSupabase)return;
   const voteKey='ow_helpful_voted_'+id;
