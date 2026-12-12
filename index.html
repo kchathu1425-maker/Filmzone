@@ -4,6 +4,7 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07121b">
 <title>ONE WORLD — Different People, One Future</title>
+<meta name="description" content="Discover knowledge, play thoughtful mini-games and share positive ideas with a global community.">
 <style>
 :root{--bg:#07121b;--panel:#10232d;--panel2:#132c37;--line:#294550;--mint:#72f0c1;--cyan:#72dfff;--violet:#b8a4ff;--white:#f4fbf8;--muted:#a9bec2}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
@@ -80,6 +81,7 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <article class="card"><div class="emoji">☀️</div><span class="chip">HAPPINESS NOTE</span><h3>Make Space for Joy</h3><p class="quote">“Happiness grows when we notice the good moments we create for one another.”</p><p>A kind word, a shared laugh or a patient conversation can brighten an ordinary day.</p></article>
 <article class="card"><div class="emoji">🦋</div><span class="chip">DID YOU KNOW?</span><h3>Butterflies taste with their feet</h3><p>Butterflies have taste sensors on their feet. When they land on a plant, these sensors help them check whether it is suitable for feeding or laying eggs.</p></article>
 </div>
+<div class="card" style="margin-top:16px"><div class="emoji">💬</div><span class="chip">QUESTION OF THE DAY</span><h3>Which action can help a new person feel welcome?</h3><div class="options" id="dailyQuestion"><button class="option" onclick="dailyAnswer(this,false)">Ignore them until they speak</button><button class="option" onclick="dailyAnswer(this,true)">Offer a friendly greeting and let them choose whether to chat</button><button class="option" onclick="dailyAnswer(this,false)">Ask for private information</button><button class="option" onclick="dailyAnswer(this,false)">Make jokes about their differences</button></div><div class="result" id="dailyQuestionResult"></div></div>
 </section>
 <section>
 <div class="section-top"><div><div class="eyebrow">SMALL ACTION · REAL KINDNESS</div><h2>Today's Kindness Mission</h2></div><p>Choose a simple action that respects other people and their boundaries.</p></div>
@@ -96,13 +98,21 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 </section>
 <section id="community">
 <div class="section-top"><div><div class="eyebrow">YOUR VOICE MATTERS</div><h2>Global Community</h2></div><p>What positive idea, skill or small improvement would you like to share with people around the world?</p></div>
-<div class="card community-card"><div class="emoji">🌍</div><span class="chip">COMMUNITY PROMPT</span><h3>One idea can inspire another.</h3><p>Share an idea about learning, creativity, kindness, nature or making your neighbourhood better.</p><textarea id="ideaInput" maxlength="400" placeholder="Write your idea here (please do not include personal information)..."></textarea><button class="btn primary" onclick="shareIdea()">Share My Idea ↗</button><p style="font-size:11px;margin-top:10px">Prototype notice: ideas are saved only in this browser on this device. They are not sent to a public community yet.</p><div style="margin-top:24px"><h3>Ideas saved on this device</h3><div id="ideas"></div></div></div>
+<div class="card community-card"><div class="emoji">🌍</div><span class="chip">COMMUNITY PROMPT</span><h3>One idea can inspire another.</h3><p>Share an idea about learning, creativity, kindness, nature or making your neighbourhood better.</p><div class="grid" style="margin-top:14px">
+<div><label for="ideaName" style="display:block;color:var(--muted);font-size:12px;margin-bottom:6px">Display name (optional — use a nickname)</label><input id="ideaName" maxlength="24" placeholder="e.g. OceanFriend"></div>
+<div><label for="ideaCategory" style="display:block;color:var(--muted);font-size:12px;margin-bottom:6px">Choose a topic</label><select id="ideaCategory" style="width:100%;background:#091922;border:1px solid #36515b;color:white;padding:12px;border-radius:9px"><option>Kindness</option><option>Learning</option><option>Creativity</option><option>Nature</option><option>Community</option></select></div>
+</div>
+<textarea id="ideaInput" maxlength="400" placeholder="Share a positive idea (do not include your full name, address, phone number, school or other private details)..."></textarea>
+<button class="btn primary" id="shareIdeaBtn" onclick="shareIdea()">Share My Idea ↗</button>
+<p id="dbStatus" style="font-size:11px;margin-top:10px;color:var(--muted)">Community connection is not configured yet. Add your Supabase project details to enable shared online ideas.</p>
+<div style="margin-top:24px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Community ideas</h3><button class="btn" onclick="loadIdeas()">↻ Refresh</button></div><div id="ideas"><p style="color:var(--muted)">Connect the online database to load community ideas.</p></div></div></div>
 </section>
 <section style="padding-top:0"><div class="card" style="text-align:center;padding:35px"><div class="eyebrow">ONE PLANET · MANY POSSIBILITIES</div><h2 style="font-size:clamp(28px,4vw,42px);margin:12px 0">The future is something<br><span style="color:var(--mint)">we build together.</span></h2><p style="max-width:560px;margin:auto">Different backgrounds make our world richer. Curiosity, respect and cooperation help us move forward.</p></div></section>
 </div>
 </main>
 <footer><div class="wrap foot"><div><a class="brand" href="#home">ONE <b style="color:var(--mint)">WORLD</b> 🌍</a><p>Discover · Play · Connect · Create</p></div><p>© 2026 ONE WORLD · A community concept built with hope.</p></div></footer>
 <div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
@@ -116,10 +126,81 @@ function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.d
 let cards=[],first=null,busy=false,pairs=0;
 function startMemory(){cards=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>Math.random()-.5);first=null;busy=false;pairs=0;document.getElementById('memoryResult').textContent='';let m=document.getElementById('memory');m.innerHTML='';cards.forEach((s,i)=>{let b=document.createElement('button');b.className='option';b.textContent='?';b.dataset.s=s;b.dataset.i=i;b.onclick=()=>flip(b);m.appendChild(b)})}
 function flip(b){if(busy||b.disabled||b.textContent!=='?')return;b.textContent=b.dataset.s;if(!first){first=b;return}if(first.dataset.s===b.dataset.s){first.disabled=b.disabled=true;first.classList.add('correct');b.classList.add('correct');first=null;if(++pairs===3){document.getElementById('memoryResult').textContent='All pairs found! +15 points.';addPoints(15)}}else{busy=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';busy=false},700)}}
-function getIdeas(){try{return JSON.parse(localStorage.getItem('ow5ideas')||'[]')}catch(e){return []}}
-function shareIdea(){let input=document.getElementById('ideaInput'),s=input.value.trim();if(s.length<8){toast('Please write a little more about your idea.');return}let a=getIdeas();a.unshift({text:s,date:new Date().toLocaleDateString(),likes:0});try{localStorage.setItem('ow5ideas',JSON.stringify(a.slice(0,30)));input.value='';renderIdeas();toast('Your idea has been saved on this device.')}catch(e){toast('Could not save this idea in the browser.')}}
-function likeIdea(i){let a=getIdeas();if(!a[i])return;a[i].likes++;localStorage.setItem('ow5ideas',JSON.stringify(a));renderIdeas()}
-function renderIdeas(){let a=getIdeas(),root=document.getElementById('ideas');root.innerHTML='';a.forEach((v,i)=>{let d=document.createElement('div');d.className='idea';let p=document.createElement('div');p.textContent=v.text;let sm=document.createElement('small');sm.textContent='Saved '+v.date;let bt=document.createElement('button');bt.textContent='♡ Helpful ('+v.likes+')';bt.onclick=()=>likeIdea(i);d.append(p,sm,bt);root.appendChild(d)});document.getElementById('ideaCount').textContent=a.length}
-startMemory();renderIdeas();
+// ONE WORLD online community setup.
+// Paste your Supabase Project URL and anon/public key below after creating the database.
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+let owSupabase = null;
+function setDbStatus(message, good=false){
+  const el=document.getElementById('dbStatus');
+  if(el){el.textContent=message;el.style.color=good?'var(--mint)':'var(--muted)'}
+}
+function dailyAnswer(btn, ok){
+  const box=document.getElementById('dailyQuestion');
+  if(box.dataset.done)return;
+  box.dataset.done='1';
+  [...box.children].forEach(b=>{b.disabled=true;if(b.textContent.startsWith('Offer a friendly'))b.classList.add('correct')});
+  const r=document.getElementById('dailyQuestionResult');
+  if(ok){r.textContent='Correct. A warm greeting respects the other person’s choice. +5 points.';addPoints(5)}
+  else{btn.classList.add('wrong');r.textContent='A friendly greeting is welcoming while still respecting personal boundaries.'}
+  r.style.display='block';
+}
+function getLocalIdeas(){try{return JSON.parse(localStorage.getItem('ow7ideas')||'[]')}catch(e){return []}}
+function renderIdeaList(rows, localOnly=false){
+  const root=document.getElementById('ideas'); root.innerHTML='';
+  if(!rows.length){root.innerHTML='<p style="color:var(--muted)">No ideas yet. You can be the first to share a positive idea.</p>';document.getElementById('ideaCount').textContent='0';return}
+  rows.forEach(v=>{
+    const d=document.createElement('div');d.className='idea';
+    const p=document.createElement('div');p.textContent=v.idea||v.text||'';
+    const sm=document.createElement('small');sm.textContent=(v.category||'Community')+' · '+(v.nickname||'Community member')+' · '+new Date(v.created_at||v.date||Date.now()).toLocaleDateString();
+    const bt=document.createElement('button');bt.textContent='♡ Helpful ('+(v.helpful_count??v.likes??0)+')';
+    if(localOnly){bt.disabled=true;bt.title='Helpful votes are available when online database is connected'}
+    else bt.onclick=()=>helpfulIdea(v.id,bt);
+    d.append(p,sm,bt);root.appendChild(d);
+  });
+  document.getElementById('ideaCount').textContent=rows.length;
+}
+async function initCommunity(){
+  if(!window.supabase){setDbStatus('Could not load the database library. Check your internet connection and refresh.');return}
+  if(SUPABASE_URL.startsWith('YOUR_')||SUPABASE_ANON_KEY.startsWith('YOUR_')){
+    setDbStatus('Online database setup needed: add your Supabase Project URL and anon/public key in this file. Ideas are not public until configured.');
+    renderIdeaList(getLocalIdeas(),true);return;
+  }
+  try{
+    owSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    setDbStatus('Connecting to the ONE WORLD community…');
+    await loadIdeas();
+  }catch(e){setDbStatus('Database connection failed. Check the project URL and public key.')}
+}
+async function loadIdeas(){
+  if(!owSupabase){renderIdeaList(getLocalIdeas(),true);return}
+  setDbStatus('Loading shared community ideas…');
+  const {data,error}=await owSupabase.from('community_ideas').select('id,nickname,category,idea,created_at,helpful_count').order('created_at',{ascending:false}).limit(50);
+  if(error){setDbStatus('Could not load ideas. Check that the SQL setup has been completed and database policies are enabled.');return}
+  renderIdeaList(data||[]);
+  setDbStatus('Connected: ideas shared here can be seen by other ONE WORLD visitors.',true);
+}
+async function shareIdea(){
+  const input=document.getElementById('ideaInput'), idea=input.value.trim();
+  const nickname=document.getElementById('ideaName').value.trim().replace(/[<>]/g,'').slice(0,24)||'Community member';
+  const category=document.getElementById('ideaCategory').value;
+  if(idea.length<12){toast('Please write at least 12 characters.');return}
+  if(/(\+?\d[\d\s-]{7,}|\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b)/.test(idea)){toast('Please remove phone numbers or email addresses before sharing.');return}
+  if(!owSupabase){toast('Online community is not connected yet. Your idea is saved on this device for now.');const a=getLocalIdeas();a.unshift({text:idea,nickname,category,date:new Date().toISOString(),likes:0});localStorage.setItem('ow7ideas',JSON.stringify(a.slice(0,30)));input.value='';renderIdeaList(getLocalIdeas(),true);return}
+  const btn=document.getElementById('shareIdeaBtn');btn.disabled=true;btn.textContent='Sharing…';
+  const {error}=await owSupabase.from('community_ideas').insert({nickname,category,idea});
+  btn.disabled=false;btn.textContent='Share My Idea ↗';
+  if(error){toast('Could not share yet. Please try again later.');return}
+  input.value='';toast('Your idea has been shared with the community.');await loadIdeas();
+}
+async function helpfulIdea(id, button){
+  if(!owSupabase)return;
+  button.disabled=true;
+  const {data,error}=await owSupabase.rpc('increment_idea_helpful',{idea_id:id});
+  if(error){button.disabled=false;toast('Could not add your vote.');return}
+  button.textContent='♡ Helpful ('+(data??'✓')+')';
+}
+startMemory();
+initCommunity();
 </script>
 </body></html>
