@@ -397,10 +397,18 @@ function dailyAnswer(btn, ok){
   const box=document.getElementById('dailyQuestion');
   if(box.dataset.done)return;
   box.dataset.done='1';
-  [...box.children].forEach(b=>{b.disabled=true;if(b.textContent.startsWith('Offer a friendly'))b.classList.add('correct')});
+  const buttons=[...box.querySelectorAll('button')];
+  const correctButton=buttons.find(b=>(b.getAttribute('onclick')||'').includes('dailyAnswer(this,true)'));
+  buttons.forEach(b=>{b.disabled=true});
+  if(correctButton)correctButton.classList.add('correct');
   const r=document.getElementById('dailyQuestionResult');
-  if(ok){r.textContent='Correct. A warm greeting respects the other person’s choice. +5 points.';addPoints(5)}
-  else{btn.classList.add('wrong');r.textContent='A friendly greeting is welcoming while still respecting personal boundaries.'}
+  if(ok){
+    r.textContent=owLanguage==='si'?'නිවැරදියි! මේ සියලු ක්‍රියාවන් මිත්‍රත්වය ගොඩනැඟීමට උපකාරී වෙනවා. +5 ලකුණු 🌟':'Correct! All of these actions help build friendship. +5 points 🌟';
+    addPoints(5);
+  }else{
+    btn.classList.add('wrong');
+    r.textContent=owLanguage==='si'?'නිවැරදි පිළිතුර: ඉහත සියල්ලම. එකිනෙකාගේ සංස්කෘතීන්ට ගරු කිරීම, අදහස් බෙදාගැනීම සහ කරුණාව දැක්වීම මිත්‍රත්වය ගොඩනඟයි.':'The correct answer is All of the above. Respecting cultures, sharing knowledge and showing kindness help build friendship.';
+  }
   r.style.display='block';
 }
 function getLocalIdeas(){try{return JSON.parse(localStorage.getItem('ow7ideas')||'[]')}catch(e){return []}}
