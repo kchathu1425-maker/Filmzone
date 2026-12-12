@@ -94,6 +94,15 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <article class="card"><div class="emoji">🌌</div><span class="chip">SPACE QUIZ</span><h3>Which planet has the most prominent ring system?</h3><div class="options" id="quizOpts"><button class="option" onclick="quizAnswer(this,false)">Jupiter</button><button class="option" onclick="quizAnswer(this,true)">Saturn</button><button class="option" onclick="quizAnswer(this,false)">Venus</button><button class="option" onclick="quizAnswer(this,false)">Mercury</button></div><div class="result" id="quizResult"></div></article>
 <article class="card"><div class="emoji">🔤</div><span class="chip">WORD PATH</span><h3>Change one letter at a time</h3><p>Turn COLD into WARM. Every step must be a real four-letter word.</p><div class="game-word">COLD → ? → ? → ? → WARM</div><button class="btn" onclick="document.getElementById('wordResult').style.display='block'">Reveal one solution</button><div class="result" id="wordResult">COLD → CORD → CARD → WARD → WARM</div></article>
 <article class="card"><div class="emoji">🧩</div><span class="chip">MEMORY MATCH</span><h3>Find all three pairs</h3><p>Turn over two tiles at a time and remember where each symbol is.</p><div class="memory" id="memory"></div><p id="memoryResult" style="color:var(--mint);margin-top:10px"></p><button class="btn" style="margin-top:10px" onclick="startMemory()">↻ Restart</button></article>
+<!-- NEW WORLD QUIZ GAME -->
+<article class="card">
+<div class="emoji">🌍</div><span class="chip">WORLD QUIZ</span>
+<h3>Explore Our World</h3>
+<p id="worldQuizQuestion">Press Start to begin your world adventure!</p>
+<div class="options" id="worldQuizOptions"></div>
+<div class="result" id="worldQuizResult"></div>
+<button class="btn primary" id="worldQuizStart" onclick="startWorldQuiz()">🌎 Start World Quiz</button>
+</article>
 </div>
 </section>
 <section id="community">
@@ -126,8 +135,62 @@ function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.d
 let cards=[],first=null,busy=false,pairs=0;
 function startMemory(){cards=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>Math.random()-.5);first=null;busy=false;pairs=0;document.getElementById('memoryResult').textContent='';let m=document.getElementById('memory');m.innerHTML='';cards.forEach((s,i)=>{let b=document.createElement('button');b.className='option';b.textContent='?';b.dataset.s=s;b.dataset.i=i;b.onclick=()=>flip(b);m.appendChild(b)})}
 function flip(b){if(busy||b.disabled||b.textContent!=='?')return;b.textContent=b.dataset.s;if(!first){first=b;return}if(first.dataset.s===b.dataset.s){first.disabled=b.disabled=true;first.classList.add('correct');b.classList.add('correct');first=null;if(++pairs===3){document.getElementById('memoryResult').textContent='All pairs found! +15 points.';addPoints(15)}}else{busy=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';busy=false},700)}}
+
+// WORLD QUIZ: five randomly selected questions per round.
+const worldQuestions = [
+ {q:"🇱🇰 Which country is known as the Pearl of the Indian Ocean?",a:["India","Sri Lanka","Japan","Nepal"],c:1},
+ {q:"🇯🇵 Which country has Tokyo as its capital?",a:["China","Thailand","Japan","South Korea"],c:2},
+ {q:"🌍 Which is the largest ocean?",a:["Atlantic","Indian","Arctic","Pacific"],c:3},
+ {q:"🇫🇷 What is the capital of France?",a:["Rome","Paris","Madrid","Berlin"],c:1},
+ {q:"🐪 Which continent is the Sahara Desert in?",a:["Asia","Africa","Europe","Australia"],c:1},
+ {q:"🇧🇷 Which country is famous for the Amazon rainforest?",a:["Brazil","Canada","Egypt","Italy"],c:0},
+ {q:"🏔️ What is the world's highest mountain above sea level?",a:["K2","Mount Everest","Kilimanjaro","Fuji"],c:1},
+ {q:"🦘 Which country is famous for kangaroos?",a:["Canada","Australia","Germany","Mexico"],c:1}
+];
+let worldQuizList=[],worldQuizIndex=0,worldQuizScore=0,worldQuizAnswered=false;
+function startWorldQuiz(){
+ worldQuizList=[...worldQuestions].sort(()=>Math.random()-.5).slice(0,5);
+ worldQuizIndex=0;worldQuizScore=0;showWorldQuestion();
+}
+function showWorldQuestion(){
+ const q=worldQuizList[worldQuizIndex];
+ const box=document.getElementById('worldQuizOptions');
+ const result=document.getElementById('worldQuizResult');
+ const start=document.getElementById('worldQuizStart');
+ worldQuizAnswered=false;result.style.display='none';box.innerHTML='';
+ document.getElementById('worldQuizQuestion').textContent='Question '+(worldQuizIndex+1)+' of 5: '+q.q;
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button');b.className='option';b.textContent=answer;
+  b.onclick=()=>answerWorldQuiz(i,b);box.appendChild(b);
+ });
+ start.style.display='none';
+}
+function answerWorldQuiz(choice,button){
+ if(worldQuizAnswered)return;worldQuizAnswered=true;
+ const q=worldQuizList[worldQuizIndex];
+ const buttons=document.querySelectorAll('#worldQuizOptions button');
+ const result=document.getElementById('worldQuizResult');
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct')});
+ if(choice===q.c){worldQuizScore++;addPoints(5);result.textContent='Correct! +5 points 🌟';}
+ else{button.classList.add('wrong');result.textContent='Not quite! The correct answer is '+q.a[q.c]+'.';}
+ result.style.display='block';
+ const next=document.getElementById('worldQuizStart');
+ next.textContent=worldQuizIndex===4?'See My Result':'Next Question →';
+ next.style.display='inline-flex';next.onclick=nextWorldQuestion;
+}
+function nextWorldQuestion(){
+ worldQuizIndex++;
+ if(worldQuizIndex<5){showWorldQuestion();return;}
+ document.getElementById('worldQuizQuestion').textContent='You completed the World Quiz! 🌍';
+ document.getElementById('worldQuizOptions').innerHTML='';
+ const result=document.getElementById('worldQuizResult');
+ result.textContent='Your score: '+worldQuizScore+' / 5. You earned '+(worldQuizScore*5)+' points!';
+ result.style.display='block';
+ const btn=document.getElementById('worldQuizStart');
+ btn.textContent='↻ Play Again';btn.onclick=startWorldQuiz;btn.style.display='inline-flex';
+}
+
 // ONE WORLD online community setup.
-// Paste your Supabase Project URL and anon/public key below after creating the database.
 const SUPABASE_URL = "https://vzejzldpbnhiprjqjkvp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_eBa8nnawR5q9rZ4OpdOl3A_JfBOfKcS";
 let owSupabase = null;
@@ -155,7 +218,11 @@ function renderIdeaList(rows, localOnly=false){
     const sm=document.createElement('small');sm.textContent=(v.category||'Community')+' · '+(v.nickname||'Community member')+' · '+new Date(v.created_at||v.date||Date.now()).toLocaleDateString();
     const bt=document.createElement('button');bt.textContent='♡ Helpful ('+(v.helpful_count??v.likes??0)+')';
     if(localOnly){bt.disabled=true;bt.title='Helpful votes are available when online database is connected'}
-    else bt.onclick=()=>helpfulIdea(v.id,bt);
+    else{
+      const voteKey='ow_helpful_voted_'+v.id;
+      if(localStorage.getItem(voteKey)){bt.disabled=true;bt.textContent='✓ Helpful ('+(v.helpful_count??v.likes??0)+')';}
+      bt.onclick=()=>helpfulIdea(v.id,bt);
+    }
     d.append(p,sm,bt);root.appendChild(d);
   });
   document.getElementById('ideaCount').textContent=rows.length;
@@ -195,32 +262,18 @@ async function shareIdea(){
 }
 async function helpfulIdea(id, button){
   if(!owSupabase)return;
-
-  const voteKey = 'ow_helpful_voted_' + id;
-
+  const voteKey='ow_helpful_voted_'+id;
   if(localStorage.getItem(voteKey)){
-    button.disabled = true;
-    toast('You already marked this idea helpful.');
-    return;
+    button.disabled=true;toast('You already marked this idea helpful.');return;
   }
-
-  button.disabled = true;
-
-  const {data,error}=await owSupabase.rpc(
-    'increment_idea_helpful',
-    {idea_id:id}
-  );
-
-  if(error){
-    button.disabled=false;
-    toast('Could not add your vote.');
-    return;
-  }
-
+  button.disabled=true;
+  const {data,error}=await owSupabase.rpc('increment_idea_helpful',{idea_id:id});
+  if(error){button.disabled=false;toast('Could not add your vote.');return;}
   localStorage.setItem(voteKey,'1');
   button.textContent='♡ Helpful ('+(data??'✓')+')';
 }
 startMemory();
 initCommunity();
 </script>
-</body></html>
+</body>
+</html>
