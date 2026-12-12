@@ -320,7 +320,7 @@ function showWorldQuestion(){
  const result=document.getElementById('worldQuizResult');
  const start=document.getElementById('worldQuizStart');
  worldQuizAnswered=false;result.style.display='none';box.innerHTML='';
- document.getElementById('worldQuizQuestion').textContent='Question '+(worldQuizIndex+1)+' of 5: '+q.q;
+ document.getElementById('worldQuizQuestion').textContent=owLanguage==='si'?'ප්‍රශ්නය '+(worldQuizIndex+1)+' / 5: '+(OW_SI[q.q]||q.q):'Question '+(worldQuizIndex+1)+' of 5: '+q.q;
  q.a.forEach((answer,i)=>{
   const b=document.createElement('button');b.className='option';b.textContent=answer;
   b.onclick=()=>answerWorldQuiz(i,b);box.appendChild(b);
@@ -503,7 +503,42 @@ const OW_SI={
 "YOUR VOICE MATTERS":"ඔබේ හඬ වැදගත්","Global Community":"ගෝලීය ප්‍රජාව","What positive idea, skill or small improvement would you like to share with people around the world?":"ලොව පුරා සිටින අය සමඟ බෙදාගැනීමට ඔබ කැමති හොඳ අදහසක්, කුසලතාවක් හෝ කුඩා දියුණුවක් කුමක්ද?","COMMUNITY PROMPT":"ප්‍රජාවට ආරාධනයක්","One idea can inspire another.":"එක් අදහසකින් තවත් අදහසක් දල්වන්න පුළුවන්.","Share an idea about learning, creativity, kindness, nature or making your neighbourhood better.":"ඉගෙනීම, නිර්මාණශීලීත්වය, කරුණාව, සොබාදහම හෝ ඔබේ ප්‍රදේශය යහපත් කිරීම ගැන අදහසක් බෙදාගන්න.",
 "Display name (optional — use a nickname)":"පෙන්වන නම (අත්‍යවශ්‍ය නැහැ — අන්වර්ථ නමක් භාවිතා කරන්න)","Choose a topic":"මාතෘකාවක් තෝරන්න","Kindness":"කරුණාව","Learning":"ඉගෙනීම","Creativity":"නිර්මාණශීලීත්වය","Nature":"සොබාදහම","Community":"ප්‍රජාව","Share My Idea ↗":"මගේ අදහස බෙදාගන්න ↗","Community ideas":"ප්‍රජාවේ අදහස්","↻ Refresh":"↻ යාවත්කාලීන කරන්න",
 "ONE PLANET · MANY POSSIBILITIES":"එකම පෘථිවිය · හැකියාවන් බොහොමයක්","The future is something":"අනාගතය අපි එකට","we build together.":"ගොඩනඟන දෙයකි.","Different backgrounds make our world richer. Curiosity, respect and cooperation help us move forward.":"විවිධ පසුබිම් අපේ ලෝකය තවත් පොහොසත් කරයි. කුතුහලය, ගෞරවය සහ සහයෝගය අප ඉදිරියට ගෙන යයි.","Discover · Play · Connect · Create":"සොයාගන්න · ක්‍රීඩා කරන්න · සම්බන්ධ වන්න · නිර්මාණය කරන්න","© 2026 ONE WORLD · A community concept built with hope.":"© 2026 ONE WORLD · බලාපොරොත්තුවෙන් ගොඩනැගූ ප්‍රජා සංකල්පයක්.",
-"Email":"විද්‍යුත් තැපෑල","Password":"මුරපදය","Sign in":"ඇතුළු වන්න","Admin":"පරිපාලක","Community reports":"ප්‍රජා වාර්තා","Sign out":"ඉවත් වන්න"
+"Email":"විද්‍යුත් තැපෑල","Password":"මුරපදය","Sign in":"ඇතුළු වන්න","Admin":"පරිපාලක","Community reports":"ප්‍රජා වාර්තා","Sign out":"ඉවත් වන්න",
+"What is one way people can build understanding across cultures?":"සංස්කෘතීන් අතර අවබෝධය ගොඩනැගීමට මිනිසුන්ට කළ හැකි එක් දෙයක් කුමක්ද?",
+"Listen and learn from one another":"එකිනෙකාට සවන් දී ඉගෙනගැනීම","Assume everyone is the same":"සියලු දෙනාම එක වගේ යැයි සිතීම","Avoid asking respectful questions":"ගෞරවයෙන් ප්‍රශ්න ඇසීමෙන් වැළකීම","Ignore different traditions":"වෙනස් සම්ප්‍රදායන් නොසලකා හැරීම",
+"Which country is known as the Pearl of the Indian Ocean?":"ඉන්දියානු සාගරයේ මුතු ඇටය ලෙස හැඳින්වෙන රට කුමක්ද?","India":"ඉන්දියාව","Sri Lanka":"ශ්‍රී ලංකාව","Japan":"ජපානය","Nepal":"නේපාලය",
+"What does the word 'multilingual' mean?":"'බහුභාෂික' යන්නෙන් අදහස් කරන්නේ කුමක්ද?","Speaking one language":"එක් භාෂාවක් කතා කිරීම","Speaking or using several languages":"භාෂා කිහිපයක් කතා කිරීම හෝ භාවිතා කිරීම","Living in one country":"එක් රටක ජීවත් වීම","Travelling by sea":"මුහුදෙන් ගමන් කිරීම",
+"Which action helps create a welcoming community?":"සාදරයෙන් පිළිගන්නා ප්‍රජාවක් ගොඩනැගීමට උපකාරී වන්නේ කුමන ක්‍රියාවද?","Respecting different opinions":"වෙනස් අදහස්වලට ගරු කිරීම","Making fun of accents":"උච්චාරණවලට විහිළු කිරීම","Leaving people out":"මිනිසුන්ව බැහැර කිරීම","Spreading rumours":"කටකතා පැතිරවීම",
+"Which is the largest ocean on Earth?":"පෘථිවියේ විශාලතම සාගරය කුමක්ද?","Atlantic":"අත්ලාන්තික්","Indian":"ඉන්දියානු","Arctic":"ආක්ටික්","Pacific":"පැසිෆික්",
+"Which everyday action can help the environment?":"පරිසරයට උපකාරී විය හැකි දෛනික ක්‍රියාවක් කුමක්ද?","Wasting clean water":"පිරිසිදු ජලය නාස්ති කිරීම","Reusing items when possible":"හැකි විට දේවල් නැවත භාවිතා කිරීම","Leaving litter behind":"කසළ දමා යාම","Keeping lights on unnecessarily":"අවශ්‍ය නැති විට විදුලි පහන් දල්වා තැබීම",
+"Which country has Tokyo as its capital?":"ටෝකියෝ අගනුවර වන රට කුමක්ද?","China":"චීනය","Thailand":"තායිලන්තය","South Korea":"දකුණු කොරියාව",
+"What is a good way to share knowledge?":"දැනුම බෙදාගැනීමට හොඳ ක්‍රමයක් කුමක්ද?","Keep useful information secret":"ප්‍රයෝජනවත් තොරතුරු රහසක් ලෙස තබාගැනීම","Explain it clearly and kindly":"පැහැදිලිව සහ කරුණාවෙන් විස්තර කිරීම","Laugh at questions":"ප්‍රශ්නවලට සිනාසීම","Refuse to listen":"සවන් දීම ප්‍රතික්ෂේප කිරීම",
+"Correct! The differences are +5, +7, +9, then +11. +10 points.":"නිවැරදියි! වෙනස්කම් +5, +7, +9 සහ +11 වේ. +10 ලකුණු.",
+"The answer is 35. Add consecutive odd numbers: +5, +7, +9, +11.":"පිළිතුර 35යි. අනුපිළිවෙළින් ඔත්තේ සංඛ්‍යා එකතු කරන්න: +5, +7, +9, +11.",
+"Correct! Saturn is famous for its bright, extensive ring system. +10 points.":"නිවැරදියි! ශනි ග්‍රහයාගේ දීප්තිමත්, විශාල වළලු පද්ධතිය ප්‍රසිද්ධයි. +10 ලකුණු.",
+"The answer is Saturn, whose rings are especially prominent.":"පිළිතුර ශනි ග්‍රහයායි. එහි වළලු විශේෂයෙන් කැපී පෙනේ.",
+"Not quite — try one of the other words.":"තවම හරි නැහැ — වෙනත් වචනයක් උත්සාහ කරන්න.","Correct! Choose the next word.":"නිවැරදියි! ඊළඟ වචනය තෝරන්න.",
+"🎉 Excellent! You completed the Word Path! +20 points.":"🎉 විශිෂ්ටයි! ඔබ වචන මාර්ගය සම්පූර්ණ කළා! +20 ලකුණු.",
+"🎉 All pairs found! +15 points.":"🎉 යුගල සියල්ලම සොයාගත්තා! +15 ලකුණු.",
+"Correct! +5 points 🌟":"නිවැරදියි! +5 ලකුණු 🌟","Not quite! The correct answer is ":"තවම හරි නැහැ! නිවැරදි පිළිතුර: ",
+"You completed the World Quiz! 🌍":"ඔබ ලෝක ප්‍රශ්නාවලිය සම්පූර්ණ කළා! 🌍","Your score: ":"ඔබේ ලකුණු: "," / 5. You earned ":" / 5. ඔබ ලබාගත් ලකුණු: "," points!":" ලකුණු!",
+"Next Question →":"ඊළඟ ප්‍රශ්නය →","See My Result":"මගේ ප්‍රතිඵලය බලන්න","↻ Play Again":"↻ නැවත ක්‍රීඩා කරන්න",
+"Your idea has been shared with the community.":"ඔබේ අදහස ප්‍රජාව සමඟ බෙදාගත්තා.","Please write at least 12 characters.":"කරුණාකර අවම වශයෙන් අකුරු 12ක් ලියන්න.",
+"Please remove phone numbers or email addresses before sharing.":"බෙදාගැනීමට පෙර දුරකථන අංක සහ Email ලිපින ඉවත් කරන්න.",
+"Reports need the online community connection.":"Report යැවීමට Online සම්බන්ධතාව අවශ්‍යයි.","Please choose a number from 1 to 4.":"කරුණාකර 1 සිට 4 දක්වා අංකයක් තෝරන්න.",
+"You have already reported this idea on this device.":"ඔබ මේ උපාංගයෙන් මෙම අදහස දැනටමත් Report කර තිබෙනවා.","Thank you. Your report has been submitted.":"ස්තුතියි. ඔබගේ Report එක යවා ඇත.",
+"Report could not be sent. Please try again later.":"Report එක යැවීමට නොහැකි වුණා. පසුව නැවත උත්සාහ කරන්න.",
+"You already marked this idea helpful.":"ඔබ මෙම අදහසට දැනටමත් Helpful ලබාදී තිබෙනවා.","Could not add your vote.":"ඔබගේ ඡන්දය එක් කිරීමට නොහැකි වුණා.",
+"Your idea has been shared with the community.":"ඔබගේ අදහස ප්‍රජාව සමඟ බෙදාගත්තා.","No ideas yet. You can be the first to share a positive idea.":"තවම අදහස් නැහැ. හොඳ අදහසක් බෙදාගන්නා පළමු පුද්ගලයා ඔබ විය හැකියි.",
+"Loading shared community ideas…":"ප්‍රජාවේ අදහස් ලබාගනිමින්…","Connected: ideas shared here can be seen by other ONE WORLD visitors.":"සම්බන්ධයි: මෙහි බෙදාගන්නා අදහස් ONE WORLD වෙත පැමිණෙන අයට පෙනේ.",
+"Could not load ideas. Check that the SQL setup has been completed and database policies are enabled.":"අදහස් ලබාගත නොහැකියි. SQL සැකසුම සහ Database අවසර පරීක්ෂා කරන්න.",
+"Sharing…":"බෙදාගනිමින්…","Share My Idea ↗":"මගේ අදහස බෙදාගන්න ↗",
+"Why are you reporting this idea? Enter 1, 2, 3 or 4:\\n1. Spam\\n2. Personal information\\n3. Inappropriate content\\n4. Other":"මෙම අදහස Report කරන්නේ ඇයි? 1, 2, 3 හෝ 4 තෝරන්න:\\n1. අනවශ්‍ය පණිවිඩ\\n2. පුද්ගලික තොරතුරු\\n3. නුසුදුසු අන්තර්ගතය\\n4. වෙනත්",
+"Admin access verified.":"Admin ප්‍රවේශය තහවුරු වුණා.","This account is not authorised as an administrator.":"මෙම ගිණුමට Admin අවසර නැහැ.",
+"Sign in with your admin account.":"ඔබගේ Admin ගිණුමෙන් ඇතුළු වන්න.","Sign-in failed. Check the email and password.":"ඇතුළු වීම අසාර්ථකයි. Email සහ Password පරීක්ෂා කරන්න.",
+"You have signed out.":"ඔබ ඉවත් වී ඇත.","Loading reports…":"Reports ලබාගනිමින්…","No reports have been submitted.":"තවම Reports ලැබී නැහැ.",
+"Could not load reports. Database admin policies need checking.":"Reports ලබාගත නොහැකියි. Database Admin අවසර පරීක්ෂා කළ යුතුයි.",
+"Remove this idea":"මෙම අදහස ඉවත් කරන්න","Idea removed.":"අදහස ඉවත් කළා.","Could not remove this idea. Check the admin delete policy.":"අදහස ඉවත් කළ නොහැකියි. Admin Delete අවසර පරීක්ෂා කරන්න."
 };
 let owLanguage='en';const owTextState=new WeakMap();
 function translateDocument(){document.documentElement.lang=owLanguage;const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(!n.nodeValue||!n.nodeValue.trim())continue;const raw=n.nodeValue,old=owTextState.get(n);let original=old?old.original:raw;if(old&&raw!==old.last)original=raw;const translated=owLanguage==='si'?(OW_SI[original.trim()]||original):original;if(translated!==raw)n.nodeValue=raw.replace(original.trim(),translated);owTextState.set(n,{original,last:n.nodeValue})}document.querySelectorAll('[placeholder]').forEach(el=>{const original=el.dataset.owPlaceholder||el.getAttribute('placeholder');if(!el.dataset.owPlaceholder)el.dataset.owPlaceholder=original;const map={'e.g. OceanFriend':'උදා: OceanFriend','Share a positive idea (do not include your full name, address, phone number, school or other private details)...':'හොඳ අදහසක් බෙදාගන්න (නම, ලිපිනය, දුරකථන අංකය, පාසල හෝ පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න)...'};el.setAttribute('placeholder',owLanguage==='si'?(map[original]||original):original)})}
