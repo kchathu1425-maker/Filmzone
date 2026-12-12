@@ -315,6 +315,28 @@ function startWorldQuiz(){
  worldQuizList=[...worldQuestions].sort(()=>Math.random()-.5).slice(0,5);
  worldQuizIndex=0;worldQuizScore=0;showWorldQuestion();
 }
+const worldAnswerSI = {
+ "Listen and learn from one another":"එකිනෙකාට සවන් දී ඉගෙනගැනීම",
+ "Assume everyone is the same":"සියලුදෙනා එක සමානයි කියා සිතීම",
+ "Avoid asking respectful questions":"ගෞරවයෙන් ප්‍රශ්න ඇසීමෙන් වැළකීම",
+ "Ignore different traditions":"වෙනස් සම්ප්‍රදායන් නොසලකා හැරීම",
+ "India":"ඉන්දියාව","Sri Lanka":"ශ්‍රී ලංකාව","Japan":"ජපානය","Nepal":"නේපාලය",
+ "Speaking one language":"එක් භාෂාවක් කතා කිරීම",
+ "Speaking or using several languages":"භාෂා කිහිපයක් කතා කිරීම හෝ භාවිත කිරීම",
+ "Living in one country":"එක් රටක ජීවත් වීම","Travelling by sea":"මුහුදින් ගමන් කිරීම",
+ "Respecting different opinions":"වෙනස් අදහස්වලට ගරු කිරීම",
+ "Making fun of accents":"උච්චාරණ විලාසයන්ට විහිළු කිරීම",
+ "Leaving people out":"මිනිසුන්ව කණ්ඩායමෙන් ඉවත් කිරීම","Spreading rumours":"කටකතා පැතිරවීම",
+ "Atlantic":"අත්ලාන්තික්","Indian":"ඉන්දියානු","Arctic":"ආක්ටික්","Pacific":"පැසිෆික්",
+ "Wasting clean water":"පිරිසිදු ජලය නාස්ති කිරීම",
+ "Reusing items when possible":"හැකි සෑම විටම භාණ්ඩ නැවත භාවිත කිරීම",
+ "Leaving litter behind":"කසළ තැන තැන දැමීම",
+ "Keeping lights on unnecessarily":"අවශ්‍ය නැති විටත් විදුලි පහන් දල්වා තැබීම",
+ "China":"චීනය","Thailand":"තායිලන්තය","South Korea":"දකුණු කොරියාව",
+ "Keep useful information secret":"ප්‍රයෝජනවත් තොරතුරු රහසක් ලෙස තබාගැනීම",
+ "Explain it clearly and kindly":"පැහැදිලිව සහ කාරුණිකව පැහැදිලි කිරීම",
+ "Laugh at questions":"ප්‍රශ්නවලට සිනාසීම","Refuse to listen":"සවන් දීම ප්‍රතික්ෂේප කිරීම"
+};
 function showWorldQuestion(){
  const q=worldQuizList[worldQuizIndex];
  const box=document.getElementById('worldQuizOptions');
@@ -323,7 +345,7 @@ function showWorldQuestion(){
  worldQuizAnswered=false;result.style.display='none';box.innerHTML='';
  document.getElementById('worldQuizQuestion').textContent=owLanguage==='si'?'ප්‍රශ්නය '+(worldQuizIndex+1)+' / 5: '+(OW_SI[q.q]||q.q):'Question '+(worldQuizIndex+1)+' of 5: '+q.q;
  q.a.forEach((answer,i)=>{
-  const b=document.createElement('button');b.className='option';b.textContent=answer;
+  const b=document.createElement('button');b.className='option';b.textContent=owLanguage==='si'?(worldAnswerSI[answer]||answer):answer;
   b.onclick=()=>answerWorldQuiz(i,b);box.appendChild(b);
  });
  start.style.display='none';
@@ -334,25 +356,24 @@ function answerWorldQuiz(choice,button){
  const buttons=document.querySelectorAll('#worldQuizOptions button');
  const result=document.getElementById('worldQuizResult');
  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct')});
- if(choice===q.c){worldQuizScore++;addPoints(5);result.textContent='Correct! +5 points 🌟';}
- else{button.classList.add('wrong');result.textContent='Not quite! The correct answer is '+q.a[q.c]+'.';}
+ if(choice===q.c){worldQuizScore++;addPoints(5);result.textContent=owLanguage==='si'?'නිවැරදියි! +5 ලකුණු 🌟':'Correct! +5 points 🌟';}
+ else{button.classList.add('wrong');result.textContent=owLanguage==='si'?'හරි පිළිතුර: '+(worldAnswerSI[q.a[q.c]]||q.a[q.c])+'.':'Not quite! The correct answer is '+q.a[q.c]+'.';}
  result.style.display='block';
  const next=document.getElementById('worldQuizStart');
- next.textContent=worldQuizIndex===4?'See My Result':'Next Question →';
+ next.textContent=owLanguage==='si'?(worldQuizIndex===4?'මගේ ප්‍රතිඵලය බලන්න':'ඊළඟ ප්‍රශ්නය →'):(worldQuizIndex===4?'See My Result':'Next Question →');
  next.style.display='inline-flex';next.onclick=nextWorldQuestion;
 }
 function nextWorldQuestion(){
  worldQuizIndex++;
  if(worldQuizIndex<5){showWorldQuestion();return;}
- document.getElementById('worldQuizQuestion').textContent='You completed the World Quiz! 🌍';
+ document.getElementById('worldQuizQuestion').textContent=owLanguage==='si'?'ඔබ ලෝක ප්‍රශ්නාවලිය සම්පූර්ණ කළා! 🌍':'You completed the World Quiz! 🌍';
  document.getElementById('worldQuizOptions').innerHTML='';
  const result=document.getElementById('worldQuizResult');
- result.textContent='Your score: '+worldQuizScore+' / 5. You earned '+(worldQuizScore*5)+' points!';
+ result.textContent=owLanguage==='si'?'ඔබේ ලකුණු: '+worldQuizScore+' / 5. ඔබ ලබාගත් ලකුණු: '+(worldQuizScore*5)+'!':'Your score: '+worldQuizScore+' / 5. You earned '+(worldQuizScore*5)+' points!';
  result.style.display='block';
  const btn=document.getElementById('worldQuizStart');
- btn.textContent='↻ Play Again';btn.onclick=startWorldQuiz;btn.style.display='inline-flex';
+ btn.textContent=owLanguage==='si'?'↻ නැවත ක්‍රීඩා කරන්න':'↻ Play Again';btn.onclick=startWorldQuiz;btn.style.display='inline-flex';
 }
-
 // ONE WORLD online community setup.
 const SUPABASE_URL = "https://vzejzldpbnhiprjqjkvp.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_eBa8nnawR5q9rZ4OpdOl3A_JfBOfKcS";
