@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07121b">
+<title>ONE WORLD — Different People, One Future</title>
+<meta name="description" content="Discover knowledge, play thoughtful mini-games and share positive ideas with a global community.">
+<style>
+:root{--bg:#07121b;--panel:#10232d;--panel2:#132c37;--line:#294550;--mint:#72f0c1;--cyan:#72dfff;--violet:#b8a4ff;--white:#f4fbf8;--muted:#a9bec2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}button{cursor:pointer}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 78% 18%,#164b4b55,transparent 35%),radial-gradient(ellipse at 10% 75%,#4d347044,transparent 38%),#07121b}
+header{position:sticky;top:0;z-index:20;background:#07121bea;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff16}
+.nav{max-width:1160px;margin:auto;padding:15px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand b{color:var(--mint)}.navlinks{display:flex;gap:26px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--mint)}.navright{display:flex;gap:10px;align-items:center}.pill{border:1px solid #42606a;border-radius:30px;padding:8px 13px;color:var(--mint);font-size:12px;background:#10232d}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.wrap{width:min(1160px,92%);margin:auto}
+.hero{min-height:670px;display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:20px;padding:55px 0 35px;position:relative}
+.hero-copy{position:relative;z-index:3}.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--mint);font-size:11px;font-weight:800;letter-spacing:2.5px;border:1px solid #72f0c155;background:#72f0c10c;border-radius:30px;padding:9px 14px}.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+h1{font-size:clamp(48px,6.4vw,82px);line-height:.99;letter-spacing:-4px;margin:27px 0 22px;max-width:650px}h1 .mint{color:var(--mint)}h1 .outline{color:transparent;-webkit-text-stroke:1.5px #d6e8e6}
+.hero-copy>p{max-width:510px;color:var(--muted);font-size:17px}.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #49636c;border-radius:9px;padding:13px 19px;background:#112630;color:white;font-weight:700;font-size:14px}.btn.primary{background:var(--mint);color:#062019;border-color:var(--mint)}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.micro{margin-top:23px;color:#c4d5d4;font-size:12px}
+.visual{height:500px;position:relative;display:grid;place-items:center;isolation:isolate}.visual:before{content:"";position:absolute;width:370px;height:370px;border-radius:50%;background:#4ee9b51a;filter:blur(60px);z-index:-1}
+.scene{width:100%;max-width:570px;overflow:visible}.earth{transform-origin:310px 245px;animation:float 7s ease-in-out infinite}.earthgrid{transform-origin:310px 245px;animation:spin 55s linear infinite}.person{transform-box:fill-box;transform-origin:center bottom;animation:bob 3.2s ease-in-out infinite}.person:nth-of-type(2n){animation-delay:-1.3s}.route{stroke-dasharray:7 10;animation:dash 14s linear infinite}.pulse{animation:pulse 2.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-13px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-8px)}}@keyframes dash{to{stroke-dashoffset:-170}}@keyframes pulse{50%{opacity:.25;transform:scale(.75);transform-origin:center}}
+.visual-label{position:absolute;border:1px solid #4d7475;background:#0d252beF;border-radius:10px;padding:9px 13px;font-size:11px;color:#dffaf1;box-shadow:0 10px 35px #0005}.label-a{left:2%;top:15%}.label-b{right:0;bottom:18%}.label-c{left:9%;bottom:9%}
+.ticker{border-top:1px solid #29434b;border-bottom:1px solid #29434b;background:#0b1c25;overflow:hidden;white-space:nowrap;padding:13px 0;color:#a8c5c3;font-size:11px;letter-spacing:2px}.ticker span{display:inline-block;padding-left:100%;animation:marquee 30s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:35px auto 75px}.stat{background:#0d2029;text-align:center;padding:18px}.stat strong{display:block;color:var(--mint);font-size:26px}.stat small{color:var(--muted);letter-spacing:1px;font-size:10px}
+section{padding:25px 0 65px}.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.eyebrow{color:var(--mint);font-size:10px;font-weight:800;letter-spacing:2.5px}.section-top h2{font-size:32px;line-height:1.2;margin:6px 0}.section-top p{color:var(--muted);font-size:13px;max-width:460px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#122a34,#0d2029);border:1px solid #294650;border-radius:16px;padding:23px;min-width:0}.card:hover{border-color:#72f0c177}.card h3{font-size:20px;margin:8px 0}.card p{color:var(--muted);font-size:14px}.emoji{font-size:28px}.chip{display:inline-block;color:var(--mint);font-size:10px;letter-spacing:1.5px;border:1px solid #72f0c155;border-radius:30px;padding:5px 9px}.quote{font-size:21px!important;color:#f2fbf7!important;margin:16px 0}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.option{background:#18323d;color:white;border:1px solid #365560;border-radius:9px;padding:11px;text-align:left}.option:hover{border-color:var(--mint)}.option:disabled{opacity:.9}.correct{background:#164b3d!important;border-color:var(--mint)!important}.wrong{background:#542d38!important;border-color:#ff9a9a!important}.result{display:none;margin-top:12px;padding:11px;background:#0b1c25;border-radius:9px;color:var(--mint);font-size:13px}
+.mission{background:linear-gradient(110deg,#123a36,#142b3b);display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px}.mission ul{padding-left:19px;color:#d6e6e2;font-size:14px}.mission li{margin:6px 0}
+.game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.game-word{font-size:23px;letter-spacing:3px;text-align:center;color:var(--violet);margin:17px 0;font-weight:800}.memory{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.memory button{min-height:55px;font-size:23px;text-align:center;padding:6px}
+textarea,input{width:100%;background:#091922;border:1px solid #36515b;color:white;padding:12px;border-radius:9px;outline:none}textarea{min-height:105px;resize:vertical;margin:13px 0}input:focus,textarea:focus{border-color:var(--mint)}
+.community-card{background:linear-gradient(130deg,#182f42,#1d2c3b 55%,#243347)}.idea{background:#0b1d28;border:1px solid #2b4651;border-radius:10px;padding:13px;margin-top:10px;overflow-wrap:anywhere}.idea small{display:block;color:var(--muted);margin-top:6px}.idea button{margin-top:8px;background:none;border:0;color:var(--mint);font-size:12px}
+footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot p{color:var(--muted);font-size:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,90px);opacity:0;background:#163b3a;border:1px solid var(--mint);padding:11px 17px;border-radius:10px;z-index:99;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:48px;text-align:center}.hero-copy>p{margin:auto}.buttons{justify-content:center}.visual{height:390px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;padding:18px 5%;background:#07121b;flex-direction:column;gap:14px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.navright .pill{display:none}}
+@media(max-width:560px){h1{font-size:49px;letter-spacing:-2.5px}.visual{height:320px}.scene{width:112%}.grid,.game-grid{grid-template-columns:1fr}.stats{margin-bottom:50px}.stat{padding:13px 5px}.stat strong{font-size:21px}.section-top{display:block}.section-top h2{font-size:27px}.mission{grid-template-columns:1fr}.options{grid-template-columns:1fr}.card{padding:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+<a class="brand" href="#home">ONE <b>WORLD</b> 🌍</a>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#daily">Daily World</a><a href="#games">Games</a><a href="#community">Community</a></nav>
+<div class="navright"><span class="pill">● ONE PLANET · ONE COMMUNITY</span><button class="menu" onclick="toggleMenu()">☰</button></div>
+</div></header>
+<main>
+<div class="wrap">
+<section class="hero" id="home">
+<div class="hero-copy">
+<div class="kicker"><i class="dot"></i> A GLOBAL SPACE FOR GOOD IDEAS</div>
+<h1>Different<br>People.<br><span class="mint">One World.</span></h1>
+<p>Discover new knowledge. Play thoughtful games. Share ideas with people everywhere. Small actions can connect us all.</p>
+<div class="buttons"><a class="btn primary" href="#community">Be Part of It <span>↗</span></a><a class="btn" href="#games">▷ Explore Games</a></div>
+<div class="micro">✦ Learn something. Share something. Make a difference.</div>
+</div>
+<div class="visual">
+<svg class="scene" viewBox="0 0 620 500" role="img" aria-label="Illustration of people connected around planet Earth">
+<defs><radialGradient id="ocean" cx="30%" cy="25%"><stop stop-color="#78f3d0"/><stop offset=".48" stop-color="#247f91"/><stop offset="1" stop-color="#15294d"/></radialGradient><linearGradient id="continent"><stop stop-color="#b0ffbd"/><stop offset="1" stop-color="#51d9a8"/></linearGradient><clipPath id="clipEarth"><circle cx="310" cy="245" r="145"/></clipPath><filter id="soft"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<circle cx="310" cy="245" r="190" fill="#59e9c5" opacity=".08" filter="url(#soft)"/>
+<g class="earth"><circle cx="310" cy="245" r="145" fill="url(#ocean)" stroke="#8bf6db" stroke-width="2"/>
+<g clip-path="url(#clipEarth)" fill="none" stroke="#a8f7ee" opacity=".25"><ellipse cx="310" cy="245" rx="65" ry="145"/><ellipse cx="310" cy="245" rx="112" ry="145"/><path d="M160 195 Q310 225 460 195 M160 245 Q310 275 460 245 M160 295 Q310 325 460 295"/></g>
+<g clip-path="url(#clipEarth)" fill="url(#continent)"><path d="M205 145l42-27 39 13 12 30-25 21-8 34-37-8-28-30z"/><path d="M268 250l36 8 20 40-20 51-13 48-24-42-10-60z"/><path d="M330 142l51-23 44 28 32 35-26 26-40-12-22 28-43-26-20-31z"/><path d="M345 260l45-19 35 26-15 46-48 26-30-36z"/></g></g>
+<g class="earthgrid" fill="none" stroke="#9deee8" opacity=".55"><ellipse cx="310" cy="245" rx="245" ry="90" stroke-width="1.5"/><ellipse cx="310" cy="245" rx="225" ry="125" transform="rotate(55 310 245)" stroke-width="1.2"/></g>
+<g fill="none" stroke="#75e8c5" stroke-width="2" opacity=".65"><path class="route" d="M75 120 Q190 30 310 245 T540 125"/><path class="route" d="M85 390 Q220 460 310 245 T535 385"/></g>
+<g class="person" fill="#7af0c4"><circle cx="78" cy="120" r="16"/><path d="M52 144q26-18 52 0l9 61H43z"/><path d="M55 195l-9 47m51-47 10 47" stroke="#7af0c4" stroke-width="12" stroke-linecap="round"/></g>
+<g class="person" fill="#b9a4ff"><circle cx="540" cy="125" r="16"/><path d="M514 149q26-18 52 0l9 61h-70z"/><path d="M517 200l-9 47m51-47 10 47" stroke="#b9a4ff" stroke-width="12" stroke-linecap="round"/></g>
+<g class="person" fill="#75dfff"><circle cx="90" cy="390" r="16"/><path d="M64 414q26-18 52 0l9 61H55z"/></g>
+<g class="person" fill="#f5c77b"><circle cx="530" cy="385" r="16"/><path d="M504 409q26-18 52 0l9 61h-70z"/></g>
+<g class="person" fill="#7af0c4"><circle cx="310" cy="40" r="13"/><path d="M289 61q21-14 42 0l7 45h-56z"/></g>
+<g fill="#fff"><circle class="pulse" cx="78" cy="120" r="5"/><circle class="pulse" cx="540" cy="125" r="5"/><circle class="pulse" cx="90" cy="390" r="5"/><circle class="pulse" cx="530" cy="385" r="5"/></g>
+</svg>
+<div class="visual-label label-a">🌱 Ideas grow when shared</div><div class="visual-label label-b">🤝 Connected by kindness</div><div class="visual-label label-c">🌐 Many places. One home.</div>
+</div>
+</section>
+</div>
+<div class="ticker"><span>LEARN TOGETHER　✦　CREATE TOGETHER　✦　HELP EACH OTHER　✦　ONE PLANET, MANY POSSIBILITIES　✦　</span></div>
+<div class="wrap">
+<div class="stats"><div class="stat"><strong>01</strong><small>SHARED PLANET</small></div><div class="stat"><strong id="points">0</strong><small>YOUR POINTS</small></div><div class="stat"><strong id="ideaCount">0</strong><small>IDEAS ON THIS DEVICE</small></div></div>
+<section id="daily">
+<div class="section-top"><div><div class="eyebrow">A LITTLE INSPIRATION</div><h2>Daily World</h2></div><p>A small moment to feel good, discover something new and look at the world with curiosity.</p></div>
+<div class="grid">
+<article class="card"><div class="emoji">☀️</div><span class="chip">HAPPINESS NOTE</span><h3>Make Space for Joy</h3><p class="quote">“Happiness grows when we notice the good moments we create for one another.”</p><p>A kind word, a shared laugh or a patient conversation can brighten an ordinary day.</p></article>
+<article class="card"><div class="emoji">🦋</div><span class="chip">DID YOU KNOW?</span><h3>Butterflies taste with their feet</h3><p>Butterflies have taste sensors on their feet. When they land on a plant, these sensors help them check whether it is suitable for feeding or laying eggs.</p></article>
+</div>
+<div class="card" style="margin-top:16px"><div class="emoji">💬</div><span class="chip">QUESTION OF THE DAY</span><h3>Which action can help a new person feel welcome?</h3><div class="options" id="dailyQuestion"><button class="option" onclick="dailyAnswer(this,false)">Ignore them until they speak</button><button class="option" onclick="dailyAnswer(this,true)">Offer a friendly greeting and let them choose whether to chat</button><button class="option" onclick="dailyAnswer(this,false)">Ask for private information</button><button class="option" onclick="dailyAnswer(this,false)">Make jokes about their differences</button></div><div class="result" id="dailyQuestionResult"></div></div>
+</section>
+<section>
+<div class="section-top"><div><div class="eyebrow">SMALL ACTION · REAL KINDNESS</div><h2>Today's Kindness Mission</h2></div><p>Choose a simple action that respects other people and their boundaries.</p></div>
+<div class="card mission"><div><div class="emoji">💚</div><span class="chip">KINDNESS IN ACTION</span><h3>Give Someone Your Full Attention</h3><p>Have a short conversation with someone and listen without interrupting.</p><ul><li>Put distractions aside if you can.</li><li>Let them finish what they want to say.</li><li>Thank them for sharing their thoughts.</li></ul></div><div><button class="btn primary" onclick="completeMission()">I did this today ✓</button></div></div>
+</section>
+<section id="games">
+<div class="section-top"><div><div class="eyebrow">THINK · PLAY · DISCOVER</div><h2>Game Station</h2></div><p>Quick brain games designed for a few minutes of fun. Play at your own pace.</p></div>
+<div class="game-grid">
+<article class="card"><div class="emoji">🔢</div><span class="chip">NUMBER PATTERN</span><h3>What Comes Next?</h3><p>3 · 8 · 15 · 24 · ?</p><div class="options" id="numberOpts"><button class="option" onclick="numberAnswer(this,35)">32</button><button class="option" onclick="numberAnswer(this,35)">35</button><button class="option" onclick="numberAnswer(this,35)">36</button><button class="option" onclick="numberAnswer(this,35)">40</button></div><div class="result" id="numberResult"></div></article>
+<article class="card"><div class="emoji">🌌</div><span class="chip">SPACE QUIZ</span><h3>Which planet has the most prominent ring system?</h3><div class="options" id="quizOpts"><button class="option" onclick="quizAnswer(this,false)">Jupiter</button><button class="option" onclick="quizAnswer(this,true)">Saturn</button><button class="option" onclick="quizAnswer(this,false)">Venus</button><button class="option" onclick="quizAnswer(this,false)">Mercury</button></div><div class="result" id="quizResult"></div></article>
+<article class="card"><div class="emoji">🔤</div><span class="chip">WORD PATH</span><h3>Change one letter at a time</h3><p>Turn COLD into WARM. Every step must be a real four-letter word.</p><div class="game-word">COLD → ? → ? → ? → WARM</div><button class="btn" onclick="document.getElementById('wordResult').style.display='block'">Reveal one solution</button><div class="result" id="wordResult">COLD → CORD → CARD → WARD → WARM</div></article>
+<article class="card"><div class="emoji">🧩</div><span class="chip">MEMORY MATCH</span><h3>Find all three pairs</h3><p>Turn over two tiles at a time and remember where each symbol is.</p><div class="memory" id="memory"></div><p id="memoryResult" style="color:var(--mint);margin-top:10px"></p><button class="btn" style="margin-top:10px" onclick="startMemory()">↻ Restart</button></article>
+</div>
+</section>
+<section id="community">
+<div class="section-top"><div><div class="eyebrow">YOUR VOICE MATTERS</div><h2>Global Community</h2></div><p>What positive idea, skill or small improvement would you like to share with people around the world?</p></div>
+<div class="card community-card"><div class="emoji">🌍</div><span class="chip">COMMUNITY PROMPT</span><h3>One idea can inspire another.</h3><p>Share an idea about learning, creativity, kindness, nature or making your neighbourhood better.</p><div class="grid" style="margin-top:14px">
+<div><label for="ideaName" style="display:block;color:var(--muted);font-size:12px;margin-bottom:6px">Display name (optional — use a nickname)</label><input id="ideaName" maxlength="24" placeholder="e.g. OceanFriend"></div>
+<div><label for="ideaCategory" style="display:block;color:var(--muted);font-size:12px;margin-bottom:6px">Choose a topic</label><select id="ideaCategory" style="width:100%;background:#091922;border:1px solid #36515b;color:white;padding:12px;border-radius:9px"><option>Kindness</option><option>Learning</option><option>Creativity</option><option>Nature</option><option>Community</option></select></div>
+</div>
+<textarea id="ideaInput" maxlength="400" placeholder="Share a positive idea (do not include your full name, address, phone number, school or other private details)..."></textarea>
+<button class="btn primary" id="shareIdeaBtn" onclick="shareIdea()">Share My Idea ↗</button>
+<p id="dbStatus" style="font-size:11px;margin-top:10px;color:var(--muted)">Community connection is not configured yet. Add your Supabase project details to enable shared online ideas.</p>
+<div style="margin-top:24px"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3>Community ideas</h3><button class="btn" onclick="loadIdeas()">↻ Refresh</button></div><div id="ideas"><p style="color:var(--muted)">Connect the online database to load community ideas.</p></div></div></div>
+</section>
+<section style="padding-top:0"><div class="card" style="text-align:center;padding:35px"><div class="eyebrow">ONE PLANET · MANY POSSIBILITIES</div><h2 style="font-size:clamp(28px,4vw,42px);margin:12px 0">The future is something<br><span style="color:var(--mint)">we build together.</span></h2><p style="max-width:560px;margin:auto">Different backgrounds make our world richer. Curiosity, respect and cooperation help us move forward.</p></div></section>
+</div>
+</main>
+<footer><div class="wrap foot"><div><a class="brand" href="#home">ONE <b style="color:var(--mint)">WORLD</b> 🌍</a><p>Discover · Play · Connect · Create</p></div><p>© 2026 ONE WORLD · A community concept built with hope.</p></div></footer>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+function toggleMenu(){document.getElementById('navlinks').classList.toggle('open')}
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>t.classList.remove('show'),2400)}
+function points(){return +(localStorage.getItem('ow5points')||0)}
+function addPoints(n){let p=points()+n;localStorage.setItem('ow5points',p);document.getElementById('points').textContent=p}
+document.getElementById('points').textContent=points();
+function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast('You have already completed today’s mission.');return}localStorage.setItem('ow5mission',d);addPoints(10);toast('+10 points — thanks for listening with kindness!')}
+function numberAnswer(btn,answer){let box=document.getElementById('numberOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(+b.textContent===answer)b.classList.add('correct')});if(+btn.textContent===answer){document.getElementById('numberResult').textContent='Correct! The differences are +5, +7, +9, then +11. +10 points.';addPoints(10)}else{btn.classList.add('wrong');document.getElementById('numberResult').textContent='The answer is 35. Add consecutive odd numbers: +5, +7, +9, +11.'}document.getElementById('numberResult').style.display='block'}
+function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(b.textContent==='Saturn')b.classList.add('correct')});let r=document.getElementById('quizResult');if(ok){addPoints(10);r.textContent='Correct! Saturn is famous for its bright, extensive ring system. +10 points.'}else{btn.classList.add('wrong');r.textContent='The answer is Saturn, whose rings are especially prominent.'}r.style.display='block'}
+let cards=[],first=null,busy=false,pairs=0;
+function startMemory(){cards=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>Math.random()-.5);first=null;busy=false;pairs=0;document.getElementById('memoryResult').textContent='';let m=document.getElementById('memory');m.innerHTML='';cards.forEach((s,i)=>{let b=document.createElement('button');b.className='option';b.textContent='?';b.dataset.s=s;b.dataset.i=i;b.onclick=()=>flip(b);m.appendChild(b)})}
+function flip(b){if(busy||b.disabled||b.textContent!=='?')return;b.textContent=b.dataset.s;if(!first){first=b;return}if(first.dataset.s===b.dataset.s){first.disabled=b.disabled=true;first.classList.add('correct');b.classList.add('correct');first=null;if(++pairs===3){document.getElementById('memoryResult').textContent='All pairs found! +15 points.';addPoints(15)}}else{busy=true;let old=first;first=null;setTimeout(()=>{old.textContent='?';b.textContent='?';busy=false},700)}}
+// ONE WORLD online community setup.
+// Paste your Supabase Project URL and anon/public key below after creating the database.
+const SUPABASE_URL = "https://vzejzldpbnhiprjqjkvp.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_eBa8nnawR5q9rZ4OpdOl3A_JfBOfKcS";
+let owSupabase = null;
+function setDbStatus(message, good=false){
+  const el=document.getElementById('dbStatus');
+  if(el){el.textContent=message;el.style.color=good?'var(--mint)':'var(--muted)'}
+}
+function dailyAnswer(btn, ok){
+  const box=document.getElementById('dailyQuestion');
+  if(box.dataset.done)return;
+  box.dataset.done='1';
+  [...box.children].forEach(b=>{b.disabled=true;if(b.textContent.startsWith('Offer a friendly'))b.classList.add('correct')});
+  const r=document.getElementById('dailyQuestionResult');
+  if(ok){r.textContent='Correct. A warm greeting respects the other person’s choice. +5 points.';addPoints(5)}
+  else{btn.classList.add('wrong');r.textContent='A friendly greeting is welcoming while still respecting personal boundaries.'}
+  r.style.display='block';
+}
+function getLocalIdeas(){try{return JSON.parse(localStorage.getItem('ow7ideas')||'[]')}catch(e){return []}}
+function renderIdeaList(rows, localOnly=false){
+  const root=document.getElementById('ideas'); root.innerHTML='';
+  if(!rows.length){root.innerHTML='<p style="color:var(--muted)">No ideas yet. You can be the first to share a positive idea.</p>';document.getElementById('ideaCount').textContent='0';return}
+  rows.forEach(v=>{
+    const d=document.createElement('div');d.className='idea';
+    const p=document.createElement('div');p.textContent=v.idea||v.text||'';
+    const sm=document.createElement('small');sm.textContent=(v.category||'Community')+' · '+(v.nickname||'Community member')+' · '+new Date(v.created_at||v.date||Date.now()).toLocaleDateString();
+    const bt=document.createElement('button');bt.textContent='♡ Helpful ('+(v.helpful_count??v.likes??0)+')';
+    if(localOnly){bt.disabled=true;bt.title='Helpful votes are available when online database is connected'}
+    else bt.onclick=()=>helpfulIdea(v.id,bt);
+    d.append(p,sm,bt);root.appendChild(d);
+  });
+  document.getElementById('ideaCount').textContent=rows.length;
+}
+async function initCommunity(){
+  if(!window.supabase){setDbStatus('Could not load the database library. Check your internet connection and refresh.');return}
+  if(SUPABASE_URL.startsWith('YOUR_')||SUPABASE_ANON_KEY.startsWith('YOUR_')){
+    setDbStatus('Online database setup needed: add your Supabase Project URL and anon/public key in this file. Ideas are not public until configured.');
+    renderIdeaList(getLocalIdeas(),true);return;
+  }
+  try{
+    owSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    setDbStatus('Connecting to the ONE WORLD community…');
+    await loadIdeas();
+  }catch(e){setDbStatus('Database connection failed. Check the project URL and public key.')}
+}
+async function loadIdeas(){
+  if(!owSupabase){renderIdeaList(getLocalIdeas(),true);return}
+  setDbStatus('Loading shared community ideas…');
+  const {data,error}=await owSupabase.from('community_ideas').select('id,nickname,category,idea,created_at,helpful_count').order('created_at',{ascending:false}).limit(50);
+  if(error){setDbStatus('Could not load ideas. Check that the SQL setup has been completed and database policies are enabled.');return}
+  renderIdeaList(data||[]);
+  setDbStatus('Connected: ideas shared here can be seen by other ONE WORLD visitors.',true);
+}
+async function shareIdea(){
+  const input=document.getElementById('ideaInput'), idea=input.value.trim();
+  const nickname=document.getElementById('ideaName').value.trim().replace(/[<>]/g,'').slice(0,24)||'Community member';
+  const category=document.getElementById('ideaCategory').value;
+  if(idea.length<12){toast('Please write at least 12 characters.');return}
+  if(/(\+?\d[\d\s-]{7,}|\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b)/.test(idea)){toast('Please remove phone numbers or email addresses before sharing.');return}
+  if(!owSupabase){toast('Online community is not connected yet. Your idea is saved on this device for now.');const a=getLocalIdeas();a.unshift({text:idea,nickname,category,date:new Date().toISOString(),likes:0});localStorage.setItem('ow7ideas',JSON.stringify(a.slice(0,30)));input.value='';renderIdeaList(getLocalIdeas(),true);return}
+  const btn=document.getElementById('shareIdeaBtn');btn.disabled=true;btn.textContent='Sharing…';
+  const {error}=await owSupabase.from('community_ideas').insert({nickname,category,idea});
+  btn.disabled=false;btn.textContent='Share My Idea ↗';
+  if(error){toast('Database error: '+error.message);console.error(error);return}
+  input.value='';toast('Your idea has been shared with the community.');await loadIdeas();
+}
+async function helpfulIdea(id, button){
+  if(!owSupabase)return;
+  button.disabled=true;
+  const {data,error}=await owSupabase.rpc('increment_idea_helpful',{idea_id:id});
+  if(error){button.disabled=false;toast('Could not add your vote.');return}
+  button.textContent='♡ Helpful ('+(data??'✓')+')';
+}
+startMemory();
+initCommunity();
+</script>
+</body></html>
