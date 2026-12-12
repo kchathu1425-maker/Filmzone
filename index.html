@@ -398,15 +398,24 @@ function dailyAnswer(btn, ok){
   if(box.dataset.done)return;
   box.dataset.done='1';
   const buttons=[...box.querySelectorAll('button')];
-  const correctButton=buttons.find(b=>(b.getAttribute('onclick')||'').includes('dailyAnswer(this,true)'));
+  const correctButton=buttons[3];
   buttons.forEach(b=>{b.disabled=true});
-  if(correctButton)correctButton.classList.add('correct');
+  if(correctButton){
+    correctButton.classList.add('correct');
+    correctButton.style.setProperty('background-color','#164b3d','important');
+    correctButton.style.setProperty('border-color','#72f0c1','important');
+    correctButton.style.setProperty('color','#ffffff','important');
+    correctButton.style.setProperty('box-shadow','0 0 0 2px #72f0c177','important');
+  }
   const r=document.getElementById('dailyQuestionResult');
   if(ok){
     r.textContent=owLanguage==='si'?'නිවැරදියි! මේ සියලු ක්‍රියාවන් මිත්‍රත්වය ගොඩනැඟීමට උපකාරී වෙනවා. +5 ලකුණු 🌟':'Correct! All of these actions help build friendship. +5 points 🌟';
     addPoints(5);
   }else{
     btn.classList.add('wrong');
+    btn.style.setProperty('background-color','#542d38','important');
+    btn.style.setProperty('border-color','#ff9a9a','important');
+    btn.style.setProperty('color','#ffffff','important');
     r.textContent=owLanguage==='si'?'නිවැරදි පිළිතුර: ඉහත සියල්ලම. එකිනෙකාගේ සංස්කෘතීන්ට ගරු කිරීම, අදහස් බෙදාගැනීම සහ කරුණාව දැක්වීම මිත්‍රත්වය ගොඩනඟයි.':'The correct answer is All of the above. Respecting cultures, sharing knowledge and showing kindness help build friendship.';
   }
   r.style.display='block';
