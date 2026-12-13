@@ -104,7 +104,7 @@ function calculate(){
  const food={budget:1800,standard:3500,premium:6500}[style]*people*days;
  const local=base*days*people*factor;
  const travel=(places.length?Math.max(1,places.length)*2500:3000)*people*factor;
- const total=Math.round((stay+food+local+travel+extra)*factor);
+ const total=Math.round(stay+food+local+travel+extra);
  const breakdown=[["Accommodation",stay],["Food",food],["Activities & visits",local],["Local transport estimate",travel],["Other costs",extra]];
  $("totalCost").textContent=money(total);$("perPerson").textContent=tr("Approx. ","ආසන්න වශයෙන් ")+money(total/people)+tr(" per traveller for the trip."," එක් සංචාරකයෙකුට.");
  $("breakdown").innerHTML=breakdown.map(([n,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dcebd5"><span>${tr(n,({"Accommodation":"නවාතැන්","Food":"ආහාර","Activities & visits":"ක්‍රියාකාරකම් සහ නැරඹීම්","Local transport estimate":"දේශීය ප්‍රවාහන ඇස්තමේන්තුව","Other costs":"අමතර වියදම්"})[n])}</span><strong>${money(v)}</strong></div>`).join("");
