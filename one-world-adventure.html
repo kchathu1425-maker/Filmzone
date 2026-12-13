@@ -332,6 +332,14 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 @keyframes sparkle{0%,100%{opacity:.2}50%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.unity-network *{animation:none!important}}
 
+
+/* Refined ONE WORLD headline typography */
+.hero-copy h1{font-family:Inter,Arial,sans-serif;font-size:clamp(52px,6.2vw,78px);font-weight:900;line-height:.94;letter-spacing:-3.8px;margin:25px 0 22px;text-transform:uppercase}
+.hero-copy h1 .mint{display:inline-block;color:#72f0c1;letter-spacing:-4.2px;text-shadow:0 5px 28px #52e6c455}
+.hero-copy h1 .outline{display:inline-block;font-size:.56em;line-height:1.12;letter-spacing:1.5px;font-weight:700;text-transform:none;-webkit-text-stroke:0;color:#d8e9ef;opacity:.92;margin-top:8px}
+.hero-copy .kicker{font-size:11px;letter-spacing:2.5px;font-weight:800}
+@media(max-width:560px){.hero-copy h1{font-size:51px;letter-spacing:-2.8px}.hero-copy h1 .mint{letter-spacing:-3px}.hero-copy h1 .outline{font-size:.52em;letter-spacing:1px}}
+
 </style>
 </head>
 <body>
@@ -351,47 +359,32 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 <div class="micro">✦ One planet. Many stories. One world.</div>
 </div>
 <div class="visual">
-<svg class="scene unity-network" viewBox="0 0 620 500" role="img" aria-label="A living constellation of people connected by flowing light paths">
-<defs>
- <radialGradient id="unityCore"><stop stop-color="#d6fff5"/><stop offset=".22" stop-color="#6cf0d4"/><stop offset=".62" stop-color="#2789a9"/><stop offset="1" stop-color="#102d58"/></radialGradient>
- <linearGradient id="unityRibbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#70f2d0"/><stop offset=".5" stop-color="#65cfff"/><stop offset="1" stop-color="#b7a2ff"/></linearGradient>
- <radialGradient id="unityAura"><stop stop-color="#45d9df" stop-opacity=".3"/><stop offset="1" stop-color="#45d9df" stop-opacity="0"/></radialGradient>
- <filter id="unityGlow"><feGaussianBlur stdDeviation="8"/></filter>
-</defs>
-<circle cx="310" cy="245" r="215" fill="url(#unityAura)"/>
-<g class="unity-back-rings" fill="none" stroke="#69dce8" opacity=".23">
- <ellipse cx="310" cy="245" rx="245" ry="155" transform="rotate(-24 310 245)" stroke-dasharray="3 12"/>
- <ellipse cx="310" cy="245" rx="205" ry="195" transform="rotate(35 310 245)" stroke-dasharray="2 14"/>
+<svg class="scene" viewBox="0 0 620 500" role="img" aria-label="Illustration of people connected around planet Earth">
+<defs><radialGradient id="ocean" cx="30%" cy="25%"><stop stop-color="#78f3d0"/><stop offset=".48" stop-color="#247f91"/><stop offset="1" stop-color="#15294d"/></radialGradient><linearGradient id="continent"><stop stop-color="#b0ffbd"/><stop offset="1" stop-color="#51d9a8"/></linearGradient><clipPath id="clipEarth"><circle cx="310" cy="245" r="145"/></clipPath><filter id="soft"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<circle cx="310" cy="245" r="190" fill="#59e9c5" opacity=".08" filter="url(#soft)"/>
+<g class="earth"><circle cx="310" cy="245" r="145" fill="url(#ocean)" stroke="#8bf6db" stroke-width="2"/>
+<g clip-path="url(#clipEarth)" fill="none" stroke="#a8f7ee" opacity=".25"><ellipse cx="310" cy="245" rx="65" ry="145"/><ellipse cx="310" cy="245" rx="112" ry="145"/><path d="M160 195 Q310 225 460 195 M160 245 Q310 275 460 245 M160 295 Q310 325 460 295"/></g>
+<g clip-path="url(#clipEarth)" fill="url(#continent)"><path d="M205 145l42-27 39 13 12 30-25 21-8 34-37-8-28-30z"/><path d="M268 250l36 8 20 40-20 51-13 48-24-42-10-60z"/><path d="M330 142l51-23 44 28 32 35-26 26-40-12-22 28-43-26-20-31z"/><path d="M345 260l45-19 35 26-15 46-48 26-30-36z"/></g></g>
+<g class="globe-live" clip-path="url(#clipEarth)">
+  <ellipse class="globe-longitude" cx="310" cy="245" rx="48" ry="145" fill="none" stroke="#b5f3ff" stroke-width="2" opacity=".42"/>
+  <ellipse class="globe-longitude second" cx="310" cy="245" rx="105" ry="145" fill="none" stroke="#b5f3ff" stroke-width="1.4" opacity=".28"/>
+  <path class="globe-sweep" d="M165 170 Q310 125 455 170 L455 205 Q310 160 165 205Z" fill="#c4f5ff" opacity=".12"/>
+  <path d="M170 245 Q310 210 450 245" fill="none" stroke="#c4f5ff" stroke-width="2" opacity=".28"/>
 </g>
-<g class="unity-ribbons" fill="none" stroke="url(#unityRibbon)" stroke-width="2.3" stroke-linecap="round">
- <path d="M95 125 C205 35 410 50 525 150 S420 380 305 245 S150 80 95 125"/>
- <path d="M70 300 C190 430 420 445 550 300 S410 120 305 245 S160 405 70 300"/>
- <path d="M150 65 C100 190 180 355 310 435 C440 355 520 190 470 65"/>
- <path d="M75 205 C210 270 410 220 545 205"/>
+<g class="earthgrid" fill="none" stroke="#9deee8" opacity=".55"><ellipse cx="310" cy="245" rx="245" ry="90" stroke-width="1.5"/><ellipse cx="310" cy="245" rx="225" ry="125" transform="rotate(55 310 245)" stroke-width="1.2"/></g>
+<g fill="none" stroke="#75e8c5" stroke-width="2" opacity=".65"><path class="route" d="M75 120 Q190 30 310 245 T540 125"/><path class="route" d="M85 390 Q220 460 310 245 T535 385"/></g>
+<g class="person" fill="#7af0c4"><circle cx="78" cy="120" r="16"/><path d="M52 144q26-18 52 0l9 61H43z"/><path d="M55 195l-9 47m51-47 10 47" stroke="#7af0c4" stroke-width="12" stroke-linecap="round"/></g>
+<g class="person" fill="#b9a4ff"><circle cx="540" cy="125" r="16"/><path d="M514 149q26-18 52 0l9 61h-70z"/><path d="M517 200l-9 47m51-47 10 47" stroke="#b9a4ff" stroke-width="12" stroke-linecap="round"/></g>
+<g class="person" fill="#75dfff"><circle cx="90" cy="390" r="16"/><path d="M64 414q26-18 52 0l9 61H55z"/></g>
+<g class="person" fill="#f5c77b"><circle cx="530" cy="385" r="16"/><path d="M504 409q26-18 52 0l9 61h-70z"/></g>
+<g class="person" fill="#7af0c4"><circle cx="310" cy="40" r="13"/><path d="M289 61q21-14 42 0l7 45h-56z"/></g>
+<g fill="#fff"><circle class="pulse" cx="78" cy="120" r="5"/><circle class="pulse" cx="540" cy="125" r="5"/><circle class="pulse" cx="90" cy="390" r="5"/><circle class="pulse" cx="530" cy="385" r="5"/></g>
+<g class="orbiting-community">
+  <g class="orbit-node node-one"><circle r="19" fill="#0d2634" stroke="#7af0c4" stroke-width="2"/><circle r="6" cy="-4" fill="#7af0c4"/><path d="M-10 10q10-15 20 0" fill="none" stroke="#7af0c4" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="orbit-node node-two"><circle r="18" fill="#17233b" stroke="#b9a4ff" stroke-width="2"/><circle r="5.5" cy="-4" fill="#b9a4ff"/><path d="M-9 10q9-14 18 0" fill="none" stroke="#b9a4ff" stroke-width="4" stroke-linecap="round"/></g>
+  <g class="orbit-node node-three"><circle r="18" fill="#102d3b" stroke="#75dfff" stroke-width="2"/><circle r="5.5" cy="-4" fill="#75dfff"/><path d="M-9 10q9-14 18 0" fill="none" stroke="#75dfff" stroke-width="4" stroke-linecap="round"/></g>
 </g>
-<g class="unity-flow-dashes" fill="none" stroke="#c8fff4" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 18">
- <path d="M95 125 C205 35 410 50 525 150 S420 380 305 245 S150 80 95 125"/>
- <path d="M70 300 C190 430 420 445 550 300 S410 120 305 245 S160 405 70 300"/>
-</g>
-<g class="unity-center">
- <circle cx="310" cy="245" r="92" fill="#48d9d0" opacity=".16" filter="url(#unityGlow)"/>
- <circle cx="310" cy="245" r="70" fill="url(#unityCore)" stroke="#a4fff0" stroke-width="2"/>
- <circle cx="310" cy="245" r="55" fill="none" stroke="#d5fff6" stroke-opacity=".5" stroke-width="1.2"/>
- <path d="M278 238q32-36 64 0M278 260q32 36 64 0" fill="none" stroke="#d9fff5" stroke-width="2" opacity=".65"/>
- <text x="310" y="240" text-anchor="middle" fill="#f4fffc" font-size="18" font-weight="800" letter-spacing="2">ONE</text>
- <text x="310" y="261" text-anchor="middle" fill="#f4fffc" font-size="18" font-weight="800" letter-spacing="2">WORLD</text>
-</g>
-<g class="unity-nodes">
- <g class="unity-person p1" transform="translate(95 125)"><circle r="25" fill="#102d42" stroke="#77efd1" stroke-width="2"/><circle cy="-6" r="7" fill="#77efd1"/><path d="M-13 14q13-21 26 0" fill="none" stroke="#77efd1" stroke-width="6" stroke-linecap="round"/></g>
- <g class="unity-person p2" transform="translate(525 150)"><circle r="25" fill="#172744" stroke="#b9a5ff" stroke-width="2"/><circle cy="-6" r="7" fill="#b9a5ff"/><path d="M-13 14q13-21 26 0" fill="none" stroke="#b9a5ff" stroke-width="6" stroke-linecap="round"/></g>
- <g class="unity-person p3" transform="translate(70 300)"><circle r="24" fill="#102e43" stroke="#75dfff" stroke-width="2"/><circle cy="-6" r="7" fill="#75dfff"/><path d="M-13 14q13-21 26 0" fill="none" stroke="#75dfff" stroke-width="6" stroke-linecap="round"/></g>
- <g class="unity-person p4" transform="translate(550 300)"><circle r="24" fill="#302746" stroke="#ffc879" stroke-width="2"/><circle cy="-6" r="7" fill="#ffc879"/><path d="M-13 14q13-21 26 0" fill="none" stroke="#ffc879" stroke-width="6" stroke-linecap="round"/></g>
- <g class="unity-person p5" transform="translate(150 65)"><circle r="20" fill="#123b48" stroke="#85f4d7" stroke-width="2"/><circle cy="-5" r="5.5" fill="#85f4d7"/><path d="M-10 11q10-16 20 0" fill="none" stroke="#85f4d7" stroke-width="5" stroke-linecap="round"/></g>
- <g class="unity-person p6" transform="translate(470 65)"><circle r="20" fill="#20294b" stroke="#91cfff" stroke-width="2"/><circle cy="-5" r="5.5" fill="#91cfff"/><path d="M-10 11q10-16 20 0" fill="none" stroke="#91cfff" stroke-width="5" stroke-linecap="round"/></g>
- <g class="unity-person p7" transform="translate(150 425)"><circle r="20" fill="#173747" stroke="#b5e9ff" stroke-width="2"/><circle cy="-5" r="5.5" fill="#b5e9ff"/><path d="M-10 11q10-16 20 0" fill="none" stroke="#b5e9ff" stroke-width="5" stroke-linecap="round"/></g>
- <g class="unity-person p8" transform="translate(470 425)"><circle r="20" fill="#352847" stroke="#e2b8ff" stroke-width="2"/><circle cy="-5" r="5.5" fill="#e2b8ff"/><path d="M-10 11q10-16 20 0" fill="none" stroke="#e2b8ff" stroke-width="5" stroke-linecap="round"/></g>
-</g>
-<g class="unity-sparks" fill="#e3fff9"><circle cx="205" cy="45" r="3"/><circle cx="415" cy="455" r="3"/><circle cx="42" cy="215" r="2.5"/><circle cx="578" cy="220" r="2.5"/><circle cx="310" cy="35" r="2.5"/></g>
+<g class="signal-stars" fill="#d9fbff"><circle cx="160" cy="78" r="3"/><circle cx="455" cy="85" r="2.5"/><circle cx="475" cy="330" r="3"/><circle cx="145" cy="340" r="2"/></g>
 </svg>
 <div class="visual-label label-a">🌱 Ideas grow when shared</div><div class="visual-label label-b">🤝 Connected by kindness</div><div class="visual-label label-c">🌐 Many places. One home.</div>
 </div>
