@@ -287,7 +287,8 @@ $("resetChecklist").addEventListener("click",()=>{
  document.querySelectorAll("[data-check]").forEach(el=>{el.checked=false;localStorage.removeItem("lankatrip_check_"+el.dataset.check)});
 });
 renderDistricts();renderIdeas();
-\n$("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
+
+$("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
 try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=JSON.parse(saved);selected=Array.isArray(p.selected)?p.selected:[];$("travellers").value=p.people||2;$("days").value=p.days||3;$("style").value=p.style||"standard";$("extra").value=p.extra||0;updateSelected();calculate()}}catch(e){}
 </script>
 </body>
