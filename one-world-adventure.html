@@ -266,6 +266,25 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 @media(max-width:700px){.visual:after{animation-duration:9s}}
 @media(prefers-reduced-motion:reduce){.globe-live,.globe-longitude,.globe-sweep,.earthgrid,.route,.visual:after{animation:none!important}}
 
+
+
+/* GLOBAL ADVENTURE — orbiting community animation */
+.orbiting-community{transform-origin:310px 245px;animation:communityOrbit 22s linear infinite}
+.orbit-node{transform-box:view-box;transform-origin:310px 245px}
+.node-one{animation:nodeFloat 5s ease-in-out infinite}
+.node-two{animation:nodeFloat 6s ease-in-out -2s infinite}
+.node-three{animation:nodeFloat 5.5s ease-in-out -3s infinite}
+.person{transform-box:fill-box;transform-origin:center bottom;animation:personFloat 4s ease-in-out infinite}
+.person:nth-of-type(2n){animation-delay:-1.7s}
+.pulse{animation:signalPulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.signal-stars circle{animation:starBlink 3s ease-in-out infinite}
+.signal-stars circle:nth-child(2){animation-delay:-.8s}.signal-stars circle:nth-child(3){animation-delay:-1.5s}.signal-stars circle:nth-child(4){animation-delay:-2.2s}
+@keyframes communityOrbit{to{transform:rotate(360deg)}}
+@keyframes nodeFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes personFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes signalPulse{0%,100%{opacity:.45; r:4}50%{opacity:1; r:7}}
+@keyframes starBlink{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.orbiting-community,.orbit-node,.person,.pulse,.signal-stars circle{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1009,21 +1028,3 @@ initCommunity();
 </script>
 </body>
 </html>
-
-/* GLOBAL ADVENTURE — orbiting community animation */
-.orbiting-community{transform-origin:310px 245px;animation:communityOrbit 22s linear infinite}
-.orbit-node{transform-box:view-box;transform-origin:310px 245px}
-.node-one{animation:nodeFloat 5s ease-in-out infinite}
-.node-two{animation:nodeFloat 6s ease-in-out -2s infinite}
-.node-three{animation:nodeFloat 5.5s ease-in-out -3s infinite}
-.person{transform-box:fill-box;transform-origin:center bottom;animation:personFloat 4s ease-in-out infinite}
-.person:nth-of-type(2n){animation-delay:-1.7s}
-.pulse{animation:signalPulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.signal-stars circle{animation:starBlink 3s ease-in-out infinite}
-.signal-stars circle:nth-child(2){animation-delay:-.8s}.signal-stars circle:nth-child(3){animation-delay:-1.5s}.signal-stars circle:nth-child(4){animation-delay:-2.2s}
-@keyframes communityOrbit{to{transform:rotate(360deg)}}
-@keyframes nodeFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
-@keyframes personFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
-@keyframes signalPulse{0%,100%{opacity:.45; r:4}50%{opacity:1; r:7}}
-@keyframes starBlink{0%,100%{opacity:.25}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.orbiting-community,.orbit-node,.person,.pulse,.signal-stars circle{animation:none!important}}
