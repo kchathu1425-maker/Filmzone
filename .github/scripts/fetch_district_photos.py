@@ -111,13 +111,13 @@ for district in DISTRICTS:
         f.write(content)
     def plain(key):
         value = re.sub(r"<[^>]+>", "", (meta.get(key, {}) or {}).get("value", ""))
-        return re.sub(r"\\s+", " ", value).strip()
+        return re.sub(r"\s+", " ", value).strip()
     author = plain("Artist") or "Wikimedia Commons contributor"
     # Never copy email addresses, phone numbers or obvious postal/contact details
     # from Commons metadata into the public repository attribution file.
     if (re.search(r"@", author) or
-        re.search(r"(?:\\+?\\d[\\d\\s().-]{7,}\\d)", author) or
-        re.search(r"\\b(address|street|road|avenue|postcode|postal|telephone|phone|email)\\b", author, re.I) or
+        re.search(r"(?:\+?\d[\d\s().-]{7,}\d)", author) or
+        re.search(r"\b(address|street|road|avenue|postcode|postal|telephone|phone|email)\b", author, re.I) or
         len(author) > 120):
         author = "Wikimedia Commons contributor"
     license_name = plain("LicenseShortName") or "See source page"
