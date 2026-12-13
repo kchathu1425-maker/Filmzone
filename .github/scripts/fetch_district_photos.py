@@ -3,6 +3,7 @@
 import json, os, re, sys, time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
 
 DISTRICTS = [
     "Colombo", "Gampaha", "Kalutara", "Kandy", "Matale", "Nuwara Eliya",
@@ -16,10 +17,27 @@ OUT = "assets/districts"
 os.makedirs(OUT, exist_ok=True)
 
 def get_json(params):
+    params = dict(params)
+    params["maxlag"] = "5"
     url = API + "?" + urlencode(params)
-    req = Request(url, headers={"User-Agent": "LankaTripDistrictPhotos/1.0 (GitHub Pages site)"})
-    with urlopen(req, timeout=45) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(8):
+        req = Request(url, headers={"User-Agent": "LankaTripDistrictPhotos/1.0 (educational travel website; contact via GitHub repository)"})
+        try:
+            with urlopen(req, timeout=60) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 7:
+                raise
+            retry_after = exc.headers.get("Retry-After")
+            wait = int(retry_after) if retry_after and retry_after.isdigit() else min(20 * (attempt + 1), 120)
+            print(f"Wikimedia rate limit/server response {exc.code}; waiting {wait}s before retry.", flush=True)
+            time.sleep(wait)
+        except URLError:
+            if attempt == 7:
+                raise
+            wait = min(15 * (attempt + 1), 90)
+            print(f"Network issue; waiting {wait}s before retry.", flush=True)
+            time.sleep(wait)
 
 def candidates(category):
     data = get_json({
@@ -43,9 +61,8 @@ def candidates(category):
             continue
         meta = info.get("extmetadata", {})
         valid.append((title, thumb, meta, info.get("descriptionurl", "")))
-    return valid
-
-credits = ["LankaTrip district photo credits", "Photos are sourced from Wikimedia Commons. Please retain these credits and license links."]
+    time.sleep(8)  # Respect Wikimedia Commons API request limits.\n    return valid
+\ncredits = ["LankaTrip district photo credits", "Photos are sourced from Wikimedia Commons. Please retain these credits and license links."]
 failed = []
 for district in DISTRICTS:
     choices = candidates(district + " District")
@@ -72,8 +89,8 @@ for district in DISTRICTS:
     license_name = plain("LicenseShortName") or "See source page"
     license_url = plain("LicenseUrl")
     credits.append(f"{district}: {title} | Author: {author} | License: {license_name} {license_url} | Source: {page_url}")
-    print(f"Downloaded {district}: {title} ({len(content)} bytes)")
-    time.sleep(0.15)
+    print(f"Downloaded {district}: {title} ({len(content)} bytes)", flush=True)
+    time.sleep(2)
 
 with open(os.path.join(OUT, "ATTRIBUTION.txt"), "w", encoding="utf-8") as f:
     f.write("\n".join(credits) + "\n")
