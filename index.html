@@ -38,6 +38,48 @@ header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blu
 .checklist input{margin-top:5px;accent-color:var(--green)}
 @media(max-width:850px){.expanded-grid{grid-template-columns:repeat(3,1fr)}.tool-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){.expanded-grid,.tool-grid,.community-layout,.checklist{grid-template-columns:1fr}}
+
+/* LankaTrip night-sky refresh */
+:root{--bg:#071321;--paper:#102235;--ink:#edf5ff;--muted:#a9bbcc;--green:#59c5a0;--green2:#2b9b7a;--lime:#b8f3d8;--gold:#f1c66d;--line:#284257;--shadow:0 18px 50px #0008}
+body{background:radial-gradient(ellipse at 12% 8%,#173653 0,transparent 34%),radial-gradient(ellipse at 88% 35%,#123b43 0,transparent 30%),linear-gradient(180deg,#071321,#0b1b2b 55%,#081725);color:var(--ink)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.36;background-image:radial-gradient(1px 1px at 12% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 72% 32%,#b9eaff 99%,transparent),radial-gradient(1px 1px at 43% 76%,#fff 99%,transparent),radial-gradient(2px 2px at 88% 82%,#fff 99%,transparent),radial-gradient(1px 1px at 26% 56%,#fff 99%,transparent);background-size:310px 260px}
+header{background:#081827eF;border-bottom-color:#294458}
+.navlinks{color:#c4d4e3}.navlinks a:hover{color:#83e3c2}.brand span:last-child{color:#a8f0d4}.brand-mark{background:linear-gradient(145deg,#2aa985,#2869a0)}
+.lang{background:#10283a;border-color:#355269;color:#a8f0d4}
+.btn{background:linear-gradient(120deg,#238d79,#286da0);box-shadow:0 8px 22px #1c9c8850}.btn:hover{background:#237d78}.btn.light{background:#122b40;color:#d8efff;border-color:#355269}.btn.gold{background:linear-gradient(120deg,#f1c66d,#f4df9a);color:#172436}
+.hero{background:radial-gradient(circle at 74% 42%,#1b6280 0,transparent 26%),radial-gradient(ellipse at 78% 110%,#155b5a 0,transparent 42%),linear-gradient(118deg,#050f20 0%,#0c2741 55%,#103b48 100%);isolation:isolate}
+.hero:before,.hero:after{border-color:#8be8e033;box-shadow:0 0 80px #35b8c01c}
+.hero:before{right:-80px;top:-190px}.hero:after{right:-175px;top:-270px}
+.hero .eyebrow{color:#b8f3d8}.hero h1 em{color:#8be3d0}.hero p{color:#d3e5f2}.hero-note{color:#abc8d8}
+.sun{width:260px;height:260px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#a5f0dc 0 2%,transparent 3%),radial-gradient(ellipse at 62% 40%,#48b99a 0 12%,transparent 13%),radial-gradient(ellipse at 32% 60%,#2f9c86 0 16%,transparent 17%),radial-gradient(ellipse at 70% 75%,#258c85 0 13%,transparent 14%),radial-gradient(circle at 35% 28%,#6dd9d0,#176b8b 54%,#092c55 78%);box-shadow:0 0 35px #50d6d080,0 0 0 18px #5bd5d01a,0 0 0 45px #5bd5d00d;overflow:hidden}
+.sun:after{content:"";position:absolute;inset:0;border-radius:50%;height:auto;bottom:auto;background:repeating-linear-gradient(0deg,transparent 0 28px,#b8f3d833 29px 30px),repeating-linear-gradient(90deg,transparent 0 36px,#b8f3d822 37px 38px);transform:rotate(-18deg) scale(1.15)}
+.mountain,.wave{display:none}
+.floating{background:#10283bdc;color:#dffcf2;border:1px solid #70d9c45c;backdrop-filter:blur(10px);box-shadow:0 12px 30px #0005}
+.section{position:relative}
+.section h2{color:#edf5ff}
+.section-head p,.dest-body p,.district-card p,.tool-card p,.feature p,.faq details p{color:#a9bbcc}
+.kicker{color:#81dfbd}
+.searchbar,.panel,.dest-card,.feature,.district-card,.tool-card,.community-card,.faq details{background:#102235;border-color:#29465c;color:#edf5ff;box-shadow:0 12px 34px #0003}
+.searchbar input{background:transparent;color:#edf5ff}.searchbar input::placeholder{color:#8da6ba}
+.chip{background:#10283a;border-color:#355269;color:#c6d8e8}.chip.active,.chip:hover{background:#247d70;border-color:#247d70}
+.dest-photo{background:#17364a}.dest-card:hover{box-shadow:0 18px 45px #0007}
+.dest-meta{border-color:#29465c;color:#a9bbcc}.dest-meta strong,.map-link,.guide-btn{color:#8be3c5}
+.map-link,.guide-btn{background:#122d40;border-color:#355269}
+.field input,.field select,.field textarea,.community-card input,.community-card select,.community-card textarea{background:#0a1b2b;border-color:#355269;color:#edf5ff}
+.field input::placeholder,.community-card textarea::placeholder{color:#8da6ba}
+.result-box,.guide-note,.status-note{background:#12352f;border-color:#286458;color:#d5f4e8}
+.result-box p{color:#b7d8ca}.result-box strong{color:#9cf0cd}
+.day-card,.community-item{background:#0c1d2e;border-color:#29465c}.day-card p{color:#b1c4d5}
+.selected-pill{background:#153c39;color:#a9f1d8}
+.callout{background:linear-gradient(115deg,#123c46,#164d53);border:1px solid #397b78}
+footer{background:#050f1b;border-top:1px solid #29465c}.footer-grid p,.foot-bottom{color:#9fb4c5}
+.guide-modal{background:#102235;color:#edf5ff;border:1px solid #355269}.guide-head{background:#102235;border-color:#355269}.guide-close{background:#18364a;color:#a8f0d4}.guide-content h3{color:#8be3c5}
+.guide-content img{width:100%;height:220px;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.guide-links a{color:#8be3c5}
+#districts{background:transparent!important}
+@media(max-width:850px){.navlinks{background:#081827;border-color:#29465c}}
+@media(max-width:580px){.sun{width:205px;height:205px}}
+
 </style>
 </head>
 <body>
@@ -157,7 +199,7 @@ function openGuide(id){
  const si=lang==="si",v=n=>g[n+(si?3:0)];
  const official=g[6]==="ccf"?"<a href='https://ccf.gov.lk/vsl/tickets' target='_blank' rel='noopener'>Central Cultural Fund — ticket information ↗</a>":g[6]==="dwc"?"<a href='https://www.dwc.gov.lk/' target='_blank' rel='noopener'>Department of Wildlife Conservation ↗</a>":"";
  $("guideTitle").textContent=si?d.si+" — සංචාරක විස්තර":d.name+" — Travel Guide";
- $("guideContent").innerHTML="<h3>"+(si?"විශේෂ ස්ථාන":"Highlights")+"</h3><p>"+v(0)+"</p><h3>"+(si?"වෙන් කළ යුතු කාලය":"Suggested time")+"</h3><p>"+v(1)+"</p><h3>"+(si?"යාමට සුදුසු කාලය සහ උපදෙස්":"Best time and useful advice")+"</h3><p>"+v(2)+"</p><div class='guide-note'>"+(si?"කාල සීමා සාමාන්‍ය මඟපෙන්වීමක් පමණි. කාලගුණය, නිල නිවේදන, විවෘත වේලාවන් සහ වත්මන් ගාස්තු ගමනට පෙර පරීක්ෂා කරන්න. සැලසුම්කරුගේ වියදම් සජීවී මිල ගණන් නොවේ.":"Seasonal guidance is approximate, not a forecast. Check weather, official notices, opening hours and current fees before travelling. Planner costs are not live quotes.")+"</div><div class='guide-links'>"+official+"<a href='https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.mapQuery)+"' target='_blank' rel='noopener'>"+(si?"Google Maps හි බලන්න ↗":"Open in Google Maps ↗")+"</a></div>";
+ $("guideContent").innerHTML="<img src='"+d.img+"' alt='"+d.name+"' loading='lazy'><h3>"+(si?"විශේෂ ස්ථාන":"Highlights")+"</h3><p>"+v(0)+"</p><h3>"+(si?"වෙන් කළ යුතු කාලය":"Suggested time")+"</h3><p>"+v(1)+"</p><h3>"+(si?"යාමට සුදුසු කාලය සහ උපදෙස්":"Best time and useful advice")+"</h3><p>"+v(2)+"</p><div class='guide-note'>"+(si?"කාල සීමා සාමාන්‍ය මඟපෙන්වීමක් පමණි. කාලගුණය, නිල නිවේදන, විවෘත වේලාවන් සහ වත්මන් ගාස්තු ගමනට පෙර පරීක්ෂා කරන්න. සැලසුම්කරුගේ වියදම් සජීවී මිල ගණන් නොවේ.":"Seasonal guidance is approximate, not a forecast. Check weather, official notices, opening hours and current fees before travelling. Planner costs are not live quotes.")+"</div><div class='guide-links'>"+official+"<a href='https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.mapQuery)+"' target='_blank' rel='noopener'>"+(si?"Google Maps හි බලන්න ↗":"Open in Google Maps ↗")+"</a></div>";
  $("guideBackdrop").classList.add("open");document.body.style.overflow="hidden";
 }
 function closeGuide(){$("guideBackdrop").classList.remove("open");document.body.style.overflow=""}
