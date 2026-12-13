@@ -107,6 +107,23 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
  .game-card:before,.game-card:after{animation:none!important}
 }
 
+
+/* ONE WORLD daily engagement features */
+.engage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 28px}
+.engage-card{background:linear-gradient(145deg,#102b35,#10212c);border:1px solid #31515a;border-radius:18px;padding:20px;min-width:0}
+.engage-card h3{margin:5px 0 8px;font-size:19px}.engage-card p{color:var(--muted);font-size:13px;margin:6px 0}
+.engage-number{font-size:34px;font-weight:900;color:var(--mint);line-height:1.2}
+.badge-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.achievement{display:flex;align-items:center;gap:7px;border:1px solid #45616a;background:#0a1b24;border-radius:999px;padding:7px 10px;font-size:12px}
+.achievement.locked{opacity:.42;filter:grayscale(1)}
+.poll-options{display:grid;gap:8px;margin:12px 0}
+.poll-option{width:100%;text-align:left;background:#0b1b24;color:var(--white);border:1px solid #35515a;border-radius:12px;padding:11px 13px}
+.poll-option.selected{border-color:var(--mint);background:#164b3d}
+.poll-bar{height:7px;border-radius:9px;background:#29434b;overflow:hidden;margin-top:6px}
+.poll-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--cyan));border-radius:9px}
+.poll-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.engage-grid{grid-template-columns:1fr}.engage-card{padding:17px}}
+
 </style>
 </head>
 <body>
@@ -148,6 +165,16 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <div class="ticker"><span>LEARN TOGETHER　✦　CREATE TOGETHER　✦　HELP EACH OTHER　✦　ONE PLANET, MANY POSSIBILITIES　✦　</span></div>
 <div class="wrap">
 <div class="stats"><div class="stat"><strong>01</strong><small>SHARED PLANET</small></div><div class="stat"><strong id="points">0</strong><small>YOUR POINTS</small></div><div class="stat"><strong id="ideaCount">0</strong><small>IDEAS ON THIS DEVICE</small></div></div>
+
+<section id="engagement">
+<div class="section-top"><div><div class="eyebrow">COME BACK · GROW TOGETHER</div><h2>Your ONE WORLD Journey</h2></div><p>Small daily actions build a stronger global community.</p></div>
+<div class="engage-grid">
+ <article class="engage-card"><div class="emoji">🔥</div><h3>Daily Streak</h3><div class="engage-number"><span id="owStreakCount">0</span> <span style="font-size:15px">days</span></div><p id="owStreakMessage">Take part in one activity today to begin your streak.</p><p>Best streak: <strong id="owBestStreak">0</strong> days</p></article>
+ <article class="engage-card"><div class="emoji">🏅</div><h3>Achievement Badges</h3><p id="owBadgeSummary">Earn badges as you learn, play and share kindness.</p><div class="badge-list" id="owBadgeList"></div></article>
+ <article class="engage-card"><div class="emoji">🌍</div><h3>Global Daily Poll</h3><p id="owPollQuestion">What helps bring people together?</p><div class="poll-options" id="owPollOptions"><button class="poll-option" onclick="castDailyPoll('kindness')">Kindness</button><button class="poll-option" onclick="castDailyPoll('learning')">Learning together</button><button class="poll-option" onclick="castDailyPoll('games')">Playing together</button><button class="poll-option" onclick="castDailyPoll('ideas')">Sharing ideas</button></div><div id="owPollResults" aria-live="polite"></div><p id="owPollStatus">This preview stores votes on this device only. Shared global results need a database table.</p></article>
+</div>
+</section>
+
 <section id="daily">
 <div class="section-top"><div><div class="eyebrow">13 DECEMBER 2026 · DAILY EDITION</div><h2>Daily World</h2></div><p>Sunday, 13 December 2026 · A fresh daily moment to learn, think and connect.</p></div>
 <div class="grid">
@@ -205,12 +232,12 @@ function toast(s){let t=document.getElementById('toast');t.textContent=s;t.class
 function points(){return +(localStorage.getItem('ow5points')||0)}
 function addPoints(n){let p=points()+n;localStorage.setItem('ow5points',p);document.getElementById('points').textContent=p}
 document.getElementById('points').textContent=points();
-function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast(owText('You have already completed today’s mission.','ඔබ අද දවසේ මෙහෙවර දැනටමත් සම්පූර්ණ කර තිබෙනවා.'));return}localStorage.setItem('ow5mission',d);addPoints(10);toast(owText('+10 points — thanks for listening with kindness!','+10 ලකුණු — කරුණාවෙන් සවන් දීම ගැන ස්තුතියි!'))}
+function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast(owText('You have already completed today’s mission.','ඔබ අද දවසේ මෙහෙවර දැනටමත් සම්පූර්ණ කර තිබෙනවා.'));return}localStorage.setItem('ow5mission',d);addPoints(10);owRecordActivity('kindness');toast(owText('+10 points — thanks for listening with kindness!','+10 ලකුණු — කරුණාවෙන් සවන් දීම ගැන ස්තුතියි!'))}
 function lockGame(boxId,resultId,btn,correct,success,failure){
  const box=document.getElementById(boxId);if(!box||box.dataset.done)return;box.dataset.done='1';
  const buttons=[...box.querySelectorAll('button')];buttons.forEach(b=>{b.disabled=true;if(b.dataset.correct==='yes')b.classList.add('correct')});
  const result=document.getElementById(resultId);
- if(correct){result.textContent=success+' +10 points 🌟';addPoints(10)}
+ if(correct){result.textContent=success+' +10 points 🌟';addPoints(10);owRecordActivity('game')}
  else{btn.classList.add('wrong');result.textContent=failure}
  result.style.display='block';
 }
@@ -361,6 +388,7 @@ function dailyAnswer(btn, ok){
   }
   const r=document.getElementById('dailyQuestionResult');
   if(ok){
+    owRecordActivity('daily');
     r.textContent=owLanguage==='si'?'නිවැරදියි! මේ සියලු ක්‍රියාවන් මිත්‍රත්වය ගොඩනැඟීමට උපකාරී වෙනවා. +5 ලකුණු 🌟':'Correct! All of these actions help build friendship. +5 points 🌟';
     addPoints(5);
   }else{
@@ -446,6 +474,64 @@ async function helpfulIdea(id,button){
   if(error){button.disabled=false;toast(owText('Could not add your vote.','ඔබගේ ඡන්දය එක් කිරීමට නොහැකි වුණා.'));return}
   localStorage.setItem(voteKey,'1');button.textContent=owText('♡ Helpful (','♡ ප්‍රයෝජනවත් (')+(data??'✓')+')';
 }
+
+
+
+/* Daily poll preview. Votes are device-local until the shared poll table is configured. */
+const OW_POLL_OPTIONS=[['kindness','Kindness','කරුණාව'],['learning','Learning together','එකට ඉගෙනීම'],['games','Playing together','එකට ක්‍රීඩා කිරීම'],['ideas','Sharing ideas','අදහස් බෙදාගැනීම']];
+function owPollKey(){return 'ow_poll_'+owDateKey()}
+function owRenderPoll(){
+ const root=document.getElementById('owPollOptions'),results=document.getElementById('owPollResults');if(!root||!results)return;
+ let vote=null;try{vote=localStorage.getItem(owPollKey())}catch(e){}
+ const labels=OW_POLL_OPTIONS.map(o=>({id:o[0],label:owLanguage==='si'?o[2]:o[1]}));
+ root.innerHTML='';
+ if(!vote){labels.forEach(o=>{const b=document.createElement('button');b.className='poll-option';b.textContent=o.label;b.onclick=()=>castDailyPoll(o.id);root.appendChild(b)});results.innerHTML='';}
+ else{
+  const counts={kindness:0,learning:0,games:0,ideas:0};counts[vote]=1;
+  results.innerHTML='';
+  labels.forEach(o=>{const wrap=document.createElement('div'),meta=document.createElement('div'),bar=document.createElement('div'),fill=document.createElement('div');meta.className='poll-meta';meta.innerHTML='<span></span><strong>100%</strong>';meta.firstChild.textContent=o.label;bar.className='poll-bar';fill.className='poll-fill';fill.style.width=o.id===vote?'100%':'0%';bar.appendChild(fill);wrap.append(meta,bar);results.appendChild(wrap)});
+  root.innerHTML='<p>'+ (owLanguage==='si'?'ඔබේ ඡන්දය සටහන් වුණා.':'Your vote has been recorded.')+'</p>';
+ }
+ const status=document.getElementById('owPollStatus');if(status)status.textContent=owLanguage==='si'?'මෙය දැනට මෙම උපාංගයේ පමණක් ඡන්දය සුරකියි. ලෝක ව්‍යාප්ත ප්‍රතිඵල සඳහා Database සැකසුම තවම අවශ්‍යයි.':'Preview only: votes are stored on this device. A database setup is still needed for shared global results.';
+}
+function castDailyPoll(id){if(!OW_POLL_OPTIONS.some(o=>o[0]===id))return;try{if(localStorage.getItem(owPollKey()))return;localStorage.setItem(owPollKey(),id)}catch(e){}owRenderPoll();toast(owLanguage==='si'?'ඔබේ ඡන්දයට ස්තුතියි!':'Thanks for voting!');}
+
+/* Daily streaks and achievements */
+const OW_BADGES=[
+ {id:'first',icon:'🌱',en:'First Step',si:'පළමු පියවර',desc:'Complete your first activity',descSi:'පළමු ක්‍රියාකාරකම සම්පූර්ණ කරන්න'},
+ {id:'streak3',icon:'🔥',en:'Three-Day Streak',si:'දින තුනක අඛණ්ඩ පැමිණීම',desc:'Take part on 3 days',descSi:'දින 3ක් සහභාගී වන්න'},
+ {id:'streak7',icon:'🌟',en:'One-Week Star',si:'සතියේ තරුව',desc:'Take part on 7 days',descSi:'දින 7ක් සහභාගී වන්න'},
+ {id:'games5',icon:'🧩',en:'Puzzle Explorer',si:'ප්‍රහේලිකා ගවේෂක',desc:'Complete 5 games',descSi:'ක්‍රීඩා 5ක් සම්පූර්ණ කරන්න'},
+ {id:'kindness3',icon:'💚',en:'Kindness Champion',si:'කරුණාවේ ශූරයා',desc:'Complete 3 kindness missions',descSi:'කරුණා මෙහෙවර 3ක් සම්පූර්ණ කරන්න'}
+];
+function owGetStats(){try{return JSON.parse(localStorage.getItem('ow_engagement_v1')||'{}')}catch(e){return {}}}
+function owSaveStats(x){try{localStorage.setItem('ow_engagement_v1',JSON.stringify(x))}catch(e){}}
+function owDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function owYesterdayKey(){const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function owRenderAchievements(){
+ const x=owGetStats(), earned=[];
+ if((x.total||0)>=1)earned.push('first');
+ if((x.best||0)>=3)earned.push('streak3');
+ if((x.best||0)>=7)earned.push('streak7');
+ if((x.games||0)>=5)earned.push('games5');
+ if((x.kindness||0)>=3)earned.push('kindness3');
+ const root=document.getElementById('owBadgeList');if(!root)return;root.innerHTML='';
+ OW_BADGES.forEach(b=>{const on=earned.includes(b.id),el=document.createElement('span');el.className='achievement'+(on?'':' locked');el.textContent=b.icon+' '+(owLanguage==='si'?b.si:b.en);el.title=owLanguage==='si'?b.descSi:b.desc;root.appendChild(el)});
+ const sum=document.getElementById('owBadgeSummary');if(sum)sum.textContent=owLanguage==='si'?earned.length+' / '+OW_BADGES.length+' ලාංඡන ලබාගෙන ඇත.':'You have earned '+earned.length+' of '+OW_BADGES.length+' badges.';
+}
+function owRenderStreak(){
+ const x=owGetStats(),a=document.getElementById('owStreakCount'),b=document.getElementById('owBestStreak'),m=document.getElementById('owStreakMessage');
+ if(a)a.textContent=x.streak||0;if(b)b.textContent=x.best||0;
+ if(m)m.textContent=owLanguage==='si'?(x.last===owDateKey()?'අද සහභාගී වීම සටහන් කර ඇත. හෙටත් එන්න!':'අද ක්‍රියාකාරකමක් කරලා ඔබේ streak එක ආරම්භ කරන්න.'):(x.last===owDateKey()?'Today’s participation is saved. Come back tomorrow!':'Complete one activity today to build your streak.');
+}
+function owRecordActivity(kind){
+ const x=owGetStats(),today=owDateKey();
+ if(x.last!==today){x.streak=x.last===owYesterdayKey()?(x.streak||0)+1:1;x.last=today;x.total=(x.total||0)+1;x.best=Math.max(x.best||0,x.streak)}
+ if(kind==='game')x.games=(x.games||0)+1;
+ if(kind==='kindness')x.kindness=(x.kindness||0)+1;
+ owSaveStats(x);owRenderStreak();owRenderAchievements();
+}
+function owInitEngagement(){owRenderStreak();owRenderAchievements();owRenderPoll()}
 
 const OW_SI={
 "Home":"මුල් පිටුව","Daily World":"දිනපතා ලෝකය","Games":"ක්‍රීඩා","Community":"ප්‍රජාව","● ONE PLANET · ONE COMMUNITY":"● එකම පෘථිවිය · එකම ප්‍රජාව",
@@ -567,6 +653,7 @@ async function loadAdminReports(){const root=document.getElementById('adminRepor
 async function adminDeleteIdea(id){if(!confirm('Remove this community idea? Its linked reports will also be removed.'))return;const {error}=await owSupabase.from('community_ideas').delete().eq('id',id);if(error){adminNotice('Could not remove this idea. Check the admin delete policy.');return}adminNotice('Idea removed.');await loadAdminReports();await loadIdeas()}
 
 initLanguage();
+owInitEngagement();
 initCommunity();
 </script>
 </body>
