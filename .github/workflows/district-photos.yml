@@ -1,0 +1,38 @@
+name: Download Sri Lanka district photos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/district-photos.yml"
+      - ".github/scripts/fetch_district_photos.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download 25 district photos from Wikimedia Commons
+        run: python .github/scripts/fetch_district_photos.py
+      - name: Commit local photo files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/districts
+          if git diff --cached --quiet; then
+            echo "No photo changes to commit."
+          else
+            git commit -m "Add locally hosted Sri Lanka district photos"
+            git push
+          fi
