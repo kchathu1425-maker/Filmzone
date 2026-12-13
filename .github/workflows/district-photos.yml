@@ -11,6 +11,11 @@ on:
 permissions:
   contents: write
 
+# Prevent overlapping photo jobs from racing to push commits.
+concurrency:
+  group: district-photo-refresh
+  cancel-in-progress: true
+
 jobs:
   fetch-and-commit:
     runs-on: ubuntu-latest
@@ -34,5 +39,7 @@ jobs:
             echo "No photo changes to commit."
           else
             git commit -m "Add locally hosted Sri Lanka district photos"
-            git push
+            git fetch origin main
+          git rebase origin/main
+          git push
           fi
