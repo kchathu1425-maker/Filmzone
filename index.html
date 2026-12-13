@@ -124,6 +124,24 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 .poll-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 @media(max-width:760px){.engage-grid{grid-template-columns:1fr}.engage-card{padding:17px}}
 
+
+/* Play Together and World Community Map */
+.team-card,.world-map-card{background:linear-gradient(145deg,#102b35,#10212c);border:1px solid #31515a;border-radius:18px;padding:22px;margin-top:18px}
+.team-score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.team-score>div{background:#0a1b24;border:1px solid #35515a;border-radius:14px;padding:14px;text-align:center}
+.team-score strong{display:block;font-size:28px;color:var(--mint)}
+.team-question{font-size:18px;font-weight:800;margin:14px 0}
+.team-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.team-options button,.region-button{background:#0b1b24;color:var(--white);border:1px solid #35515a;border-radius:12px;padding:12px;text-align:left;cursor:pointer}
+.team-options button:disabled{opacity:.65;cursor:default}
+.team-feedback{min-height:28px;color:var(--mint);margin:12px 0}
+.region-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.region-button{min-height:82px;text-align:center;font-weight:700}
+.region-button span{display:block;font-size:25px;margin-bottom:5px}
+.region-button.active{border-color:var(--mint);background:#164b3d}
+.region-info{background:#0a1b24;border:1px solid #35515a;border-radius:14px;padding:16px;margin-top:14px;min-height:80px}
+.map-note{font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:600px){.team-options{grid-template-columns:1fr}.region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -195,6 +213,31 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <article class="card game-card game-wordpath"><div class="emoji">🔤</div><span class="chip">WORD SCRAMBLE</span><h3>Unscramble the Word</h3><p>Rearrange these letters to find something we all share:</p><div class="game-word">TALPNE</div><div class="options" id="wordScrambleOptions"><button class="option" data-correct="yes" onclick="answerScramble(this,true)">PLANET</button><button class="option" onclick="answerScramble(this,false)">PLANER</button><button class="option" onclick="answerScramble(this,false)">PLANTS</button><button class="option" onclick="answerScramble(this,false)">PANTEL</button></div><div class="result" id="wordScrambleResult"></div></article>
 <article class="card game-card game-memory"><div class="emoji">🧠</div><span class="chip">LOGIC CHALLENGE</span><h3>A Clever Number Riddle</h3><p>I am an odd number. Remove one letter and I become even. What number am I?</p><div class="options" id="logicOptions"><button class="option" onclick="answerLogic(this,false)">Nine</button><button class="option" data-correct="yes" onclick="answerLogic(this,true)">Seven</button><button class="option" onclick="answerLogic(this,false)">Five</button><button class="option" onclick="answerLogic(this,false)">Three</button></div><div class="result" id="logicResult"></div></article>
 </div>
+</section>
+
+<section id="play-together">
+<div class="section-top"><div><div class="eyebrow">COOPERATE · TAKE TURNS · HAVE FUN</div><h2>Play Together</h2></div><p>Team up with someone nearby and solve friendly questions together.</p></div>
+<div class="team-card"><div class="emoji">🤝</div><span class="chip">LOCAL TEAM CHALLENGE</span>
+<p>Take turns on the same device. Each correct answer earns one team point. No account or personal details needed.</p>
+<div class="team-score"><div><small>TEAM A</small><strong id="teamAScore">0</strong><span id="teamATurn">Player 1</span></div><div><small>TEAM B</small><strong id="teamBScore">0</strong><span id="teamBTurn">Player 2</span></div></div>
+<h3 id="teamRoundTitle">Ready to play?</h3><p class="team-question" id="teamQuestion">Press Start to begin a 4-question team challenge.</p>
+<div class="team-options" id="teamOptions"></div><p class="team-feedback" id="teamFeedback" aria-live="polite"></p>
+<button class="btn primary" id="teamStartBtn" onclick="startTeamGame()">Start Team Game</button>
+<p class="map-note">This version is pass-and-play on one device. Live online multiplayer can be added later with a shared game database.</p></div>
+</section>
+<section id="world-map">
+<div class="section-top"><div><div class="eyebrow">MANY PLACES · ONE COMMUNITY</div><h2>World Community Map</h2></div><p>Explore world regions and discover ways people can learn and help one another.</p></div>
+<div class="world-map-card"><div class="emoji">🌐</div><span class="chip">EXPLORE THE WORLD</span>
+<div class="region-grid" id="owRegionGrid">
+<button class="region-button active" onclick="selectOWRegion('asia',this)"><span>🌏</span>Asia</button>
+<button class="region-button" onclick="selectOWRegion('africa',this)"><span>🌍</span>Africa</button>
+<button class="region-button" onclick="selectOWRegion('europe',this)"><span>🌍</span>Europe</button>
+<button class="region-button" onclick="selectOWRegion('north',this)"><span>🌎</span>North America</button>
+<button class="region-button" onclick="selectOWRegion('south',this)"><span>🌎</span>South America</button>
+<button class="region-button" onclick="selectOWRegion('oceania',this)"><span>🌏</span>Oceania</button>
+</div>
+<div class="region-info" id="owRegionInfo" aria-live="polite"><strong>Asia</strong><p>Share languages, traditions, learning ideas and acts of kindness across this diverse region.</p></div>
+<p class="map-note">This is a region explorer, not a live member-location tracker. ONE WORLD does not display anyone's home, school or exact location.</p></div>
 </section>
 <section id="community">
 <div class="section-top"><div><div class="eyebrow">YOUR VOICE MATTERS</div><h2>Global Community</h2></div><p>What positive idea, skill or small improvement would you like to share with people around the world?</p></div>
@@ -502,7 +545,8 @@ const OW_BADGES=[
  {id:'streak3',icon:'🔥',en:'Three-Day Streak',si:'දින තුනක අඛණ්ඩ පැමිණීම',desc:'Take part on 3 days',descSi:'දින 3ක් සහභාගී වන්න'},
  {id:'streak7',icon:'🌟',en:'One-Week Star',si:'සතියේ තරුව',desc:'Take part on 7 days',descSi:'දින 7ක් සහභාගී වන්න'},
  {id:'games5',icon:'🧩',en:'Puzzle Explorer',si:'ප්‍රහේලිකා ගවේෂක',desc:'Complete 5 games',descSi:'ක්‍රීඩා 5ක් සම්පූර්ණ කරන්න'},
- {id:'kindness3',icon:'💚',en:'Kindness Champion',si:'කරුණාවේ ශූරයා',desc:'Complete 3 kindness missions',descSi:'කරුණා මෙහෙවර 3ක් සම්පූර්ණ කරන්න'}
+ {id:'kindness3',icon:'💚',en:'Kindness Champion',si:'කරුණාවේ ශූරයා',desc:'Complete 3 kindness missions',descSi:'කරුණා මෙහෙවර 3ක් සම්පූර්ණ කරන්න'},
+ {id:'teamplayer',icon:'🤝',en:'Team Player',si:'කණ්ඩායම් ක්‍රීඩකයා',desc:'Complete a Play Together challenge',descSi:'එකට ක්‍රීඩා කිරීමේ අභියෝගයක් සම්පූර්ණ කරන්න'}
 ];
 function owGetStats(){try{return JSON.parse(localStorage.getItem('ow_engagement_v1')||'{}')}catch(e){return {}}}
 function owSaveStats(x){try{localStorage.setItem('ow_engagement_v1',JSON.stringify(x))}catch(e){}}
@@ -515,6 +559,7 @@ function owRenderAchievements(){
  if((x.best||0)>=7)earned.push('streak7');
  if((x.games||0)>=5)earned.push('games5');
  if((x.kindness||0)>=3)earned.push('kindness3');
+ if((x.teamGames||0)>=1)earned.push('teamplayer');
  const root=document.getElementById('owBadgeList');if(!root)return;root.innerHTML='';
  OW_BADGES.forEach(b=>{const on=earned.includes(b.id),el=document.createElement('span');el.className='achievement'+(on?'':' locked');el.textContent=b.icon+' '+(owLanguage==='si'?b.si:b.en);el.title=owLanguage==='si'?b.descSi:b.desc;root.appendChild(el)});
  const sum=document.getElementById('owBadgeSummary');if(sum)sum.textContent=owLanguage==='si'?earned.length+' / '+OW_BADGES.length+' ලාංඡන ලබාගෙන ඇත.':'You have earned '+earned.length+' of '+OW_BADGES.length+' badges.';
@@ -533,8 +578,24 @@ function owRecordActivity(kind){
 }
 function owInitEngagement(){owRenderStreak();owRenderAchievements();owRenderPoll()}
 
+
+const OW_TEAM_QUESTIONS=[
+{q:'Which action helps a team work well together?',a:['Listening to each other','Ignoring teammates','Blaming others','Keeping every idea secret'],c:0},
+{q:'Which is a renewable energy source?',a:['Coal','Wind','Petrol','Diesel'],c:1},
+{q:'What is the largest ocean on Earth?',a:['Atlantic','Indian','Pacific','Arctic'],c:2},
+{q:'Which habit helps reduce waste?',a:['Reuse items','Throw everything away','Use more single-use items','Waste clean water'],c:0},
+{q:'What helps people from different cultures connect?',a:['Respect and curiosity','Making assumptions','Avoiding everyone','Mocking differences'],c:0}
+];
+let owTeamState={round:0,a:0,b:0,turn:0,active:false,answered:false,questions:[]};
+function startTeamGame(){owTeamState={round:0,a:0,b:0,turn:0,active:true,answered:false,questions:[...OW_TEAM_QUESTIONS].sort(()=>Math.random()-.5).slice(0,4)};renderTeamGame()}
+function renderTeamGame(){const x=owTeamState;document.getElementById('teamAScore').textContent=x.a;document.getElementById('teamBScore').textContent=x.b;document.getElementById('teamATurn').textContent=x.turn===0?'Your turn':'Waiting';document.getElementById('teamBTurn').textContent=x.turn===1?'Your turn':'Waiting';const root=document.getElementById('teamOptions');root.innerHTML='';const feedback=document.getElementById('teamFeedback');if(x.round>=x.questions.length){document.getElementById('teamRoundTitle').textContent='Challenge complete!';document.getElementById('teamQuestion').textContent=x.a===x.b?'It is a tie — great teamwork!':(x.a>x.b?'Team A':'Team B')+' wins this round!';feedback.textContent='Thanks for playing together.';const b=document.getElementById('teamStartBtn');b.textContent='Play Again';b.style.display='inline-flex';x.active=false;const stats=owGetStats();stats.teamGames=(stats.teamGames||0)+1;owSaveStats(stats);owRenderAchievements();return}document.getElementById('teamRoundTitle').textContent='Question '+(x.round+1)+' of '+x.questions.length+' · '+(x.turn===0?'Team A':'Team B');document.getElementById('teamQuestion').textContent=x.questions[x.round].q;feedback.textContent='';x.questions[x.round].a.forEach((answer,i)=>{const b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+') '+answer;b.disabled=x.answered;b.onclick=()=>answerTeamQuestion(i);root.appendChild(b)});const start=document.getElementById('teamStartBtn');start.textContent='Next Question';start.style.display=x.answered?'inline-flex':'none'}
+function answerTeamQuestion(i){const x=owTeamState;if(!x.active||x.answered)return;x.answered=true;const q=x.questions[x.round],ok=i===q.c;if(ok){if(x.turn===0)x.a++;else x.b++;document.getElementById('teamFeedback').textContent='Correct! +1 team point 🌟'}else document.getElementById('teamFeedback').textContent='Good try! The answer is '+q.a[q.c]+'.';document.querySelectorAll('#teamOptions button').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('correct')});document.getElementById('teamAScore').textContent=x.a;document.getElementById('teamBScore').textContent=x.b;document.getElementById('teamStartBtn').style.display='inline-flex';document.getElementById('teamStartBtn').textContent=x.round===x.questions.length-1?'See Results':'Next Question'}
+function nextTeamQuestion(){const x=owTeamState;if(!x.active||!x.answered)return;x.round++;x.turn=1-x.turn;x.answered=false;renderTeamGame()}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='teamStartBtn'&&owTeamState.active&&owTeamState.answered)nextTeamQuestion()});
+function selectOWRegion(region,button){const data={asia:['Asia','Share languages, traditions, learning ideas and acts of kindness across this diverse region.','ආසියාව','මෙම විවිධත්වයෙන් පිරි කලාපය පුරා භාෂා, සම්ප්‍රදායන්, ඉගෙනුම් අදහස් සහ කරුණාව බෙදාගන්න.'],africa:['Africa','Celebrate creativity, community knowledge, local solutions and cultural stories.','අප්‍රිකාව','නිර්මාණශීලීත්වය, ප්‍රජා දැනුම, දේශීය විසඳුම් සහ සංස්කෘතික කතා අගය කරමු.'],europe:['Europe','Exchange ideas about learning, science, arts, history and cooperation.','යුරෝපය','ඉගෙනීම, විද්‍යාව, කලාව, ඉතිහාසය සහ සහයෝගීතාව පිළිබඳ අදහස් හුවමාරු කරගන්න.'],north:['North America','Explore ideas about inclusion, innovation, education and caring for nature.','උතුරු ඇමරිකාව','සියල්ලන් ඇතුළත් කරගැනීම, නවෝත්පාදනය, අධ්‍යාපනය සහ සොබාදහම රැකගැනීම පිළිබඳ අදහස් සොයන්න.'],south:['South America','Discover community creativity, biodiversity and ways to support one another.','දකුණු ඇමරිකාව','ප්‍රජා නිර්මාණශීලීත්වය, ජෛව විවිධත්වය සහ එකිනෙකාට සහාය වන ක්‍රම සොයාගන්න.'],oceania:['Oceania','Learn about island communities, ocean care, culture and shared knowledge.','ඕෂනියාව','දූපත් ප්‍රජාවන්, සාගර රැකවරණය, සංස්කෘතිය සහ හවුල් දැනුම ගැන ඉගෙනගන්න.']};document.querySelectorAll('.region-button').forEach(b=>b.classList.remove('active'));if(button)button.classList.add('active');const d=data[region],si=owLanguage==='si';document.getElementById('owRegionInfo').innerHTML='<strong>'+d[si?2:0]+'</strong><p>'+d[si?3:1]+'</p>'}
+
 const OW_SI={
-"Home":"මුල් පිටුව","Daily World":"දිනපතා ලෝකය","Games":"ක්‍රීඩා","Community":"ප්‍රජාව","● ONE PLANET · ONE COMMUNITY":"● එකම පෘථිවිය · එකම ප්‍රජාව",
+"Home":"මුල් පිටුව","South America":"දකුණු ඇමරිකාව","North America":"උතුරු ඇමරිකාව","EXPLORE THE WORLD":"ලෝකය ගවේෂණය කරන්න","MANY PLACES · ONE COMMUNITY":"ස්ථාන බොහොමයක් · එකම ප්‍රජාවක්","Start Team Game":"කණ්ඩායම් ක්‍රීඩාව අරඹන්න","LOCAL TEAM CHALLENGE":"එකම උපාංගයේ කණ්ඩායම් අභියෝගය","Team up with someone nearby and solve friendly questions together.":"අසල සිටින කෙනෙකු සමඟ එක්ව සුහද ප්‍රශ්න විසඳන්න.","COOPERATE · TAKE TURNS · HAVE FUN":"එකට එක්වන්න · මාරුවෙන් මාරුවට ක්‍රීඩා කරන්න · සතුටු වන්න","Team Player":"කණ්ඩායම් ක්‍රීඩකයා","World Community Map":"ලෝක ප්‍රජා සිතියම","Play Together":"එකට ක්‍රීඩා කරමු","Daily World":"දිනපතා ලෝකය","Games":"ක්‍රීඩා","Community":"ප්‍රජාව","● ONE PLANET · ONE COMMUNITY":"● එකම පෘථිවිය · එකම ප්‍රජාව",
 "A GLOBAL SPACE FOR GOOD IDEAS":"හොඳ අදහස් සඳහා ලෝක ව්‍යාප්ත අවකාශයක්","Different":"වෙනස්","People.":"මිනිසුන්.","One World.":"එකම ලෝකයක්.",
 "Discover new knowledge. Play thoughtful games. Share ideas with people everywhere. Small actions can connect us all.":"අලුත් දැනුම සොයාගන්න. සිතන්නට පොළඹවන ක්‍රීඩා කරන්න. ලොව පුරා සිටින අය සමඟ අදහස් බෙදාගන්න. කුඩා ක්‍රියාවලින් අප සියල්ලන් එක් කළ හැකියි.",
 "Be Part of It ↗":"එකට එක්වන්න ↗","▷ Explore Games":"▷ ක්‍රීඩා බලන්න","✦ Learn something. Share something. Make a difference.":"✦ අලුත් දෙයක් ඉගෙනගන්න. දෙයක් බෙදාගන්න. වෙනසක් කරන්න.",
