@@ -67,17 +67,17 @@ function makeCar(){
   const rim=cylinder(fallbackCar,'Alloy wheel',[x*1.012,.43,z],[.4,.29,.4],mats.rim);rim.setLocalEulerAngles(0,0,90);
  }
  // CC0 realistic-style GLB model; 1.9 MB source, scaled to a road car size.
- const asset=new pc.Asset('ONE WORLD Red Sports Car','container',{url:'https://cdn.mint.gg/owned-artifacts/a48562173ee793d79703636cb0ccc623ae9b75bd3299837797fbad45f7dc694'});
+ const asset=new pc.Asset('ONE WORLD Red Sports Car','container',{url:'https://cdn.mint.gg/owned-artifacts/a48562173ee793d79703636cb0ccc623ae9b75bd3299837797fbad45f7dc694',filename:'red-sports-car.glb'});
  asset.on('load',()=>{
   try{
    carModelEntity=asset.resource.instantiateRenderEntity();
-   carModelEntity.setLocalScale(2.37,2.37,2.37);
+   carModelEntity.setLocalScale(2.37,2.37,2.37);\n   carModelEntity.setLocalEulerAngles(0,180,0);
    car.addChild(carModelEntity);
    fallbackCar.enabled=false;
-   status.textContent='Realistic sports-car model loaded. Press ACCEL to drive.';
+   status.textContent='Real 3D sports-car model loaded successfully. Press ACCEL to drive.';
   }catch(err){status.textContent='Sports-car model could not be prepared; using fallback car.';}
  });
- asset.on('error',()=>{status.textContent='3D car asset could not load; using fallback car. Check internet and refresh.';});
+ asset.on('error',(err)=>{console.error('ONE WORLD GLB load error:',err);status.textContent='3D car model failed to load; fallback car is shown. Refresh or check connection.';});
  app.assets.add(asset);app.assets.load(asset);
 }
 function makeWorld(){
