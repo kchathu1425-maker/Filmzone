@@ -2,7 +2,7 @@
 name: LankaTrip community idea
 about: Submit a destination idea, correction or useful travel tip
 title: "[Travel idea] "
-labels: community-submission
+labels: enhancement
 assignees: ''
 ---
 
