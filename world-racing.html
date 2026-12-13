@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07131d">
+<title>ONE WORLD — World Racing</title>
+<style>
+:root{color-scheme:dark;--mint:#72f0c1;--panel:#0c202b;--line:#31515a}*{box-sizing:border-box}body{margin:0;background:#07131d;color:#f2faf8;font:15px Inter,system-ui,Arial}header{padding:14px 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29434b;background:#081923}a{color:var(--mint);text-decoration:none}main{width:min(1200px,94vw);margin:22px auto}.intro{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.intro h1{margin:0;font-size:clamp(26px,5vw,42px)}.intro p{color:#adc2c7;max-width:660px;margin:8px 0}.tag{border:1px solid #47756d;border-radius:30px;padding:6px 12px;color:var(--mint);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.75fr);gap:16px;margin-top:18px}.stage{position:relative;background:#10232d;border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:420px;box-shadow:0 18px 50px #0007}canvas{display:block;width:100%;height:100%;min-height:420px;touch-action:none;outline:0}.hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none;flex-wrap:wrap}.hud span{background:#06151dcc;border:1px solid #ffffff25;padding:7px 10px;border-radius:9px;font-weight:800;font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}.panel h2{font-size:18px;margin:0 0 12px}.panel label{display:grid;gap:5px;color:#b7cbd0;font-size:12px;margin:10px 0}.panel select,.panel input{width:100%;background:#102c38;color:white;border:1px solid #42616b;border-radius:9px;padding:10px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.btn{background:#173c43;color:white;border:1px solid #47716f;border-radius:10px;padding:11px 13px;font-weight:800;cursor:pointer}.btn.primary{background:var(--mint);color:#062019;border-color:var(--mint)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.steer,.pedals{display:flex;justify-content:center;align-items:center;gap:8px}.control{min-width:58px;min-height:58px;border:1px solid #47716f;border-radius:14px;background:#153b43;color:#fff;font-weight:900;font-size:17px;touch-action:none;user-select:none}.wheel{width:82px;height:82px;border:8px solid #8ca9a6;border-radius:50%;font-size:11px}.pedals .control{flex:1}.control.active{background:#287c68;transform:scale(.97)}.note{color:#a9bec2;font-size:12px;line-height:1.5}.status{color:var(--mint);font-size:12px;min-height:20px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.feature{background:#0c202b;border:1px solid #294650;border-radius:12px;padding:13px}.feature b{display:block;color:var(--mint);margin-bottom:4px}.feature span{color:#a9bec2;font-size:12px}@media(max-width:820px){.layout{grid-template-columns:1fr}.stage,canvas{min-height:330px}.features{grid-template-columns:1fr 1fr}}@media(max-width:480px){.features{grid-template-columns:1fr}.controls{grid-template-columns:1fr}.stage,canvas{min-height:300px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/playcanvas@2.5.0/build/playcanvas.min.js"></script>
+</head>
+<body>
+<header><b>🌍 ONE WORLD</b><a href="./">← Back to ONE WORLD</a></header>
+<main>
+<div class="intro"><div><span class="tag">WORLD RACING · FIRST 3D BUILD</span><h1>🏎️ Sri Lanka Mountain Drive</h1><p>A first playable 3D driving slice. Explore a mountain road, steer your car, accelerate and brake. This build focuses on getting the driving scene running smoothly before expanding the world.</p></div></div>
+<div class="layout">
+<div>
+<div class="stage"><canvas id="game" aria-label="3D racing game"></canvas><div class="hud"><span id="speed">0 km/h</span><span>🇱🇰 SRI LANKA · HILL COUNTRY</span><span id="weatherHud">☀️ CLEAR</span></div></div>
+<div class="controls">
+<div class="steer"><button class="control" id="left">◀</button><button class="control wheel" id="wheel">STEER</button><button class="control" id="right">▶</button></div>
+<div class="pedals"><button class="control" id="brake">BRAKE</button><button class="control" id="gas">ACCEL</button></div>
+</div>
+<p class="note">PC: use ← → to steer, ↑ to accelerate and ↓ to brake. Mobile: hold the on-screen controls. The game is designed to be tested on both phones and computers.</p>
+</div>
+<aside class="panel">
+<h2>🚘 Drive setup</h2>
+<label>Car paint <input id="paint" type="color" value="#d52d35"></label>
+<label>Weather <select id="weather"><option value="clear">Clear day</option><option value="sunset">Golden sunset</option><option value="fog">Misty hills</option><option value="rain">Rain mood (visual)</option></select></label>
+<label>Driving view <select id="view"><option value="chase">Chase camera</option><option value="close">Close camera</option></select></label>
+<div class="actions"><button class="btn primary" id="apply">Apply settings</button><button class="btn" id="reset">Reset drive</button></div>
+<p class="status" id="status">Loading 3D world…</p>
+<p class="note">This is the first stage, not the finished full game. Detailed licensed/CC0 car assets, more countries, proper vehicle physics and online racing will be added in later stages after this scene is tested.</p>
+</aside>
+</div>
+<div class="features"><div class="feature"><b>🌄 Hill-country setting</b><span>Layered mountain scenery, roadside trees, barriers and a winding-looking road corridor.</span></div><div class="feature"><b>🎮 Driving controls</b><span>Keyboard and touch controls with acceleration, braking and steering.</span></div><div class="feature"><b>⚙️ Built to expand</b><span>Next: detailed car model, physics, weather effects, garage and multiplayer.</span></div></div>
+</main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),status=document.getElementById('status');
+if(!window.pc){status.textContent='3D engine could not load. Check internet and refresh.';return;}
+let app,car,bodyMat,world=[],speed=0,steer=0,heading=0,travel=0,last=0,weather='clear';
+const input={left:false,right:false,gas:false,brake:false};
+const V=pc.Vec3;
+function material(color,metallic=0,roughness=.7){const m=new pc.StandardMaterial();m.diffuse=new pc.Color(color[0],color[1],color[2]);m.metalness=metallic;m.shininess=(1-roughness)*80;m.update();return m;}
+function box(parent,name,pos,scale,mat){const e=new pc.Entity(name);e.addComponent('render',{type:'box',material:mat});e.setLocalPosition(...pos);e.setLocalScale(...scale);parent.addChild(e);return e;}
+function cylinder(parent,name,pos,scale,mat){const e=new pc.Entity(name);e.addComponent('render',{type:'cylinder',material:mat});e.setLocalPosition(...pos);e.setLocalScale(...scale);parent.addChild(e);return e;}
+const mats={
+ road:material([.12,.14,.15]),ground:material([.16,.31,.19]),grass:material([.22,.39,.2]),rock:material([.25,.31,.3]),tree:material([.07,.25,.12]),trunk:material([.24,.14,.08]),white:material([.88,.88,.8]),yellow:material([.95,.72,.2]),glass:material([.055,.16,.2],.35,.2),rubber:material([.018,.022,.025]),rim:material([.45,.5,.51],.75,.25),lamp:material([1,.88,.62],.2,.2),red:material([.55,.02,.025],.15,.25)
+};
+function addMountain(x,z,sx,sy,sz){const e=new pc.Entity('Hill');e.addComponent('render',{type:'cone',material:mats.rock});e.setLocalPosition(x,sy*.35,z);e.setLocalScale(sx,sy,sz);app.root.addChild(e);world.push(e);}
+function addTree(x,z,s=1){const t=new pc.Entity('Tree');t.setLocalPosition(x,0,z);app.root.addChild(t);cylinder(t,'trunk',[0,.85,0],[.28,1.7,.28],mats.trunk);for(let i=0;i<3;i++){const c=new pc.Entity('Crown');c.addComponent('render',{type:'cone',material:mats.tree});c.setLocalPosition(0,1.55+i*.53,0);c.setLocalScale(1.45-i*.25,2-i*.2,1.45-i*.25);t.addChild(c)}t.setLocalScale(s,s,s);world.push(t);}
+function makeCar(){
+ car=new pc.Entity('Player car');app.root.addChild(car);
+ bodyMat=material([.82,.035,.045],.65,.25);
+ box(car,'Lower body',[0,.72,0],[2.05,.55,4.15],bodyMat);
+ box(car,'Front bonnet',[0,1.02,-1.25],[1.94,.18,1.25],bodyMat);
+ box(car,'Cabin',[0,1.28,.15],[1.55,.78,1.9],mats.glass);
+ box(car,'Roof',[0,1.72,.18],[1.48,.13,1.45],bodyMat);
+ box(car,'Front bumper',[0,.52,-2.08],[2.08,.2,.18],mats.rubber);
+ box(car,'Rear bumper',[0,.52,2.08],[2.08,.2,.18],mats.rubber);
+ box(car,'Front lights',[-.69,.85,-2.1],[.42,.18,.08],mats.lamp);box(car,'Front lights',[.69,.85,-2.1],[.42,.18,.08],mats.lamp);
+ box(car,'Tail lights',[-.7,.85,2.1],[.4,.18,.08],mats.red);box(car,'Tail lights',[.7,.85,2.1],[.4,.18,.08],mats.red);
+ for(const x of [-1,1])for(const z of [-1.35,1.35]){
+  const w=cylinder(car,'Tyre',[x,.43,z],[.72,.28,.72],mats.rubber);w.setLocalEulerAngles(0,0,90);
+  const rim=cylinder(car,'Alloy wheel',[x*1.012,.43,z],[.4,.29,.4],mats.rim);rim.setLocalEulerAngles(0,0,90);
+ }
+}
+function makeWorld(){
+ const ground=new pc.Entity('Terrain');ground.addComponent('render',{type:'plane',material:mats.ground});ground.setLocalPosition(0,-.14,-90);ground.setLocalScale(500,1,500);app.root.addChild(ground);
+ const road=new pc.Entity('Mountain road');road.addComponent('render',{type:'plane',material:mats.road});road.setLocalPosition(0,0,-115);road.setLocalScale(12,1,260);app.root.addChild(road);
+ for(let z=-245;z<18;z+=13){
+  box(app.root,'Road centre line',[0,.018,z],[.13,.025,5],mats.yellow);
+  for(const x of [-6.15,6.15])box(app.root,'Road edge line',[x,.02,z],[.12,.03,7],mats.white);
+  for(const side of [-1,1]){
+   addTree(side*(9+Math.random()*8),z+Math.random()*5,.7+Math.random()*.65);
+   if(z%39===0){const rail=box(app.root,'Roadside safety barrier',[side*7,.62,z],[.22,1.1,12],mats.white);rail.setLocalEulerAngles(0,0,side*.02);}
+  }
+ }
+ for(let i=0;i<20;i++){const z=-245+Math.random()*240,side=i%2?1:-1;addMountain(side*(23+Math.random()*30),z,18+Math.random()*25,22+Math.random()*35,20+Math.random()*20);}
+}
+function setWeather(v){weather=v;const bg={clear:[.34,.62,.78],sunset:[.78,.39,.22],fog:[.56,.65,.66],rain:[.19,.29,.36]}[v];app.scene.ambientLight=new pc.Color(.55,.57,.58);app.scene.setSkybox(null);app.scene.fog=v==='fog'?'linear':'none';app.scene.fogColor=new pc.Color(...bg);app.scene.fogStart=35;app.scene.fogEnd=v==='fog'?115:260;app.scene.gammaCorrection=pc.GAMMA_SRGB;document.getElementById('weatherHud').textContent=({clear:'☀️ CLEAR',sunset:'🌇 SUNSET',fog:'🌫️ MIST',rain:'🌧️ RAIN MOOD'})[v];}
+function resize(){if(!app)return;app.resizeCanvas(canvas.clientWidth,canvas.clientHeight);}
+try{
+ app=new pc.Application(canvas,{graphicsDeviceOptions:{antialias:true,alpha:false,preserveDrawingBuffer:false}});
+ app.setCanvasFillMode(pc.FILLMODE_NONE);app.setCanvasResolution(pc.RESOLUTION_AUTO);app.scene.ambientLight=new pc.Color(.6,.62,.65);
+ const camera=new pc.Entity('Chase camera');camera.addComponent('camera',{clearColor:new pc.Color(.34,.62,.78),fov:62,farClip:600});app.root.addChild(camera);
+ const sun=new pc.Entity('Sun');sun.addComponent('light',{type:'directional',color:new pc.Color(1,.94,.82),intensity:2,castShadows:true,shadowResolution:1024});sun.setEulerAngles(42,25,0);app.root.addChild(sun);
+ const fill=new pc.Entity('Sky fill');fill.addComponent('light',{type:'directional',color:new pc.Color(.55,.68,1),intensity:.55});fill.setEulerAngles(150,-35,0);app.root.addChild(fill);
+ makeWorld();makeCar();camera.setPosition(0,5.4,9.5);camera.lookAt(0,1,-3);app.start();resize();window.addEventListener('resize',resize);
+ app.on('update',dt=>{
+  const step=Math.min(dt,.04);
+  speed=input.gas?Math.min(46,speed+18*step):Math.max(0,speed-3.8*step);if(input.brake)speed=Math.max(0,speed-30*step);
+  const target=(input.left?-1:0)+(input.right?1:0);steer+=(target-steer)*Math.min(1,step*6);
+  heading-=steer*(.25+speed/46)*.8*step;travel+=speed*step*.45;
+  car.setPosition(Math.sin(heading)*2.8,0,4-travel%220);
+  car.setEulerAngles(0,heading*25,0);
+  const close=document.getElementById('view').value==='close';const desired=new V(car.getPosition().x*(close?.45:.3),close?3.7:5.3,car.getPosition().z+(close?6.5:10.5));
+  camera.setPosition(camera.getPosition().lerp(desired,Math.min(1,step*3)));camera.lookAt(car.getPosition().x*.35,1,car.getPosition().z-5);
+  document.getElementById('speed').textContent=Math.round(speed*3.6)+' km/h';
+ });
+ setWeather('clear');status.textContent='3D world ready. Press ACCEL to drive.';
+}catch(e){status.textContent='Could not initialize 3D graphics on this device: '+e.message;}
+function hold(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);input[key]=true;el.classList.add('active')});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>{input[key]=false;el.classList.remove('active')}));}
+hold('left','left');hold('right','right');hold('gas','gas');hold('brake','brake');
+let wheelX=null;const wheel=document.getElementById('wheel');wheel.addEventListener('pointerdown',e=>{wheelX=e.clientX;wheel.setPointerCapture(e.pointerId)});wheel.addEventListener('pointermove',e=>{if(wheelX!==null){const d=e.clientX-wheelX;input.left=d< -10;input.right=d>10}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>wheel.addEventListener(ev,()=>{wheelX=null;input.left=input.right=false}));
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')input.left=true;if(e.key==='ArrowRight')input.right=true;if(e.key==='ArrowUp')input.gas=true;if(e.key==='ArrowDown')input.brake=true;});window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft')input.left=false;if(e.key==='ArrowRight')input.right=false;if(e.key==='ArrowUp')input.gas=false;if(e.key==='ArrowDown')input.brake=false;});
+document.getElementById('apply').onclick=()=>{if(bodyMat){bodyMat.diffuse=new pc.Color(document.getElementById('paint').value);bodyMat.update();}if(app)setWeather(document.getElementById('weather').value);status.textContent='Settings applied.'};
+document.getElementById('reset').onclick=()=>{speed=0;heading=0;steer=0;travel=0;if(car){car.setPosition(0,0,4);car.setEulerAngles(0,0,0)}status.textContent='Drive reset.'};
+})();
+</script>
+</body></html>
