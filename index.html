@@ -177,7 +177,7 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <body>
 <header><div class="nav">
 <a class="brand" href="#home">ONE <b>WORLD</b> 🌍</a>
-<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#daily">Daily World</a><a href="#games">Games</a><a href="#play-together">Play Together</a><a href="#world-map">World Map</a><a href="#community">Community</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#home">Home</a><a href="#daily">Daily World</a><a href="#games">Games</a><a href="#world-racing">World Racing</a><a href="#play-together">Play Together</a><a href="#world-map">World Map</a><a href="#community">Community</a></nav>
 <div class="navright"><select id="languageSelect" class="language-select" aria-label="Choose language" onchange="setLanguage(this.value)"><option value="en">🇬🇧 English</option><option value="si">🇱🇰 සිංහල</option></select><button class="admin-open" id="adminOpenBtn" type="button">Admin</button><span class="pill">● ONE PLANET · ONE COMMUNITY</span><button class="menu" onclick="toggleMenu()">☰</button></div>
 </div></header>
 <main>
@@ -1007,7 +1007,7 @@ async function adminDeleteIdea(id){if(!confirm('Remove this community idea? Its 
   if(keys.brake)speed=Math.max(0,speed-35*dt);
   const steerInput=(keys.left?-1:0)+(keys.right?1:0);steer+=((steerInput)-steer)*Math.min(1,dt*7);
   heading-=steer*(speed/45)*1.35*dt;
-  if(car){car.rotation.y=heading;car.position.x=Math.sin(heading)*Math.min(5.5,speed*.12);car.position.z=4;car.position.y=damaged?.02:0;car.userData.wheels.forEach(w=>w.rotation.x-=speed*dt*1.5)}
+  if(car){car.rotation.y=heading;car.position.x=Math.sin(heading)*Math.min(5.5,speed*.12);car.position.z=4;car.position.y=damaged?.02:0;if($('wrDamage').value==='on'&&Math.abs(car.position.x)>4.8&&!damaged){damaged=true;car.userData.body.material.color.set(0x777777);status('Car damaged after leaving the road. Use Repair to fix it.')}if(damaged)speed=Math.min(speed,12);car.userData.wheels.forEach(w=>w.rotation.x-=speed*dt*1.5)}
   if(roadGroup){roadGroup.position.z=(roadGroup.position.z+speed*dt*1.8)%10}
   if(remoteCar&&remoteTarget){remoteCar.position.lerp(new THREE.Vector3(remoteTarget.x,0,remoteTarget.z),.25);remoteCar.rotation.y=remoteTarget.h}
   if(camera&&car){camera.position.x+=(car.position.x*.55-camera.position.x)*.06;camera.lookAt(car.position.x*.25,1.1,-3)}
