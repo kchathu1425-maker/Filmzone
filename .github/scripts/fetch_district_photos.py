@@ -12,6 +12,13 @@ DISTRICTS = [
     "Kurunegala", "Puttalam", "Anuradhapura", "Polonnaruwa", "Badulla",
     "Monaragala", "Ratnapura", "Kegalle"
 ]
+PREFERRED_FILES = {
+    "Jaffna": "File:Jaffna Fort Srilanka.jpg",
+    "Batticaloa": "File:Batticaloa view.jpg",
+    "Puttalam": "File:SL Puttalam asv2020-01 img4 Lagoon.jpg",
+    "Badulla": "File:Dunhinda Falls.jpg",
+    "Monaragala": "File:Hada river, Galabedda, Monaragala.jpg",
+}
 API = "https://commons.wikimedia.org/w/api.php"
 OUT = "assets/districts"
 os.makedirs(OUT, exist_ok=True)
@@ -64,16 +71,33 @@ def candidates(category):
     time.sleep(8)  # Respect Wikimedia Commons API request limits.
     return valid
 
+def preferred_candidate(title):
+    data = get_json({
+        "action": "query", "format": "json", "titles": title,
+        "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": "960"
+    })
+    pages = list(data.get("query", {}).get("pages", {}).values())
+    if not pages or "missing" in pages[0]:
+        raise RuntimeError("Preferred Commons file not found: " + title)
+    info = (pages[0].get("imageinfo") or [{}])[0]
+    url = info.get("thumburl") or info.get("url")
+    if not url:
+        raise RuntimeError("Preferred Commons file has no image URL: " + title)
+    return title, url, info.get("extmetadata", {}), info.get("descriptionurl", "")
+
 credits = ["LankaTrip district photo credits", "Photos are sourced from Wikimedia Commons. Please retain these credits and license links."]
 failed = []
 for district in DISTRICTS:
-    choices = candidates(district + " District")
-    if not choices:
-        choices = candidates(district)
-    if not choices:
-        failed.append(district)
-        continue
-    title, image_url, meta, page_url = choices[0]
+    if district in PREFERRED_FILES:
+        title, image_url, meta, page_url = preferred_candidate(PREFERRED_FILES[district])
+    else:
+        choices = candidates(district + " District")
+        if not choices:
+            choices = candidates(district)
+        if not choices:
+            failed.append(district)
+            continue
+        title, image_url, meta, page_url = choices[0]
     req = Request(image_url, headers={"User-Agent": "LankaTripDistrictPhotos/1.0"})
     with urlopen(req, timeout=60) as response:
         content = response.read()
