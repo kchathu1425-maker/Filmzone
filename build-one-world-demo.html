@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Build One World — Village Builder</title>
+<style>
+:root{--gold:#f4c96b;--ink:#eaf1f6;--muted:#a9b7c5;--panel:rgba(13,24,35,.88);--line:rgba(255,255,255,.13)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1722;color:var(--ink);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif}#game{position:absolute;inset:0}canvas{display:block}
+.top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}.brand,.resources,.side,.bottom{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(16px);box-shadow:0 12px 40px #0005;border-radius:15px}.brand{padding:11px 15px;pointer-events:auto}.brand b{font-size:14px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.resources{display:flex;gap:8px;padding:8px;pointer-events:auto}.res{min-width:72px;padding:5px 9px;border-radius:9px;background:#ffffff0b;font-size:12px}.res span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:1px}.res strong{font-size:14px}.side{position:absolute;right:14px;top:100px;width:190px;padding:13px}.side h3{font-size:11px;letter-spacing:1.5px;color:var(--gold);margin:0 0 10px}.task{font-size:12px;line-height:1.5;color:#d7e1e9}.progress{height:5px;background:#ffffff18;border-radius:9px;margin:9px 0 5px;overflow:hidden}.progress i{display:block;width:35%;height:100%;background:linear-gradient(90deg,#e6b65a,#fff0a5)}.hint{font-size:10px;color:var(--muted)}.bottom{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;padding:9px;display:flex;gap:7px;max-width:calc(100% - 24px);overflow-x:auto}.build{border:1px solid var(--line);background:#ffffff0b;color:var(--ink);border-radius:11px;padding:9px 12px;min-width:76px;text-align:center;cursor:pointer;font-size:11px;white-space:nowrap}.build strong{display:block;font-size:20px;margin-bottom:3px}.build small{color:var(--gold)}.build.active{border-color:var(--gold);background:#e9b95722}.notice{position:absolute;left:50%;top:88px;transform:translateX(-50%);background:#132638eF;border:1px solid var(--line);padding:9px 14px;border-radius:20px;font-size:12px;opacity:0;transition:.25s;pointer-events:none}.notice.show{opacity:1}.controls{position:absolute;left:14px;bottom:90px;display:flex;gap:7px}.ctrl{border:1px solid var(--line);background:var(--panel);color:white;border-radius:10px;padding:9px 11px;font-size:11px;cursor:pointer}.footer{position:absolute;left:14px;bottom:14px;color:#d6e1e888;font-size:9px;letter-spacing:.4px}.modal{display:none;position:absolute;inset:0;background:#07111bd9;place-items:center;padding:20px}.modal.show{display:grid}.modalbox{max-width:380px;width:100%;background:#142536;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}.modalbox h2{margin:0 0 8px}.modalbox p{color:var(--muted);font-size:13px;line-height:1.6}.modalbox button{background:var(--gold);border:0;border-radius:9px;padding:10px 18px;font-weight:700}
+@media(max-width:620px){.top{top:8px;left:8px;right:8px}.brand{padding:9px 10px}.brand b{font-size:11px}.resources{gap:4px;padding:5px}.res{min-width:55px;padding:4px 6px}.res strong{font-size:12px}.side{top:auto;bottom:88px;right:8px;width:132px;padding:9px}.side h3{font-size:9px}.task{font-size:10px}.controls{left:8px;bottom:88px;flex-direction:column}.ctrl{padding:7px 9px}.bottom{bottom:8px;left:8px;right:8px;transform:none;max-width:none;justify-content:flex-start}.build{min-width:67px;padding:7px 8px}.footer{display:none}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div class="top"><div class="brand"><b>BUILD ONE WORLD</b><small>FOUNDATION ISLAND · DAY 01</small></div><div class="resources"><div class="res"><span>Gold</span><strong id="gold">1,200</strong></div><div class="res"><span>Wood</span><strong id="wood">850</strong></div><div class="res"><span>Stone</span><strong id="stone">500</strong></div></div></div>
+<div class="side"><h3>YOUR FIRST SETTLEMENT</h3><div class="task" id="task">Build a home to welcome your first residents.</div><div class="progress"><i id="prog"></i></div><div class="hint" id="hint">0 / 1 buildings placed</div></div>
+<div class="controls"><button class="ctrl" id="rotate">↻ Rotate view</button><button class="ctrl" id="reset">Reset island</button></div>
+<div class="bottom" id="buildbar">
+<button class="build active" data-type="house"><strong>⌂</strong>House<small>150 wood</small></button>
+<button class="build" data-type="farm"><strong>♧</strong>Farm<small>100 wood</small></button>
+<button class="build" data-type="sawmill"><strong>⚒</strong>Sawmill<small>120 wood</small></button>
+<button class="build" data-type="tower"><strong>♜</strong>Watchtower<small>100 wood · 60 stone</small></button>
+<button class="build" data-type="well"><strong>◉</strong>Well<small>80 stone</small></button>
+</div>
+<div class="footer">DRAG TO ROTATE · SCROLL TO ZOOM · SELECT A BUILDING THEN TAP THE LAND</div>
+<div class="notice" id="notice"></div>
+<div class="modal" id="welcome"><div class="modalbox"><h2>Build a better world.</h2><p>This is an early browser prototype. Choose a structure below, then tap an empty plot to place it. Your island is a small preview of the larger cooperative world concept.</p><button id="start">Let's build</button></div></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const root=document.querySelector('#game');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x9ab9c6);scene.fog=new THREE.Fog(0x9ab9c6,24,48);
+const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(13,15,19);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;root.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xd9efff,0x53634a,2.0));const sun=new THREE.DirectionalLight(0xffe0ad,3.1);sun.position.set(-9,17,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-18;sun.shadow.camera.right=18;sun.shadow.camera.top=18;sun.shadow.camera.bottom=-18;sun.shadow.bias=-.0003;scene.add(sun);
+const mat=(c,r=.9,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const grass=mat(0x668b55),grass2=mat(0x789a60),soil=mat(0x725c43),sand=mat(0xb7a078),water=mat(0x397f94,.28,.12),wood=mat(0x765036),darkwood=mat(0x49352a),stone=mat(0x8d9695),roof=mat(0x784d3b),roof2=mat(0x596d78),white=mat(0xd8d1bc),leaf=mat(0x426c42),leaf2=mat(0x63864b);
+const island=new THREE.Group();scene.add(island);
+const landGeo=new THREE.CylinderGeometry(8.8,9.2,.65,64,1);landGeo.rotateY(Math.PI/4);const land=new THREE.Mesh(landGeo,grass);land.position.y=-.2;land.receiveShadow=true;land.castShadow=true;island.add(land);
+const shore=new THREE.Mesh(new THREE.CylinderGeometry(9.05,9.35,.24,64),sand);shore.position.y=-.57;shore.receiveShadow=true;island.add(shore);
+const ocean=new THREE.Mesh(new THREE.PlaneGeometry(200,200),water);ocean.rotation.x=-Math.PI/2;ocean.position.y=-.78;scene.add(ocean);
+// raised rolling green terrain patches
+for(let i=0;i<18;i++){const a=i*2.399,r=2.2+(i%4)*1.1;const g=new THREE.SphereGeometry(.9+(i%3)*.25,16,10);g.scale(1,.12,.75);const m=new THREE.Mesh(g,i%2?grass2:grass);m.position.set(Math.cos(a)*r,.16+Math.sin(i)*.035,Math.sin(a)*r);m.receiveShadow=true;island.add(m)}
+// stone paths
+function path(points){const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(p[0],.17,p[1])));const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,40,.13,6,false),sand);mesh.receiveShadow=true;island.add(mesh)}
+path([[-5,1],[-2,1.2],[0,0],[2,-1],[5,-1.5]]);path([[-1,1],[0,3],[2,4]]);
+// shoreline rocks
+for(let i=0;i<36;i++){let a=i*Math.PI*2/36;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(.16+(i%3)*.045,0),stone);rock.position.set(Math.cos(a)*8.65,-.18,Math.sin(a)*8.65);rock.scale.y=.65;rock.castShadow=true;island.add(rock)}
+// trees and decorative shrubs
+function tree(x,z,s=1){const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12*s,.19*s,.95*s,7),wood);trunk.position.y=.45*s;trunk.castShadow=true;g.add(trunk);for(let j=0;j<3;j++){const crown=new THREE.Mesh(new THREE.IcosahedronGeometry((.58-j*.08)*s,1),j===1?leaf2:leaf);crown.position.set((j%2-.5)*.17*s,(.95+j*.35)*s,((j+1)%2-.5)*.12*s);crown.castShadow=true;g.add(crown)}g.position.set(x,.12,z);island.add(g)}
+[[-6,-3],[-5,-4],[-6,0],[6,2],[5,4],[3,5],[-3,5],[6,-3],[-7,2],[0,6]].forEach((p,i)=>tree(p[0],p[1],.8+(i%3)*.12));
+for(let i=0;i<20;i++){let a=i*2.4,r=3.4+(i%3)*.7;const b=new THREE.Mesh(new THREE.IcosahedronGeometry(.17,0),i%2?leaf:leaf2);b.position.set(Math.cos(a)*r,.2,Math.sin(a)*r);b.scale.set(1,.65,1);b.castShadow=true;island.add(b)}
+const plots=[];for(let z=-3;z<=3;z+=2)for(let x=-3;x<=3;x+=2){if(Math.hypot(x,z)<5.1)plots.push({x,z,used:false})}
+const plotGroup=new THREE.Group();island.add(plotGroup);
+plots.forEach(p=>{const pad=new THREE.Mesh(new THREE.CylinderGeometry(.83,.83,.045,4),mat(0x8e9a76));pad.rotation.y=Math.PI/4;pad.position.set(p.x,.22,p.z);pad.receiveShadow=true;plotGroup.add(pad);p.mesh=pad});
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected='house',gold=1200,logs=850,rocks=500,rotation=0,drag=false,lastX=0,lastY=0;
+const costs={house:[0,150,0],farm:[0,100,0],sawmill:[0,120,0],tower:[0,100,60],well:[0,0,80]};
+function box(parent,w,h,d,material,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function roofShape(parent,x,y,z,w,d,h,material){const geo=new THREE.ConeGeometry(Math.max(w,d)*.78,h,4);geo.rotateY(Math.PI/4);const o=new THREE.Mesh(geo,material);o.scale.set(1,1,Math.max(w,d)/Math.min(w,d));o.position.set(x,y,z);o.castShadow=true;parent.add(o)}
+function makeBuilding(type,x,z){const g=new THREE.Group();island.add(g);g.position.set(x,.23,z);
+if(type==='house'){box(g,1.12,.88,.92,white,0,.46,0);roofShape(g,0,1.25,0,1.35,1.15,.8,roof);box(g,.23,.48,.04,darkwood,0,.24,.48);for(let sx of [-.32,.32]){box(g,.2,.22,.035,roof2,sx,.55,.48);box(g,.035,.24,.04,white,sx,.55,.51)}}
+if(type==='farm'){const field=new THREE.Mesh(new THREE.BoxGeometry(1.35,.12,1.15),soil);field.position.y=.08;g.add(field);for(let i=0;i<4;i++)for(let j=0;j<5;j++){const crop=new THREE.Mesh(new THREE.ConeGeometry(.09,.48,5),leaf2);crop.position.set(-.48+j*.24,.34,-.39+i*.25);crop.castShadow=true;g.add(crop)}}
+if(type==='sawmill'){box(g,1.2,.75,.95,wood,0,.4,0);roofShape(g,0,.98,0,1.35,1.1,.48,roof2);const blade=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,.06,20),stone);blade.rotation.x=Math.PI/2;blade.position.set(.69,.52,.12);g.add(blade);box(g,.14,.65,.14,darkwood,-.35,.75,-.3)}
+if(type==='tower'){box(g,.82,1.5,.82,stone,0,.75,0);box(g,1.04,.18,1.04,white,0,1.55,0);roofShape(g,0,1.92,0,1.1,1.1,.7,roof);box(g,.24,.42,.04,darkwood,0,.34,.43)}
+if(type==='well'){const ring=new THREE.Mesh(new THREE.CylinderGeometry(.43,.48,.42,12,1,true),stone);ring.position.y=.24;g.add(ring);const waterdisk=new THREE.Mesh(new THREE.CircleGeometry(.36,20),water);waterdisk.rotation.x=-Math.PI/2;waterdisk.position.y=.45;g.add(waterdisk);for(let sx of [-.38,.38])box(g,.09,.82,.09,wood,sx,.62,0);box(g,.9,.1,.12,darkwood,0,1.06,0)}
+return g}
+function notify(t){const n=document.querySelector('#notice');n.textContent=t;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),1900)}
+function updateUI(){document.querySelector('#gold').textContent=gold.toLocaleString();document.querySelector('#wood').textContent=logs.toLocaleString();document.querySelector('#stone').textContent=rocks.toLocaleString();let count=plots.filter(p=>p.used).length;document.querySelector('#hint').textContent=count+' / 1 buildings placed';document.querySelector('#prog').style.width=count?'100%':'8%';document.querySelector('#task').textContent=count?'Great start! Build more structures and grow your settlement.':'Build a home to welcome your first residents.'}
+function placeAt(x,z){let p=plots.filter(p=>!p.used).sort((a,b)=>(a.x-x)**2+(a.z-z)**2-(b.x-x)**2-(b.z-z)**2)[0];if(!p||Math.hypot(p.x-x,p.z-z)>1.35){notify('Choose an empty building plot');return}const c=costs[selected];if(gold<c[0]||logs<c[1]||rocks<c[2]){notify('Not enough resources');return}gold-=c[0];logs-=c[1];rocks-=c[2];p.used=true;p.mesh.material=mat(0x5c7650);makeBuilding(selected,p.x,p.z);updateUI();notify(selected[0].toUpperCase()+selected.slice(1)+' constructed!')}
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;rotation+=dx*.006;island.rotation.y=rotation;lastX=e.clientX;lastY=e.clientY});
+renderer.domElement.addEventListener('pointerup',e=>{if(!drag)return;drag=false;const dx=Math.abs(e.clientX-lastX),dy=Math.abs(e.clientY-lastY);if(dx+dy>5)return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(plotGroup.children,false);if(hits.length){const idx=plotGroup.children.indexOf(hits[0].object);const p=plots[idx];if(p)placeAt(p.x,p.z)}});
+renderer.domElement.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.07:.94);camera.position.clampLength(13,31)},{passive:true});
+document.querySelectorAll('.build').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.type;document.querySelectorAll('.build').forEach(x=>x.classList.toggle('active',x===b));notify('Selected '+selected)}));
+document.querySelector('#rotate').onclick=()=>{rotation+=Math.PI/4;island.rotation.y=rotation};
+document.querySelector('#reset').onclick=()=>{location.reload()};
+document.querySelector('#start').onclick=()=>document.querySelector('#welcome').classList.remove('show');
+document.querySelector('#welcome').classList.add('show');
+function animate(){requestAnimationFrame(animate);ocean.material.color.setHSL(.53,.42,.36+Math.sin(Date.now()*.00045)*.018);renderer.render(scene,camera)}animate();
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)}addEventListener('resize',resize);
+updateUI();
+</script>
+</body></html>
