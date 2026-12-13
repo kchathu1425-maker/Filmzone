@@ -231,6 +231,7 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
  <h3>Play with someone anywhere</h3>
  <p>Create a room and share its short code with friends. No real name or location is needed.</p>
  <div class="online-controls">
+  <button class="btn" id="owPreview3D" onclick="owPreview3DGame()">👁 Preview 3D Game</button>
   <button class="btn primary" id="owCreateRoom" onclick="owCreateOnlineRoom()">Create Room</button>
   <div class="online-join"><input id="owJoinCode" maxlength="8" autocomplete="off" placeholder="Enter 8-character room code" aria-label="Room code"><button class="btn" id="owJoinRoom" onclick="owJoinOnlineRoom()">Join Room</button></div>
  </div>
@@ -241,13 +242,14 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
    <div class="ow3d-stage"><canvas id="ow3dCanvas" aria-label="Interactive three dimensional Earth globe"></canvas><div class="ow3d-hud"><span>🌍 EARTH EXPLORER</span><span id="ow3dPlace">Waiting for the next destination…</span></div></div>
    <p class="ow3d-tip">✦ A new destination appears every round · Learn as you play</p>
   </div>
-  <p><strong>Room code:</strong> <span id="owOnlineCode"></span> <button class="btn" onclick="owCopyRoomCode()">Copy code</button></p>
+  <p id="owOnlineRoomCodeRow"><strong>Room code:</strong> <span id="owOnlineCode"></span> <button class="btn" onclick="owCopyRoomCode()">Copy code</button></p>
   <p id="owOnlinePlayers">Waiting for another player…</p>
   <h3 id="owOnlineRound">Waiting for host</h3><p class="team-question" id="owOnlineQuestion">The game will appear here when the host starts.</p>
   <div id="owOnlineOptions" class="team-options"></div>
   <p id="owOnlineFeedback" class="team-feedback" aria-live="polite"></p>
   <button class="btn primary" id="owOnlineStart" onclick="owStartOnlineGame()" hidden>Start live game</button>
-  <button class="btn" onclick="owLeaveOnlineRoom()">Leave room</button>
+  <button class="btn" id="owPreviewClose" onclick="owClose3DPreview()" hidden>Close preview</button>
+  <button class="btn" id="owOnlineLeave" onclick="owLeaveOnlineRoom()">Leave room</button>
  </div>
  <p class="map-note">Live rooms use the ONE WORLD realtime connection. Room codes are temporary; do not share personal details in game rooms.</p>
 </div>\n<div class="team-card"><div class="emoji">🤝</div><span class="chip">LOCAL TEAM CHALLENGE</span>
@@ -675,7 +677,28 @@ let owLiveChannel=null,owLiveRole=null,owLiveRoom=null,owLiveState=null,owLiveJo
 function owLiveStatus(t){const e=document.getElementById('owOnlineStatus');if(e)e.textContent=owLanguage==='si'?(OW_SI[t]||t):t}
 function owLiveUi(t){const e=document.getElementById('owOnlineFeedback');if(e)e.textContent=t}
 function owRoomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let out='';for(let i=0;i<8;i++)out+=chars[Math.floor(Math.random()*chars.length)];return out}
-function owShowLiveRoom(){document.getElementById('owOnlineGame').hidden=false;document.getElementById('owOnlineCode').textContent=owLiveRoom;document.getElementById('owOnlineStart').hidden=owLiveRole!=='host'||!owLiveJoined}
+function owPreview3DGame(){
+ const panel=document.getElementById('owOnlineGame');panel.hidden=false;
+ document.getElementById('owOnlineRoomCodeRow').hidden=true;
+ document.getElementById('owOnlinePlayers').hidden=true;
+ document.getElementById('owOnlineRound').textContent='3D WORLD CONNECT · PREVIEW';
+ document.getElementById('owOnlineQuestion').textContent='Explore the Earth! Drag the globe with your finger or mouse. This is a preview; no room or second player is needed.';
+ document.getElementById('owOnlineOptions').innerHTML='';
+ document.getElementById('owOnlineFeedback').textContent='Preview mode — explore the highlighted destination.';
+ document.getElementById('owOnlineStart').hidden=true;
+ document.getElementById('owOnlineLeave').hidden=true;
+ document.getElementById('owPreviewClose').hidden=false;
+ ow3dShowDestination(OW_TEAM_QUESTIONS[0]);
+ panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function owClose3DPreview(){
+ document.getElementById('owOnlineGame').hidden=true;
+ document.getElementById('owOnlineRoomCodeRow').hidden=false;
+ document.getElementById('owOnlinePlayers').hidden=false;
+ document.getElementById('owOnlineLeave').hidden=false;
+ document.getElementById('owPreviewClose').hidden=true;
+}
+function owShowLiveRoom(){document.getElementById('owOnlineGame').hidden=false;document.getElementById('owOnlineRoomCodeRow').hidden=false;document.getElementById('owOnlinePlayers').hidden=false;document.getElementById('owOnlineLeave').hidden=false;document.getElementById('owPreviewClose').hidden=true;document.getElementById('owOnlineCode').textContent=owLiveRoom;document.getElementById('owOnlineStart').hidden=owLiveRole!=='host'||!owLiveJoined}
 async function owSendLive(event,payload){if(!owLiveChannel)return;try{const result=await owLiveChannel.send({type:'broadcast',event,payload});if(result!=='ok')owLiveStatus('Could not send the live game update. Check your connection.')}catch(e){owLiveStatus('Live connection interrupted. Please reconnect.')}}
 async function owCreateOnlineRoom(){if(!owSupabase){owLiveStatus('Online database is unavailable. Refresh and try again.');return}await owLeaveOnlineRoom(false);owLiveRoom=owRoomCode();owLiveRole='host';owLiveJoined=false;owLiveState=null;owLiveChannel=owSupabase.channel('ow-live-'+owLiveRoom,{config:{broadcast:{self:false}}});owLiveChannel.on('broadcast',{event:'join'},async()=>{if(owLiveRole!=='host')return;owLiveJoined=true;owShowLiveRoom();document.getElementById('owOnlinePlayers').textContent='A player joined. You can start the game.';owLiveStatus('Friend connected. Ready to play!');if(owLiveState)await owSendLive('state',owLiveState)}).on('broadcast',{event:'answer'},async({payload})=>{if(owLiveRole!=='host'||!owLiveState||owLiveState.done||payload.round!==owLiveState.round||owLiveState.turn!==1||owLiveState.answered)return;owScoreLiveAnswer(payload.choice)}).subscribe(async status=>{if(status==='SUBSCRIBED'){owShowLiveRoom();owLiveStatus('Room created. Share the code with friends.')}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){owLiveStatus('Could not connect to realtime. Check that Supabase Realtime is enabled.')}})}
 async function owJoinOnlineRoom(){if(!owSupabase){owLiveStatus('Online database is unavailable. Refresh and try again.');return}const code=(document.getElementById('owJoinCode').value||'').toUpperCase().replace(/[^A-Z0-9]/g,'') .slice(0,8);if(code.length!==8){owLiveStatus('Enter a valid 8-character room code.');return}await owLeaveOnlineRoom(false);owLiveRoom=code;owLiveRole='guest';owLiveJoined=true;owLiveState=null;owLiveChannel=owSupabase.channel('ow-live-'+code,{config:{broadcast:{self:false}}});owLiveChannel.on('broadcast',{event:'state'},({payload})=>{owLiveState=payload;owRenderOnlineGame()}).on('broadcast',{event:'closed'},()=>{owLiveStatus('The host closed this room.');owLeaveOnlineRoom(false)}).subscribe(async status=>{if(status==='SUBSCRIBED'){owShowLiveRoom();owLiveStatus('Joining room…');await owSendLive('join',{});let retries=0;const retryJoin=()=>{if(!owLiveChannel||owLiveRole!=='guest'||owLiveState||retries>=3)return;retries++;owSendLive('join',{});setTimeout(retryJoin,1800)};setTimeout(retryJoin,1800);setTimeout(()=>{if(!owLiveState&&owLiveChannel)owLiveStatus('No host response yet. Check the code or ask the host to recreate the room.')},7000)}else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){owLiveStatus('Could not join. Check your internet connection and room code.')}})}
