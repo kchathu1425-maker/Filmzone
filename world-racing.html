@@ -78,7 +78,7 @@ function makeWorld(){
  }
  for(let i=0;i<20;i++){const z=-245+Math.random()*240,side=i%2?1:-1;addMountain(side*(23+Math.random()*30),z,18+Math.random()*25,22+Math.random()*35,20+Math.random()*20);}
 }
-function setWeather(v){weather=v;const bg={clear:[.34,.62,.78],sunset:[.78,.39,.22],fog:[.56,.65,.66],rain:[.19,.29,.36]}[v];app.scene.ambientLight=new pc.Color(.55,.57,.58);app.scene.setSkybox(null);app.scene.fog=v==='fog'?'linear':'none';app.scene.fogColor=new pc.Color(...bg);app.scene.fogStart=35;app.scene.fogEnd=v==='fog'?115:260;app.scene.gammaCorrection=pc.GAMMA_SRGB;document.getElementById('weatherHud').textContent=({clear:'☀️ CLEAR',sunset:'🌇 SUNSET',fog:'🌫️ MIST',rain:'🌧️ RAIN MOOD'})[v];}
+function setWeather(v){weather=v;const bg={clear:[.34,.62,.78],sunset:[.78,.39,.22],fog:[.56,.65,.66],rain:[.19,.29,.36]}[v];app.scene.ambientLight=new pc.Color(.55,.57,.58);app.scene.fog=v==='fog'?pc.FOG_LINEAR:pc.FOG_NONE;app.scene.fogColor=new pc.Color(...bg);app.scene.fogStart=35;app.scene.fogEnd=v==='fog'?115:260;app.scene.gammaCorrection=pc.GAMMA_SRGB;document.getElementById('weatherHud').textContent=({clear:'☀️ CLEAR',sunset:'🌇 SUNSET',fog:'🌫️ MIST',rain:'🌧️ RAIN MOOD'})[v];}
 function resize(){if(!app)return;app.resizeCanvas(canvas.clientWidth,canvas.clientHeight);}
 try{
  app=new pc.Application(canvas,{graphicsDeviceOptions:{antialias:true,alpha:false,preserveDrawingBuffer:false}});
@@ -94,8 +94,8 @@ try{
   heading-=steer*(.25+speed/46)*.8*step;travel+=speed*step*.45;
   car.setPosition(Math.sin(heading)*2.8,0,4-travel%220);
   car.setEulerAngles(0,heading*25,0);
-  const close=document.getElementById('view').value==='close';const desired=new V(car.getPosition().x*(close?.45:.3),close?3.7:5.3,car.getPosition().z+(close?6.5:10.5));
-  camera.setPosition(camera.getPosition().lerp(desired,Math.min(1,step*3)));camera.lookAt(car.getPosition().x*.35,1,car.getPosition().z-5);
+  const close=document.getElementById('view').value==='close';const cp=camera.getPosition(),desiredX=car.getPosition().x*(close?.45:.3),desiredY=close?3.7:5.3,desiredZ=car.getPosition().z+(close?6.5:10.5),follow=Math.min(1,step*3);
+  camera.setPosition(cp.x+(desiredX-cp.x)*follow,cp.y+(desiredY-cp.y)*follow,cp.z+(desiredZ-cp.z)*follow);camera.lookAt(car.getPosition().x*.35,1,car.getPosition().z-5);
   document.getElementById('speed').textContent=Math.round(speed*3.6)+' km/h';
  });
  setWeather('clear');status.textContent='3D world ready. Press ACCEL to drive.';
