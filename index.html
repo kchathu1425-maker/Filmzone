@@ -409,14 +409,10 @@ $("ideaForm").addEventListener("submit",e=>{
  const type=$("ideaType").value,title=$("ideaTitle").value.trim(),details=$("ideaText").value.trim();
  if(!title||!details){toast(tr("Please complete all fields.","සියලු තොරතුරු පුරවන්න."));return;}
  const issueTitle="[Travel idea] "+title;
- const issueBody="**Suggestion type:** "+type+"\\n\\n**Suggestion:**\\n"+details+"\\n\\n---\\nSubmitted through LankaTrip. Please review before publishing any content.";
+ const issueBody="**Suggestion type:** "+type+"\n\n**Suggestion:**\n"+details+"\n\n---\nSubmitted through LankaTrip. Please review before publishing any content.";
  const url="https://github.com/kchathu1425-maker/Filmzone/issues/new?labels=community-submission&title="+encodeURIComponent(issueTitle)+"&body="+encodeURIComponent(issueBody);
  window.open(url,"_blank","noopener,noreferrer");
  toast(tr("GitHub opened. Sign in and press Submit new issue to send it.","GitHub විවෘත කළා. යෝජනාව යැවීමට sign in වී Submit new issue ඔබන්න."));
-});
-$("ideaList").addEventListener("click",e=>{
- const b=e.target.closest("[data-remove-idea]");if(!b)return;
- const items=readIdeas();items.splice(Number(b.dataset.removeIdea),1);localStorage.setItem("lankatrip_ideas",JSON.stringify(items));renderIdeas();
 });
 document.querySelectorAll("[data-check]").forEach(el=>{
  const key="lankatrip_check_"+el.dataset.check;
@@ -426,7 +422,7 @@ document.querySelectorAll("[data-check]").forEach(el=>{
 $("resetChecklist").addEventListener("click",()=>{
  document.querySelectorAll("[data-check]").forEach(el=>{el.checked=false;localStorage.removeItem("lankatrip_check_"+el.dataset.check)});
 });
-renderDistricts();renderIdeas();
+renderDistricts();
 
 $("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
 try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=JSON.parse(saved);selected=Array.isArray(p.selected)?p.selected:[];$("travellers").value=p.people||2;$("days").value=p.days||3;$("style").value=p.style||"standard";$("extra").value=p.extra||0;updateSelected();calculate()}}catch(e){}
