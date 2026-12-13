@@ -149,12 +149,12 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <div class="wrap">
 <div class="stats"><div class="stat"><strong>01</strong><small>SHARED PLANET</small></div><div class="stat"><strong id="points">0</strong><small>YOUR POINTS</small></div><div class="stat"><strong id="ideaCount">0</strong><small>IDEAS ON THIS DEVICE</small></div></div>
 <section id="daily">
-<div class="section-top"><div><div class="eyebrow">13 DECEMBER 2026 · DAILY EDITION</div><h2>Daily World</h2></div><p>Sunday, 13 December 2026 · A small moment to feel good, discover something new and look at the world with curiosity.</p></div>
+<div class="section-top"><div><div class="eyebrow">13 DECEMBER 2026 · DAILY EDITION</div><h2>Daily World</h2></div><p>Sunday, 13 December 2026 · A fresh daily moment to learn, think and connect.</p></div>
 <div class="grid">
-<article class="card"><div class="emoji">☀️</div><span class="chip">HAPPINESS NOTE</span><h3>A Little Progress Matters</h3><p class="quote">“You do not need to have everything figured out today.”</p><p>Every small step, kind thought and moment of patience can make your journey meaningful. Be proud of the progress you make, even when nobody else sees it. Your journey matters. Keep growing.</p></article>
-<article class="card"><div class="emoji">🌳</div><span class="chip">DID YOU KNOW?</span><h3>Trees Can Send Chemical Signals</h3><p>Some trees release airborne chemical signals when attacked by insects. Nearby plants can detect these signals and activate or strengthen their own defenses. It is one fascinating way plants respond to their environment.</p></article>
+<article class="card"><div class="emoji">☀️</div><span class="chip">HAPPINESS NOTE</span><h3>Small Steps Build Big Changes</h3><p class="quote">“You can make a difference one small step at a time.”</p><p>A kind word, a little effort or a few minutes spent learning can brighten a day. You do not need to do everything at once. Choose one positive step and let it grow.</p></article>
+<article class="card"><div class="emoji">🐝</div><span class="chip">DID YOU KNOW?</span><h3>Bees Share Directions Through Dance</h3><p>Honeybees use a special movement called the waggle dance to share information about the direction and distance of food with other bees in their hive. It is a remarkable example of teamwork in nature.</p></article>
 </div>
-<div class="card" style="margin-top:16px"><div class="emoji">💬</div><span class="chip">QUESTION OF THE DAY</span><h3>Which planet has the shortest day in our Solar System?</h3><div class="options" id="dailyQuestion"><button class="option" onclick="dailyAnswer(this,false)">A) Earth</button><button class="option" onclick="dailyAnswer(this,false)">B) Mars</button><button class="option" onclick="dailyAnswer(this,true)">C) Jupiter</button><button class="option" onclick="dailyAnswer(this,false)">D) Venus</button></div><div class="result" id="dailyQuestionResult"></div><p style="color:var(--muted);font-size:13px;margin-top:10px">Jupiter rotates once in roughly 9 hours and 56 minutes, making it the planet with the shortest rotation period in our Solar System. One full rotation is called a rotational day.</p></div>
+<div class="card" style="margin-top:16px"><div class="emoji">💬</div><span class="chip">QUESTION OF THE DAY</span><h3>How can a honeybee tell other bees where it found food?</h3><div class="options" id="dailyQuestion"><button class="option" onclick="dailyAnswer(this,false)">A) By doing a waggle dance</button><button class="option" onclick="dailyAnswer(this,false)">B) By changing its colour</button><button class="option" onclick="dailyAnswer(this,true)">C) By making a loud call</button><button class="option" onclick="dailyAnswer(this,false)">D) By drawing a map</button></div><div class="result" id="dailyQuestionResult"></div><p style="color:var(--muted);font-size:13px;margin-top:10px">Correction: the correct answer is A) By doing a waggle dance. This movement helps communicate information about food locations.</p></div>
 </section>
 <section>
 <div class="section-top"><div><div class="eyebrow">SMALL ACTION · REAL KINDNESS</div><h2>Today's Kindness Mission</h2></div><p>Choose a simple action that respects other people and their boundaries.</p></div>
@@ -163,27 +163,10 @@ footer{border-top:1px solid #29434b;padding:35px 0;margin-top:20px}.foot{display
 <section id="games">
 <div class="section-top"><div><div class="eyebrow">THINK · PLAY · DISCOVER</div><h2>Game Station</h2></div><p>Quick brain games designed for a few minutes of fun. Play at your own pace.</p></div>
 <div class="game-grid">
-<article class="card game-card game-number"><div class="emoji">🔢</div><span class="chip">NUMBER PATTERN</span><h3>The Number Bridge</h3><p>2 · 6 · 12 · 20 · 30 · ?</p><p>Find the pattern. Play solo or with friends and explain your reasoning.</p><div class="options" id="numberOpts"><button class="option" onclick="numberAnswer(this,42)">36</button><button class="option" onclick="numberAnswer(this,42)">40</button><button class="option" onclick="numberAnswer(this,42)">42</button><button class="option" onclick="numberAnswer(this,42)">44</button></div><div class="result" id="numberResult"></div><p style="color:var(--muted);font-size:12px;margin-top:10px">Solution: the differences are +4, +6, +8, +10, then +12. So 30 + 12 = 42. Bonus: invent a new sequence for another player.</p></article>
-<article class="card game-card game-space"><div class="emoji">🌌</div><span class="chip">SPACE QUIZ</span><h3>Which planet has the most prominent ring system?</h3><div class="options" id="quizOpts"><button class="option" onclick="quizAnswer(this,false)">Jupiter</button><button class="option" onclick="quizAnswer(this,true)">Saturn</button><button class="option" onclick="quizAnswer(this,false)">Venus</button><button class="option" onclick="quizAnswer(this,false)">Mercury</button></div><div class="result" id="quizResult"></div></article>
-<article class="card game-card game-wordpath">
-<div class="emoji">🔤</div><span class="chip">WORD PATH</span>
-<h3>Change one letter at a time</h3>
-<p>Turn COLD into WARM. Choose a real four-letter word at every step.</p>
-<div class="game-word" id="wordCurrent">COLD</div>
-<div class="options" id="wordOptions"></div>
-<div class="result" id="wordResult"></div>
-<button class="btn" style="margin-top:10px" onclick="startWordPath()">↻ Restart</button>
-</article>
-<article class="card game-card game-memory"><div class="emoji">🧩</div><span class="chip">MEMORY MATCH</span><h3>Find all three pairs</h3><p>Turn over two tiles at a time and remember where each symbol is.</p><div class="memory" id="memory"></div><p id="memoryResult" style="color:var(--mint);margin-top:10px"></p><button class="btn" style="margin-top:10px" onclick="startMemory()">↻ Restart</button></article>
-<!-- NEW WORLD QUIZ GAME -->
-<article class="card game-card game-space">
-<div class="emoji">🌍</div><span class="chip">WORLD QUIZ</span>
-<h3>Explore Our World</h3>
-<p id="worldQuizQuestion">Press Start to begin your world adventure!</p>
-<div class="options" id="worldQuizOptions"></div>
-<div class="result" id="worldQuizResult"></div>
-<button class="btn primary" id="worldQuizStart" onclick="startWorldQuiz()">🌎 Start World Quiz</button>
-</article>
+<article class="card game-card game-number"><div class="emoji">🔎</div><span class="chip">PATTERN DETECTIVE</span><h3>What Comes Next?</h3><p>3 · 6 · 11 · 18 · 27 · ?</p><p>Find the number that completes the pattern.</p><div class="options" id="patternOptions"><button class="option" onclick="answerPattern(this,false)">36</button><button class="option" data-correct="yes" onclick="answerPattern(this,true)">38</button><button class="option" onclick="answerPattern(this,false)">40</button><button class="option" onclick="answerPattern(this,false)">42</button></div><div class="result" id="patternResult"></div></article>
+<article class="card game-card game-space"><div class="emoji">🌎</div><span class="chip">COUNTRY MATCH</span><h3>Match the Country</h3><p>What is the capital city of Brazil?</p><div class="options" id="countryOptions"><button class="option" onclick="answerCountry(this,false)">Rio de Janeiro</button><button class="option" data-correct="yes" onclick="answerCountry(this,true)">Brasília</button><button class="option" onclick="answerCountry(this,false)">São Paulo</button><button class="option" onclick="answerCountry(this,false)">Salvador</button></div><div class="result" id="countryResult"></div></article>
+<article class="card game-card game-wordpath"><div class="emoji">🔤</div><span class="chip">WORD SCRAMBLE</span><h3>Unscramble the Word</h3><p>Rearrange these letters to find something we all share:</p><div class="game-word">TALPNE</div><div class="options" id="wordScrambleOptions"><button class="option" onclick="answerScramble(this,false)">PLANET</button><button class="option" data-correct="yes" onclick="answerScramble(this,true)">PLANET</button><button class="option" onclick="answerScramble(this,false)">PLATEN</button></div><div class="result" id="wordScrambleResult"></div></article>
+<article class="card game-card game-memory"><div class="emoji">🧠</div><span class="chip">LOGIC CHALLENGE</span><h3>A Clever Number Riddle</h3><p>I am an odd number. Remove one letter and I become even. What number am I?</p><div class="options" id="logicOptions"><button class="option" onclick="answerLogic(this,false)">Nine</button><button class="option" data-correct="yes" onclick="answerLogic(this,true)">Seven</button><button class="option" onclick="answerLogic(this,false)">Five</button><button class="option" onclick="answerLogic(this,false)">Three</button></div><div class="result" id="logicResult"></div></article>
 </div>
 </section>
 <section id="community">
@@ -223,81 +206,18 @@ function points(){return +(localStorage.getItem('ow5points')||0)}
 function addPoints(n){let p=points()+n;localStorage.setItem('ow5points',p);document.getElementById('points').textContent=p}
 document.getElementById('points').textContent=points();
 function completeMission(){let d=new Date().toDateString();if(localStorage.getItem('ow5mission')===d){toast(owText('You have already completed today’s mission.','ඔබ අද දවසේ මෙහෙවර දැනටමත් සම්පූර්ණ කර තිබෙනවා.'));return}localStorage.setItem('ow5mission',d);addPoints(10);toast(owText('+10 points — thanks for listening with kindness!','+10 ලකුණු — කරුණාවෙන් සවන් දීම ගැන ස්තුතියි!'))}
-function numberAnswer(btn,answer){let box=document.getElementById('numberOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(+b.textContent===answer)b.classList.add('correct')});if(+btn.textContent===answer){document.getElementById('numberResult').textContent=owText('Correct! The differences are +5, +7, +9, then +11. +10 points.','නිවැරදියි! වෙනස්කම් +5, +7, +9 සහ +11 වේ. +10 ලකුණු.');addPoints(10)}else{btn.classList.add('wrong');document.getElementById('numberResult').textContent=owText('The answer is 35. Add consecutive odd numbers: +5, +7, +9, +11.','පිළිතුර 35යි. අනුපිළිවෙළින් ඔත්තේ සංඛ්‍යා එකතු කරන්න: +5, +7, +9, +11.')}document.getElementById('numberResult').style.display='block'}
-function quizAnswer(btn,ok){let box=document.getElementById('quizOpts');if(box.dataset.done)return;box.dataset.done='1';[...box.children].forEach(b=>{b.disabled=true;if(b.textContent==='Saturn'||b.textContent==='ශනි')b.classList.add('correct')});let r=document.getElementById('quizResult');if(ok){addPoints(10);r.textContent=owText('Correct! Saturn is famous for its bright, extensive ring system. +10 points.','නිවැරදියි! ශනි ග්‍රහයාගේ දීප්තිමත්, විශාල වළලු පද්ධතිය ප්‍රසිද්ධයි. +10 ලකුණු.')}else{btn.classList.add('wrong');r.textContent=owText('The answer is Saturn, whose rings are especially prominent.','පිළිතුර ශනි ග්‍රහයායි. එහි වළලු විශේෂයෙන් කැපී පෙනේ.')}r.style.display='block'}
-// WORD PATH GAME
-const wordPath = [
- {from:"COLD", choices:["CORD","GOLD","SOLD"], answer:"CORD"},
- {from:"CORD", choices:["CARD","WORD","CORK"], answer:"CARD"},
- {from:"CARD", choices:["WARD","HARD","CARE"], answer:"WARD"},
- {from:"WARD", choices:["WARM","WALL","WORD"], answer:"WARM"}
-];
-let wordStep=0, wordDone=false;
-function startWordPath(){
- wordStep=0;wordDone=false;
- const result=document.getElementById('wordResult');
- result.style.display='none';result.textContent='';
- showWordPath();
-}
-function showWordPath(){
- document.getElementById('wordCurrent').textContent=wordPath[wordStep].from;
- const box=document.getElementById('wordOptions');box.innerHTML='';
- [...wordPath[wordStep].choices].sort(()=>Math.random()-.5).forEach(word=>{
-  const b=document.createElement('button');b.className='option';b.textContent=word;
-  b.onclick=()=>chooseWord(word,b);box.appendChild(b);
- });
-}
-function chooseWord(word,button){
- if(wordDone||button.disabled)return;
- const result=document.getElementById('wordResult');
- if(word!==wordPath[wordStep].answer){
-  button.classList.add('wrong');button.disabled=true;
-  result.textContent=owText('Not quite — try one of the other words.','තවම හරි නැහැ — වෙනත් වචනයක් උත්සාහ කරන්න.');
-  result.style.display='block';return;
- }
- button.classList.add('correct');
- [...document.getElementById('wordOptions').children].forEach(b=>b.disabled=true);
- wordStep++;
- if(wordStep>=wordPath.length){
-  wordDone=true;document.getElementById('wordCurrent').textContent='WARM';
-  result.textContent=owText('🎉 Excellent! You completed the Word Path! +20 points.','🎉 විශිෂ්ටයි! ඔබ වචන මාර්ගය සම්පූර්ණ කළා! +20 ලකුණු.');
-  result.style.display='block';addPoints(20);return;
- }
- result.textContent=owText('Correct! Choose the next word.','නිවැරදියි! ඊළඟ වචනය තෝරන්න.');
+function lockGame(boxId,resultId,btn,correct,success,failure){
+ const box=document.getElementById(boxId);if(!box||box.dataset.done)return;box.dataset.done='1';
+ const buttons=[...box.querySelectorAll('button')];buttons.forEach(b=>{b.disabled=true;if(b.dataset.correct==='yes')b.classList.add('correct')});
+ const result=document.getElementById(resultId);
+ if(correct){result.textContent=success+' +10 points 🌟';addPoints(10)}
+ else{btn.classList.add('wrong');result.textContent=failure}
  result.style.display='block';
- showWordPath();
 }
-
-// MEMORY MATCH GAME
-let memoryFirst=null,memoryBusy=false,memoryPairs=0,memoryRound=0;
-function startMemory(){
- memoryRound++;const round=memoryRound;
- const symbols=['🌎','🌱','⭐','🌎','🌱','⭐'].sort(()=>Math.random()-.5);
- memoryFirst=null;memoryBusy=false;memoryPairs=0;
- document.getElementById('memoryResult').textContent='';
- const box=document.getElementById('memory');box.innerHTML='';
- symbols.forEach(symbol=>{
-  const b=document.createElement('button');b.className='option';b.textContent='?';
-  b.dataset.symbol=symbol;b.onclick=()=>flipMemory(b,round);box.appendChild(b);
- });
-}
-function flipMemory(button,round){
- if(round!==memoryRound||memoryBusy||button.disabled||button.textContent!=='?')return;
- button.textContent=button.dataset.symbol;
- if(!memoryFirst){memoryFirst=button;return;}
- const first=memoryFirst;memoryFirst=null;
- if(first.dataset.symbol===button.dataset.symbol){
-  first.disabled=true;button.disabled=true;first.classList.add('correct');button.classList.add('correct');
-  memoryPairs++;
-  if(memoryPairs===3){document.getElementById('memoryResult').textContent=owText('🎉 All pairs found! +15 points.','🎉 යුගල සියල්ලම සොයාගත්තා! +15 ලකුණු.');addPoints(15);}
- }else{
-  memoryBusy=true;
-  setTimeout(()=>{
-   if(round!==memoryRound)return;
-   first.textContent='?';button.textContent='?';memoryBusy=false;
-  },800);
- }
-}
+function answerPattern(btn,ok){lockGame('patternOptions','patternResult',btn,ok,owText('Correct! The gaps grow by 2 each time. The next gap is +11.','නිවැරදියි! වෙනස්කම් 2 බැගින් වැඩිවේ. ඊළඟ වෙනස +11යි.'),owText('Not quite. The gaps are +3, +5, +7, +9, then +11. The answer is 38.','තවම හරි නැහැ. වෙනස්කම් +3, +5, +7, +9 සහ +11යි. පිළිතුර 38යි.'))}
+function answerCountry(btn,ok){lockGame('countryOptions','countryResult',btn,ok,owText('Correct! Brasília is the capital of Brazil.','නිවැරදියි! බ්‍රසීලයේ අගනුවර බ්‍රසීලියායි.'),owText('The answer is Brasília, the capital of Brazil.','පිළිතුර බ්‍රසීලියායි. එය බ්‍රසීලයේ අගනුවරයි.'))}
+function answerScramble(btn,ok){lockGame('wordScrambleOptions','wordScrambleResult',btn,ok,owText('Correct! PLANET is the word.','නිවැරදියි! නිවැරදි වචනය PLANET.'),owText('The letters make the word PLANET.','මෙම අකුරුවලින් සෑදෙන්නේ PLANET යන වචනයයි.'))}
+function answerLogic(btn,ok){lockGame('logicOptions','logicResult',btn,ok,owText('Correct! Remove the letter S from SEVEN and it becomes EVEN.','නිවැරදියි! SEVEN යන වචනයෙන් S අකුර ඉවත් කළ විට EVEN ලැබේ.'),owText('The answer is SEVEN: remove its first letter S to make EVEN.','පිළිතුර SEVEN. මුල් S අකුර ඉවත් කළ විට EVEN ලැබේ.'))}
 
 // WORLD QUIZ: five randomly selected questions per round.
 const worldQuestions = [
@@ -430,7 +350,7 @@ function dailyAnswer(btn, ok){
   if(box.dataset.done)return;
   box.dataset.done='1';
   const buttons=[...box.querySelectorAll('button')];
-  const correctButton=buttons[3];
+  const correctButton=buttons.find(b=>b.dataset.correct==="yes")||buttons[0];
   buttons.forEach(b=>{b.disabled=true});
   if(correctButton){
     correctButton.classList.add('correct');
@@ -586,6 +506,30 @@ const OW_SI={
 "Could not load reports. Database admin policies need checking.":"Reports ලබාගත නොහැකියි. Database Admin අවසර පරීක්ෂා කළ යුතුයි.",
 "Remove this idea":"මෙම අදහස ඉවත් කරන්න","Idea removed.":"අදහස ඉවත් කළා.","Could not remove this idea. Check the admin delete policy.":"අදහස ඉවත් කළ නොහැකියි. Admin Delete අවසර පරීක්ෂා කරන්න.",
 
+
+"Small Steps Build Big Changes":"කුඩා පියවර විශාල වෙනස්කම් ඇති කරයි",
+"“You can make a difference one small step at a time.”":"“එක් කුඩා පියවරකින් වුවත් ඔබට වෙනසක් කළ හැකියි.”",
+"A kind word, a little effort or a few minutes spent learning can brighten a day. You do not need to do everything at once. Choose one positive step and let it grow.":"කරුණාවන්ත වචනයක්, කුඩා උත්සාහයක් හෝ ඉගෙනීමට වැය කරන මිනිත්තු කිහිපයක් දවසක් ලස්සන කළ හැකියි. සියල්ල එකවර කිරීමට අවශ්‍ය නැහැ. එක් හොඳ පියවරක් තෝරා එය වර්ධනය වීමට ඉඩ දෙන්න.",
+"Bees Share Directions Through Dance":"මී මැස්සන් නර්තනයෙන් දිශාවන් පවසයි",
+"Honeybees use a special movement called the waggle dance to share information about the direction and distance of food with other bees in their hive. It is a remarkable example of teamwork in nature.":"මී මැස්සන් තම වදයේ සිටින අනෙක් මී මැස්සන්ට ආහාර ඇති දිශාව සහ දුර පවසන්න 'වැගල් නර්තනය' නම් විශේෂ චලනයක් භාවිත කරනවා. මෙය සොබාදහමේ කණ්ඩායම් සහයෝගීතාවයට අපූරු උදාහරණයක්.",
+"How can a honeybee tell other bees where it found food?":"මී මැස්සෙක් ආහාර හමු වූ තැන අනෙක් මී මැස්සන්ට දැනුම් දෙන්නේ කෙසේද?",
+"A) By doing a waggle dance":"A) වැගල් නර්තනයක් කිරීම","B) By changing its colour":"B) තම වර්ණය වෙනස් කිරීම","C) By making a loud call":"C) ශබ්දයෙන් කෑගැසීම","D) By drawing a map":"D) සිතියමක් ඇඳීම",
+"Correction: the correct answer is A) By doing a waggle dance. This movement helps communicate information about food locations.":"නිවැරදි පිළිතුර A) වැගල් නර්තනයක් කිරීමයි. මෙම චලනය ආහාර ඇති ස්ථාන පිළිබඳ තොරතුරු බෙදාගැනීමට උපකාරී වෙනවා.",
+"PATTERN DETECTIVE":"රටා හඳුනාගැනීම","What Comes Next?":"ඊළඟට එන්නේ කුමක්ද?","Find the number that completes the pattern.":"රටාව සම්පූර්ණ කරන අංකය සොයන්න.",
+"COUNTRY MATCH":"රට ගළපන්න","Match the Country":"රට හඳුනාගන්න","What is the capital city of Brazil?":"බ්‍රසීලයේ අගනුවර කුමක්ද?",
+"Rio de Janeiro":"රියෝ ද ජැනයිරෝ","Brasília":"බ්‍රසීලියා","São Paulo":"සාඕ පවුලෝ","Salvador":"සැල්වදෝර්",
+"WORD SCRAMBLE":"අකුරු සකස් කරන්න","Unscramble the Word":"අකුරු නිවැරදිව සකස් කරන්න","Rearrange these letters to find something we all share:":"අප සියලුදෙනා බෙදාගන්නා දෙයක් සොයාගැනීමට මෙම අකුරු සකස් කරන්න:",
+"LOGIC CHALLENGE":"තර්ක අභියෝගය","A Clever Number Riddle":"දක්ෂ සංඛ්‍යා ප්‍රහේලිකාව","I am an odd number. Remove one letter and I become even. What number am I?":"මම ඔත්තේ සංඛ්‍යාවක්. මගේ නමේ එක් අකුරක් ඉවත් කළ විට ඉරට්ටේ සංඛ්‍යාවක් වෙනවා. මම කුමන සංඛ්‍යාවද?",
+"Nine":"නවය","Seven":"හත","Five":"පහ","Three":"තුන",
+"Correct! The gaps grow by 2 each time. The next gap is +11.":"නිවැරදියි! වෙනස්කම් 2 බැගින් වැඩිවේ. ඊළඟ වෙනස +11යි.",
+"Not quite. The gaps are +3, +5, +7, +9, then +11. The answer is 38.":"තවම හරි නැහැ. වෙනස්කම් +3, +5, +7, +9 සහ +11යි. පිළිතුර 38යි.",
+"Correct! Brasília is the capital of Brazil.":"නිවැරදියි! බ්‍රසීලයේ අගනුවර බ්‍රසීලියායි.",
+"The answer is Brasília, the capital of Brazil.":"පිළිතුර බ්‍රසීලියායි. එය බ්‍රසීලයේ අගනුවරයි.",
+"Correct! PLANET is the word.":"නිවැරදියි! නිවැරදි වචනය PLANET.",
+"The letters make the word PLANET.":"මෙම අකුරුවලින් සෑදෙන්නේ PLANET යන වචනයයි.",
+"Correct! Remove the letter S from SEVEN and it becomes EVEN.":"නිවැරදියි! SEVEN යන වචනයෙන් S අකුර ඉවත් කළ විට EVEN ලැබේ.",
+"The answer is SEVEN: remove its first letter S to make EVEN.":"පිළිතුර SEVEN. මුල් S අකුර ඉවත් කළ විට EVEN ලැබේ."
+
 "13 DECEMBER 2026 · DAILY EDITION":"2026 දෙසැම්බර් 13 · දෛනික සංස්කරණය",
 "A Little Progress Matters":"කුඩා දියුණුවත් වැදගත්",
 "“You do not need to have everything figured out today.”":"“අද හැම දෙයක්ම සම්පූර්ණයෙන් විසඳාගන්න අවශ්‍ය නැහැ.”",
@@ -623,8 +567,6 @@ async function loadAdminReports(){const root=document.getElementById('adminRepor
 async function adminDeleteIdea(id){if(!confirm('Remove this community idea? Its linked reports will also be removed.'))return;const {error}=await owSupabase.from('community_ideas').delete().eq('id',id);if(error){adminNotice('Could not remove this idea. Check the admin delete policy.');return}adminNotice('Idea removed.');await loadAdminReports();await loadIdeas()}
 
 initLanguage();
-startWordPath();
-startMemory();
 initCommunity();
 </script>
 </body>
