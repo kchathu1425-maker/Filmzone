@@ -397,23 +397,6 @@ function renderDistricts(){
  const rows=districts.filter(d=>d.join(" ").toLowerCase().includes(q));
  $("districtGrid").innerHTML=rows.map(d=>{const photo=districtPhotos[districts.indexOf(d)],high=districtHighlights[d[0]]||["Local attractions","ප්‍රදේශීය ස්ථාන"];return '<article class="district-card"><div class="district-photo"><img src="'+photo+'" alt="'+d[0]+' district scenery" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg,#17495a,#34776e)\'"></div><div class="district-info"><h3>'+ (lang==="si"?d[1]:d[0]) +'</h3><p>'+ (lang==="si"?d[3]:d[2]) +'</p><p class="district-highlights"><strong>'+tr("Places to explore:","සොයා බලන්න:")+'</strong> '+(lang==="si"?high[1]:high[0])+'</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+", Sri Lanka")+'">'+tr("Explore district ↗","දිස්ත්‍රික්කය බලන්න ↗")+'</a></div></article>'}).join("")||'<p class="empty">'+tr("No matching district found.","ගැළපෙන දිස්ත්‍රික්කයක් හමු නොවීය.")+'</p>';
 }
-function readIdeas(){try{return JSON.parse(localStorage.getItem("lankatrip_ideas")||"[]")}catch(e){return []}}
-function renderIdeas(){
- const items=readIdeas();
- $("ideaList").innerHTML=items.length?items.map((x,i)=>'<div class="community-item"><strong>'+escapeText(x.title)+'</strong><small>'+escapeText(x.type)+' · '+escapeText(x.status)+'</small><p>'+escapeText(x.text)+'</p><button class="guide-btn" type="button" data-remove-idea="'+i+'">'+tr("Remove","ඉවත් කරන්න")+'</button></div>').join(""):'<p class="muted">'+tr("No local suggestions yet.","තවම යෝජනා නැහැ.")+'</p>';
-}
-function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("districtSearch").addEventListener("input",renderDistricts);
-$("ideaForm").addEventListener("submit",e=>{
- e.preventDefault();
- const type=$("ideaType").value,title=$("ideaTitle").value.trim(),details=$("ideaText").value.trim();
- if(!title||!details){toast(tr("Please complete all fields.","සියලු තොරතුරු පුරවන්න."));return;}
- const issueTitle="[Travel idea] "+title;
- const issueBody="**Suggestion type:** "+type+"\n\n**Suggestion:**\n"+details+"\n\n---\nSubmitted through LankaTrip. Please review before publishing any content.";
- const url="https://github.com/kchathu1425-maker/Filmzone/issues/new?labels=enhancement&title="+encodeURIComponent(issueTitle)+"&body="+encodeURIComponent(issueBody);
- window.open(url,"_blank","noopener,noreferrer");
- toast(tr("GitHub opened. Sign in and press Submit new issue to send it.","GitHub විවෘත කළා. යෝජනාව යැවීමට sign in වී Submit new issue ඔබන්න."));
-});
 document.querySelectorAll("[data-check]").forEach(el=>{
  const key="lankatrip_check_"+el.dataset.check;
  el.checked=localStorage.getItem(key)==="1";
