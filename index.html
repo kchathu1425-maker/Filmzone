@@ -323,31 +323,31 @@ $("calculateBtn").addEventListener("click",calculate);$("saveBtn").addEventListe
 $("printBtn").addEventListener("click",()=>{if(!lastPlan)calculate();window.print()});
 
 const districtPhotos=[
-"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1588598198321-9735fd5c9b1b?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80",
-"https://images.unsplash.com/photo-1588258524675-c8b4f1b4e9b4?auto=format&fit=crop&w=900&q=80"
+ "assets/districts/colombo.jpg",
+ "assets/districts/gampaha.jpg",
+ "assets/districts/kalutara.jpg",
+ "assets/districts/kandy.jpg",
+ "assets/districts/matale.jpg",
+ "assets/districts/nuwara-eliya.jpg",
+ "assets/districts/galle.jpg",
+ "assets/districts/matara.jpg",
+ "assets/districts/hambantota.jpg",
+ "assets/districts/jaffna.jpg",
+ "assets/districts/kilinochchi.jpg",
+ "assets/districts/mannar.jpg",
+ "assets/districts/mullaitivu.jpg",
+ "assets/districts/vavuniya.jpg",
+ "assets/districts/batticaloa.jpg",
+ "assets/districts/ampara.jpg",
+ "assets/districts/trincomalee.jpg",
+ "assets/districts/kurunegala.jpg",
+ "assets/districts/puttalam.jpg",
+ "assets/districts/anuradhapura.jpg",
+ "assets/districts/polonnaruwa.jpg",
+ "assets/districts/badulla.jpg",
+ "assets/districts/monaragala.jpg",
+ "assets/districts/ratnapura.jpg",
+ "assets/districts/kegalle.jpg"
 ];
 const districts=[
 ["Colombo","කොළඹ","Western Province","බස්නාහිර පළාත"],["Gampaha","ගම්පහ","Western Province","බස්නාහිර පළාත"],["Kalutara","කළුතර","Western Province","බස්නාහිර පළාත"],
@@ -363,7 +363,7 @@ const districts=[
 function renderDistricts(){
  const q=($("districtSearch").value||"").trim().toLowerCase();
  const rows=districts.filter(d=>d.join(" ").toLowerCase().includes(q));
- $("districtGrid").innerHTML=rows.map(d=>{const photo=districtPhotos[districts.indexOf(d)];return '<article class="district-card"><div class="district-photo"><img src="'+photo+'" alt="'+d[0]+' district scenery" loading="eager" referrerpolicy="no-referrer" onerror="if(!this.dataset.proxyTried){this.dataset.proxyTried=\'1\';this.src=\'https://images.weserv.nl/?url=\'+encodeURIComponent(this.src)}else{this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg,#17495a,#34776e)\'}"></div><div class="district-info"><h3>'+ (lang==="si"?d[1]:d[0]) +'</h3><p>'+ (lang==="si"?d[3]:d[2]) +'</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+", Sri Lanka")+'">'+tr("Explore district ↗","දිස්ත්‍රික්කය බලන්න ↗")+'</a></div></article>'}).join("")||'<p class="empty">'+tr("No matching district found.","ගැළපෙන දිස්ත්‍රික්කයක් හමු නොවීය.")+'</p>';
+ $("districtGrid").innerHTML=rows.map(d=>{const photo=districtPhotos[districts.indexOf(d)];return '<article class="district-card"><div class="district-photo"><img src="'+photo+'" alt="'+d[0]+' district scenery" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg,#17495a,#34776e)\'"></div><div class="district-info"><h3>'+ (lang==="si"?d[1]:d[0]) +'</h3><p>'+ (lang==="si"?d[3]:d[2]) +'</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+", Sri Lanka")+'">'+tr("Explore district ↗","දිස්ත්‍රික්කය බලන්න ↗")+'</a></div></article>'}).join("")||'<p class="empty">'+tr("No matching district found.","ගැළපෙන දිස්ත්‍රික්කයක් හමු නොවීය.")+'</p>';
 }
 function readIdeas(){try{return JSON.parse(localStorage.getItem("lankatrip_ideas")||"[]")}catch(e){return []}}
 function renderIdeas(){
