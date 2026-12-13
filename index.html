@@ -617,11 +617,26 @@ function owInitEngagement(){owRenderStreak();owRenderAchievements();owRenderPoll
 
 
 // WORLD CONNECT 3D globe: Three.js scene, draggable on touch and desktop.
-let ow3d={renderer:null,scene:null,camera:null,globe:null,pin:null,frame:0,drag:false,lastX:0,lastY:0,ready:false,canvas:null};
+let ow3d={renderer:null,scene:null,camera:null,globe:null,clouds:null,pin:null,frame:0,drag:false,lastX:0,lastY:0,ready:false,canvas:null};
 function ow3dTexture(){
  const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
- const tex=loader.load('https://raw.githubusercontent.com/jeromeetienne/threex.planets/master/images/earthmap1k.jpg',undefined,undefined,()=>{const label=document.getElementById('ow3dPlace');if(label)label.textContent='Detailed Earth texture unavailable — using fallback map.'});
- tex.colorSpace=THREE.SRGBColorSpace;return tex;
+ const fallback=()=>{
+  const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');
+  const sea=x.createLinearGradient(0,0,0,1024);sea.addColorStop(0,'#061d3b');sea.addColorStop(.48,'#087f9b');sea.addColorStop(1,'#04152f');x.fillStyle=sea;x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#4f9b69';x.strokeStyle='#a6c98b';x.lineWidth=3;
+  const land=[[[250,170],[330,125],[430,145],[470,205],[425,260],[385,310],[350,390],[300,360],[275,290],[230,240]],[[430,405],[500,435],[535,540],[500,690],[455,790],[415,690],[395,560]],[[900,160],[1010,115],[1130,145],[1200,205],[1150,265],[1080,245],[1030,310],[960,265],[900,220]],[[1040,300],[1120,325],[1155,440],[1100,600],[1050,690],[1000,570],[990,430]],[[1250,160],[1430,125],[1600,170],[1700,250],[1630,320],[1500,300],[1430,370],[1320,300]],[[1450,520],[1550,500],[1630,570],[1590,680],[1500,700],[1430,620]]];
+  land.forEach(poly=>{x.beginPath();poly.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.fill();x.stroke()});
+  return new THREE.CanvasTexture(c);
+ };
+ const tex=new THREE.Texture();tex.colorSpace=THREE.SRGBColorSpace;
+ loader.load('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg',t=>{tex.image=t.image;tex.needsUpdate=true},undefined,()=>{const label=document.getElementById('ow3dPlace');if(label)label.textContent='Using the built-in Earth map · detailed texture could not load.';const f=fallback();tex.image=f.image;tex.needsUpdate=true});
+ return tex;
+}
+function ow3dCloudLayer(){
+ const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+ const map=loader.load('https://threejs.org/examples/textures/planets/earth_clouds_1024.png');
+ const clouds=new THREE.Mesh(new THREE.SphereGeometry(2.178,96,72),new THREE.MeshPhongMaterial({map,transparent:true,opacity:.48,depthWrite:false,shininess:8}));
+ clouds.name='ow3d-cloud-layer';ow3d.globe.add(clouds);ow3d.clouds=clouds;
 }
 function ow3dCountryBorders(){
  const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
@@ -641,8 +656,8 @@ function ow3dInit(){
   ow3d.canvas=canvas;ow3d.scene=new THREE.Scene();ow3d.camera=new THREE.PerspectiveCamera(38,1,.1,100);ow3d.camera.position.set(0,0,6.2);
   ow3d.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});ow3d.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));ow3d.renderer.setClearColor(0x000000,0);
   ow3d.scene.add(new THREE.AmbientLight(0x9bdcff,1.8));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-4,3,5);ow3d.scene.add(sun);
-  const globe=new THREE.Mesh(new THREE.SphereGeometry(2.15,96,72),new THREE.MeshPhongMaterial({map:ow3dTexture(),shininess:34,specular:0x42677b}));ow3d.globe=globe;ow3d.scene.add(globe);ow3dCountryBorders();
-  const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(2.22,64,48),new THREE.MeshBasicMaterial({color:0x42dfff,transparent:true,opacity:.10,side:THREE.BackSide}));ow3d.scene.add(atmosphere);
+  const globe=new THREE.Mesh(new THREE.SphereGeometry(2.15,160,120),new THREE.MeshPhongMaterial({map:ow3dTexture(),shininess:42,specular:0x587b98}));ow3d.globe=globe;ow3d.scene.add(globe);ow3dCountryBorders();ow3dCloudLayer();
+  const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(2.23,96,72),new THREE.MeshBasicMaterial({color:0x42bfff,transparent:true,opacity:.14,side:THREE.BackSide,blending:THREE.AdditiveBlending}));ow3d.scene.add(atmosphere);const outerGlow=new THREE.Mesh(new THREE.SphereGeometry(2.29,64,48),new THREE.MeshBasicMaterial({color:0x318bff,transparent:true,opacity:.045,side:THREE.BackSide,blending:THREE.AdditiveBlending}));ow3d.scene.add(outerGlow);
   const stars=new THREE.BufferGeometry(),positions=[];for(let i=0;i<500;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(4+Math.random()*9);positions.push(v.x,v.y,v.z)}stars.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));ow3d.scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0xb9eaff,size:.025,transparent:true,opacity:.7})));
   const pin=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.36,10),new THREE.MeshBasicMaterial({color:0xffd66e}));stem.position.y=.18;pin.add(stem);const dot=new THREE.Mesh(new THREE.SphereGeometry(.095,18,14),new THREE.MeshBasicMaterial({color:0xffe28a}));dot.position.y=.38;pin.add(dot);const halo=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),new THREE.MeshBasicMaterial({color:0xffbd55,transparent:true,opacity:.28}));halo.position.y=.38;pin.add(halo);pin.visible=false;ow3d.pin=pin;ow3d.globe.add(pin);
   const resize=()=>{const w=Math.max(260,canvas.clientWidth),h=Math.max(220,canvas.clientHeight);ow3d.renderer.setSize(w,h,false);ow3d.camera.aspect=w/h;ow3d.camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();
@@ -650,7 +665,7 @@ function ow3dInit(){
   canvas.addEventListener('pointerdown',e=>{ow3d.drag=true;ow3d.lastX=e.clientX;ow3d.lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(!ow3d.drag)return;ow3d.globe.rotation.y+=(e.clientX-ow3d.lastX)*.006;ow3d.globe.rotation.x+=(e.clientY-ow3d.lastY)*.006;ow3d.lastX=e.clientX;ow3d.lastY=e.clientY});
   const end=()=>ow3d.drag=false;canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
-  ow3d.ready=true;const animate=()=>{ow3d.frame=requestAnimationFrame(animate);if(!ow3d.drag)ow3d.globe.rotation.y+=.0015;if(ow3d.pin.visible)ow3d.pin.children[2].scale.setScalar(1+Math.sin(Date.now()*.005)*.18);ow3d.renderer.render(ow3d.scene,ow3d.camera)};animate();
+  ow3d.ready=true;const animate=()=>{ow3d.frame=requestAnimationFrame(animate);if(!ow3d.drag)ow3d.globe.rotation.y+=.0015;if(ow3d.clouds)ow3d.clouds.rotation.y+=.00022;if(ow3d.pin.visible)ow3d.pin.children[2].scale.setScalar(1+Math.sin(Date.now()*.005)*.18);ow3d.renderer.render(ow3d.scene,ow3d.camera)};animate();
  }catch(e){document.getElementById('ow3dPlace').textContent='3D view is unavailable on this browser.'}
 }
 function ow3dShowDestination(q){
