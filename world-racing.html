@@ -12,7 +12,7 @@
 <body>
 <header><b>🌍 ONE WORLD</b><a href="./">← Back to ONE WORLD</a></header>
 <main>
-<div class="intro"><div><span class="tag">WORLD RACING · FIRST 3D BUILD</span><h1>🏎️ Sri Lanka Mountain Drive</h1><p>A first playable 3D driving slice. Explore a mountain road, steer your car, accelerate and brake. This build focuses on getting the driving scene running smoothly before expanding the world.</p></div></div>
+<div class="intro"><div><span class="tag">WORLD RACING · FIRST 3D BUILD</span><h1>🏎️ Sri Lanka Mountain Drive</h1><p>A performance-balanced 3D driving prototype with a textured, realistic-style sports car model. Explore the Sri Lankan hill-country scene while we continue upgrading the roads, terrain and driving physics.</p></div></div>
 <div class="layout">
 <div>
 <div class="stage"><canvas id="game" aria-label="3D racing game"></canvas><div class="hud"><span id="speed">0 km/h</span><span>🇱🇰 SRI LANKA · HILL COUNTRY</span><span id="weatherHud">☀️ CLEAR</span></div></div>
@@ -25,20 +25,21 @@
 <aside class="panel">
 <h2>🚘 Drive setup</h2>
 <label>Car paint <input id="paint" type="color" value="#d52d35"></label>
+<label>Graphics quality <select id="quality"><option value="balanced" selected>Balanced (recommended)</option><option value="performance">Performance</option><option value="quality">Higher detail</option></select></label>
 <label>Weather <select id="weather"><option value="clear">Clear day</option><option value="sunset">Golden sunset</option><option value="fog">Misty hills</option><option value="rain">Rain mood (visual)</option></select></label>
 <label>Driving view <select id="view"><option value="chase">Chase camera</option><option value="close">Close camera</option></select></label>
 <div class="actions"><button class="btn primary" id="apply">Apply settings</button><button class="btn" id="reset">Reset drive</button></div>
 <p class="status" id="status">Loading 3D world…</p>
-<p class="note">This is the first stage, not the finished full game. Detailed licensed/CC0 car assets, more countries, proper vehicle physics and online racing will be added in later stages after this scene is tested.</p>
+<p class="note">This is the first stage, not the finished full game. The player car now uses a detailed CC0 sports-car model. Advanced physics, animated wheels, full weather effects and additional countries are still planned.</p>
 </aside>
 </div>
-<div class="features"><div class="feature"><b>🌄 Hill-country setting</b><span>Layered mountain scenery, roadside trees, barriers and a winding-looking road corridor.</span></div><div class="feature"><b>🎮 Driving controls</b><span>Keyboard and touch controls with acceleration, braking and steering.</span></div><div class="feature"><b>⚙️ Built to expand</b><span>Next: detailed car model, physics, weather effects, garage and multiplayer.</span></div></div>
+<div class="features"><div class="feature"><b>🌄 Hill-country setting</b><span>Layered mountain scenery, roadside trees, barriers and a winding-looking road corridor.</span></div><div class="feature"><b>🎮 Driving controls</b><span>Keyboard and touch controls with acceleration, braking and steering.</span></div><div class="feature"><b>⚙️ Built to expand</b><span>Next: better terrain and road assets, wheel animation, handling physics and garage.</span></div></div>
 </main>
 <script>
 (()=>{
 const canvas=document.getElementById('game'),status=document.getElementById('status');
 if(!window.pc){status.textContent='3D engine could not load. Check internet and refresh.';return;}
-let app,car,bodyMat,world=[],speed=0,steer=0,heading=0,travel=0,last=0,weather='clear';
+let app,car,bodyMat,carModelEntity,fallbackCar,world=[],speed=0,steer=0,heading=0,travel=0,last=0,weather='clear';
 const input={left:false,right:false,gas:false,brake:false};
 const V=pc.Vec3;
 function material(color,metallic=0,roughness=.7){const m=new pc.StandardMaterial();m.diffuse=new pc.Color(color[0],color[1],color[2]);m.metalness=metallic;m.shininess=(1-roughness)*80;m.update();return m;}
@@ -51,19 +52,33 @@ function addMountain(x,z,sx,sy,sz){const e=new pc.Entity('Hill');e.addComponent(
 function addTree(x,z,s=1){const t=new pc.Entity('Tree');t.setLocalPosition(x,0,z);app.root.addChild(t);cylinder(t,'trunk',[0,.85,0],[.28,1.7,.28],mats.trunk);for(let i=0;i<3;i++){const c=new pc.Entity('Crown');c.addComponent('render',{type:'cone',material:mats.tree});c.setLocalPosition(0,1.55+i*.53,0);c.setLocalScale(1.45-i*.25,2-i*.2,1.45-i*.25);t.addChild(c)}t.setLocalScale(s,s,s);world.push(t);}
 function makeCar(){
  car=new pc.Entity('Player car');app.root.addChild(car);
+ fallbackCar=new pc.Entity('Fallback car');car.addChild(fallbackCar);
  bodyMat=material([.82,.035,.045],.65,.25);
- box(car,'Lower body',[0,.72,0],[2.05,.55,4.15],bodyMat);
- box(car,'Front bonnet',[0,1.02,-1.25],[1.94,.18,1.25],bodyMat);
- box(car,'Cabin',[0,1.28,.15],[1.55,.78,1.9],mats.glass);
- box(car,'Roof',[0,1.72,.18],[1.48,.13,1.45],bodyMat);
- box(car,'Front bumper',[0,.52,-2.08],[2.08,.2,.18],mats.rubber);
- box(car,'Rear bumper',[0,.52,2.08],[2.08,.2,.18],mats.rubber);
- box(car,'Front lights',[-.69,.85,-2.1],[.42,.18,.08],mats.lamp);box(car,'Front lights',[.69,.85,-2.1],[.42,.18,.08],mats.lamp);
- box(car,'Tail lights',[-.7,.85,2.1],[.4,.18,.08],mats.red);box(car,'Tail lights',[.7,.85,2.1],[.4,.18,.08],mats.red);
+ box(fallbackCar,'Lower body',[0,.72,0],[2.05,.55,4.15],bodyMat);
+ box(fallbackCar,'Front bonnet',[0,1.02,-1.25],[1.94,.18,1.25],bodyMat);
+ box(fallbackCar,'Cabin',[0,1.28,.15],[1.55,.78,1.9],mats.glass);
+ box(fallbackCar,'Roof',[0,1.72,.18],[1.48,.13,1.45],bodyMat);
+ box(fallbackCar,'Front bumper',[0,.52,-2.08],[2.08,.2,.18],mats.rubber);
+ box(fallbackCar,'Rear bumper',[0,.52,2.08],[2.08,.2,.18],mats.rubber);
+ box(fallbackCar,'Front lights',[-.69,.85,-2.1],[.42,.18,.08],mats.lamp);box(fallbackCar,'Front lights',[.69,.85,-2.1],[.42,.18,.08],mats.lamp);
+ box(fallbackCar,'Tail lights',[-.7,.85,2.1],[.4,.18,.08],mats.red);box(fallbackCar,'Tail lights',[.7,.85,2.1],[.4,.18,.08],mats.red);
  for(const x of [-1,1])for(const z of [-1.35,1.35]){
-  const w=cylinder(car,'Tyre',[x,.43,z],[.72,.28,.72],mats.rubber);w.setLocalEulerAngles(0,0,90);
-  const rim=cylinder(car,'Alloy wheel',[x*1.012,.43,z],[.4,.29,.4],mats.rim);rim.setLocalEulerAngles(0,0,90);
+  const w=cylinder(fallbackCar,'Tyre',[x,.43,z],[.72,.28,.72],mats.rubber);w.setLocalEulerAngles(0,0,90);
+  const rim=cylinder(fallbackCar,'Alloy wheel',[x*1.012,.43,z],[.4,.29,.4],mats.rim);rim.setLocalEulerAngles(0,0,90);
  }
+ // CC0 realistic-style GLB model; 1.9 MB source, scaled to a road car size.
+ const asset=new pc.Asset('ONE WORLD Red Sports Car','container',{url:'https://cdn.mint.gg/owned-artifacts/a48562173ee793d79703636cb0ccc623ae9b75bd3299837797fbad45f7dc694'});
+ asset.on('load',()=>{
+  try{
+   carModelEntity=asset.resource.instantiateRenderEntity();
+   carModelEntity.setLocalScale(2.37,2.37,2.37);
+   car.addChild(carModelEntity);
+   fallbackCar.enabled=false;
+   status.textContent='Realistic sports-car model loaded. Press ACCEL to drive.';
+  }catch(err){status.textContent='Sports-car model could not be prepared; using fallback car.';}
+ });
+ asset.on('error',()=>{status.textContent='3D car asset could not load; using fallback car. Check internet and refresh.';});
+ app.assets.add(asset);app.assets.load(asset);
 }
 function makeWorld(){
  const ground=new pc.Entity('Terrain');ground.addComponent('render',{type:'plane',material:mats.ground});ground.setLocalPosition(0,-.14,-90);ground.setLocalScale(500,1,500);app.root.addChild(ground);
@@ -79,6 +94,14 @@ function makeWorld(){
  for(let i=0;i<20;i++){const z=-245+Math.random()*240,side=i%2?1:-1;addMountain(side*(23+Math.random()*30),z,18+Math.random()*25,22+Math.random()*35,20+Math.random()*20);}
 }
 function setWeather(v){weather=v;const bg={clear:[.34,.62,.78],sunset:[.78,.39,.22],fog:[.56,.65,.66],rain:[.19,.29,.36]}[v];app.scene.ambientLight=new pc.Color(.55,.57,.58);app.scene.fog=v==='fog'?pc.FOG_LINEAR:pc.FOG_NONE;app.scene.fogColor=new pc.Color(...bg);app.scene.fogStart=35;app.scene.fogEnd=v==='fog'?115:260;app.scene.gammaCorrection=pc.GAMMA_SRGB;document.getElementById('weatherHud').textContent=({clear:'☀️ CLEAR',sunset:'🌇 SUNSET',fog:'🌫️ MIST',rain:'🌧️ RAIN MOOD'})[v];}
+function setQuality(v){
+ if(!app)return;
+ const device=app.graphicsDevice;
+ device.maxPixelRatio=v==='performance'?.75:(v==='quality'?1.25:1);
+ const sun=app.root.findByName('Sun');
+ if(sun&&sun.light){sun.light.castShadows=v==='quality';sun.light.shadowResolution=v==='quality'?1024:512;}
+ status.textContent=v==='performance'?'Performance mode enabled.':(v==='quality'?'Higher detail mode enabled.':'Balanced graphics mode enabled.');
+}
 function resize(){if(!app)return;app.resizeCanvas(canvas.clientWidth,canvas.clientHeight);}
 try{
  app=new pc.Application(canvas,{graphicsDeviceOptions:{antialias:true,alpha:false,preserveDrawingBuffer:false}});
@@ -86,7 +109,7 @@ try{
  const camera=new pc.Entity('Chase camera');camera.addComponent('camera',{clearColor:new pc.Color(.34,.62,.78),fov:62,farClip:600});app.root.addChild(camera);
  const sun=new pc.Entity('Sun');sun.addComponent('light',{type:'directional',color:new pc.Color(1,.94,.82),intensity:2,castShadows:true,shadowResolution:1024});sun.setEulerAngles(42,25,0);app.root.addChild(sun);
  const fill=new pc.Entity('Sky fill');fill.addComponent('light',{type:'directional',color:new pc.Color(.55,.68,1),intensity:.55});fill.setEulerAngles(150,-35,0);app.root.addChild(fill);
- makeWorld();makeCar();camera.setPosition(0,5.4,9.5);camera.lookAt(0,1,-3);app.start();resize();window.addEventListener('resize',resize);
+ makeWorld();makeCar();camera.setPosition(0,5.4,9.5);camera.lookAt(0,1,-3);app.start();setQuality('balanced');resize();window.addEventListener('resize',resize);
  app.on('update',dt=>{
   const step=Math.min(dt,.04);
   speed=input.gas?Math.min(46,speed+18*step):Math.max(0,speed-3.8*step);if(input.brake)speed=Math.max(0,speed-30*step);
@@ -104,7 +127,7 @@ function hold(id,key){const el=document.getElementById(id);el.addEventListener('
 hold('left','left');hold('right','right');hold('gas','gas');hold('brake','brake');
 let wheelX=null;const wheel=document.getElementById('wheel');wheel.addEventListener('pointerdown',e=>{wheelX=e.clientX;wheel.setPointerCapture(e.pointerId)});wheel.addEventListener('pointermove',e=>{if(wheelX!==null){const d=e.clientX-wheelX;input.left=d< -10;input.right=d>10}});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>wheel.addEventListener(ev,()=>{wheelX=null;input.left=input.right=false}));
 window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')input.left=true;if(e.key==='ArrowRight')input.right=true;if(e.key==='ArrowUp')input.gas=true;if(e.key==='ArrowDown')input.brake=true;});window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft')input.left=false;if(e.key==='ArrowRight')input.right=false;if(e.key==='ArrowUp')input.gas=false;if(e.key==='ArrowDown')input.brake=false;});
-document.getElementById('apply').onclick=()=>{if(bodyMat){bodyMat.diffuse=new pc.Color(document.getElementById('paint').value);bodyMat.update();}if(app)setWeather(document.getElementById('weather').value);status.textContent='Settings applied.'};
+document.getElementById('apply').onclick=()=>{const paint=document.getElementById('paint').value;if(bodyMat){bodyMat.diffuse=new pc.Color(paint);bodyMat.update();}if(carModelEntity){carModelEntity.findComponents('render').forEach(rc=>rc.meshInstances.forEach(mi=>{mi.material.diffuse=new pc.Color(paint);mi.material.update();}));}if(app){setWeather(document.getElementById('weather').value);setQuality(document.getElementById('quality').value);}status.textContent='Settings applied.'};
 document.getElementById('reset').onclick=()=>{speed=0;heading=0;steer=0;travel=0;if(car){car.setPosition(0,0,4);car.setEulerAngles(0,0,0)}status.textContent='Drive reset.'};
 })();
 </script>
