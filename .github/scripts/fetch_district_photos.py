@@ -32,7 +32,7 @@ def candidates(category):
     for page in pages:
         title = page.get("title", "")
         ext = os.path.splitext(title.lower())[1]
-        if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+        if ext not in (".jpg", ".jpeg"):
             continue
         info = (page.get("imageinfo") or [{}])[0]
         thumb = info.get("thumburl") or info.get("url")
@@ -63,8 +63,7 @@ for district in DISTRICTS:
         continue
     slug = re.sub(r"[^a-z0-9]+", "-", district.lower()).strip("-")
     ext = os.path.splitext(title.lower())[1]
-    if ext not in (".jpg", ".jpeg", ".png", ".webp"):
-        ext = ".jpg"
+    ext = ".jpg"
     with open(os.path.join(OUT, slug + ext), "wb") as f:
         f.write(content)
     def plain(key):
