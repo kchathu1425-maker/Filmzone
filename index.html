@@ -642,11 +642,11 @@ function ow3dCountryBorders(){
  const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
  fetch(url).then(r=>{if(!r.ok)throw new Error('map data');return r.json()}).then(data=>{
   const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');
-  x.strokeStyle='rgba(255,235,155,.88)';x.lineWidth=1.35;
-  const drawRing=ring=>{x.beginPath();ring.forEach((p,i)=>{const px=(p[0]+180)/360*c.width,py=(90-p[1])/180*c.height;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()};
+  x.strokeStyle='rgba(255,246,190,1)';x.lineWidth=3.1;x.lineJoin='round';x.lineCap='round';
+  const drawRing=ring=>{x.beginPath();let started=false,lastX=null;ring.forEach(p=>{const px=(p[0]+180)/360*c.width,py=(90-p[1])/180*c.height;if(lastX!==null&&Math.abs(px-lastX)>c.width*.5){x.stroke();x.beginPath();started=false}if(!started){x.moveTo(px,py);started=true}else x.lineTo(px,py);lastX=px});x.stroke()};
   data.features.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Polygon')g.coordinates.forEach(drawRing);else if(g.type==='MultiPolygon')g.coordinates.forEach(poly=>poly.forEach(drawRing))});
   const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
-  const layer=new THREE.Mesh(new THREE.SphereGeometry(2.158,96,64),new THREE.MeshBasicMaterial({map,transparent:true,opacity:.9,depthWrite:false}));ow3d.globe.add(layer);
+  const layer=new THREE.Mesh(new THREE.SphereGeometry(2.186,160,120),new THREE.MeshBasicMaterial({map,transparent:true,opacity:1,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));ow3d.globe.add(layer);
  }).catch(()=>{const label=document.getElementById('ow3dPlace');if(label)label.textContent='Earth view ready · country boundary layer could not load.'});
 }
 function ow3dInit(){
