@@ -17,12 +17,33 @@ header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blu
 .callout{background:#173f30;color:#fff;border-radius:26px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}.callout h2{margin:0;font-size:clamp(1.7rem,4vw,2.5rem)}.callout p{margin:8px 0 0;color:#d4e5d8}.faq{max-width:820px;margin:auto}.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:10px 0}.faq summary{font-weight:850;cursor:pointer}.faq details p{color:var(--muted);margin-bottom:0}footer{background:#10291f;color:#dce8dd;padding:42px 0 24px;margin-top:70px}.footer-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-grid p{color:#aebfb2;max-width:430px}.foot-bottom{border-top:1px solid #ffffff20;margin-top:28px;padding-top:18px;color:#aebfb2;font-size:.83rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#17251f;color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100}.toast.show{opacity:1;transform:translate(-50%,0)}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
 @media(max-width:850px){.navlinks{display:none;position:absolute;top:74px;left:0;right:0;background:#fff;padding:18px 25px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu{display:block}.nav-actions>.btn{display:none}.hero-grid{grid-template-columns:1fr}.hero-art{min-height:270px}.dest-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head p{margin-top:12px}}
 @media(max-width:580px){.wrap{width:min(100% - 28px,1160px)}.hero{padding:54px 0 42px}.hero h1{letter-spacing:-1.8px}.hero-art{min-height:230px}.sun{width:180px;height:180px}.mountain{bottom:15px;border-left-width:85px;border-right-width:85px;border-bottom-width:105px}.mountain.back{left:calc(50% - 110px);border-left-width:70px;border-right-width:70px;border-bottom-width:85px}.mountain.front{left:calc(50% - 10px)}.wave{width:230px;bottom:22px}.floating.one{top:12px}.floating.two{bottom:10px}.section{padding:52px 0}.dest-grid,.planner-grid,.feature-grid{grid-template-columns:1fr}.field-row{grid-template-columns:1fr 1fr}.panel{padding:18px}.callout{display:block;padding:25px}.callout .btn{margin-top:18px}.dest-photo{height:205px}}
-.guide-btn{border:1px solid var(--line);background:#f4f8f1;color:var(--green);border-radius:999px;padding:9px 13px;font-weight:800}.guide-backdrop{position:fixed;inset:0;background:#081b13b8;z-index:100;display:none;align-items:center;justify-content:center;padding:12px}.guide-backdrop.open{display:flex}.guide-modal{background:white;width:min(650px,100%);max-height:92vh;overflow:auto;border-radius:20px}.guide-head{position:sticky;top:0;background:white;padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.guide-head h2{margin:0}.guide-close{border:0;border-radius:50%;width:38px;height:38px;font-size:22px;color:var(--green)}.guide-content{padding:20px}.guide-content h3{color:var(--green);font-size:1rem;margin:17px 0 6px}.guide-content h3:first-child{margin-top:0}.guide-note{background:#f2f6ed;border-radius:12px;padding:13px;margin-top:15px;font-size:.9rem}.guide-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:15px}.guide-links a{color:var(--green);font-weight:800;text-decoration:underline}</style>
+.guide-btn{border:1px solid var(--line);background:#f4f8f1;color:var(--green);border-radius:999px;padding:9px 13px;font-weight:800}.guide-backdrop{position:fixed;inset:0;background:#081b13b8;z-index:100;display:none;align-items:center;justify-content:center;padding:12px}.guide-backdrop.open{display:flex}.guide-modal{background:white;width:min(650px,100%);max-height:92vh;overflow:auto;border-radius:20px}.guide-head{position:sticky;top:0;background:white;padding:15px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.guide-head h2{margin:0}.guide-close{border:0;border-radius:50%;width:38px;height:38px;font-size:22px;color:var(--green)}.guide-content{padding:20px}.guide-content h3{color:var(--green);font-size:1rem;margin:17px 0 6px}.guide-content h3:first-child{margin-top:0}.guide-note{background:#f2f6ed;border-radius:12px;padding:13px;margin-top:15px;font-size:.9rem}.guide-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:15px}.guide-links a{color:var(--green);font-weight:800;text-decoration:underline}
+/* LankaTrip expansion */
+.expanded-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.district-card,.tool-card,.community-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 25px #193c2509}
+.district-card h3,.tool-card h3{margin:0 0 5px;color:var(--green);font-size:1.02rem}
+.district-card p,.tool-card p{margin:0;color:var(--muted);font-size:.88rem}
+.district-card a,.tool-card a{display:inline-block;margin-top:12px;color:var(--green);font-weight:800;font-size:.88rem;text-decoration:underline}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool-card .feature-icon{margin-bottom:12px}
+.community-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.community-card h3{margin-top:0}
+.community-card input,.community-card select,.community-card textarea{width:100%;border:1px solid #dbe4d9;background:#fbfcfa;border-radius:12px;padding:12px;margin:5px 0 12px;color:var(--ink)}
+.community-list{display:grid;gap:10px;margin-top:14px}
+.community-item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}
+.community-item strong{display:block}
+.status-note{font-size:.82rem;color:var(--muted);background:#f2f6ed;border-radius:12px;padding:12px;margin-top:12px}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checklist label{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.checklist input{margin-top:5px;accent-color:var(--green)}
+@media(max-width:850px){.expanded-grid{grid-template-columns:repeat(3,1fr)}.tool-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.expanded-grid,.tool-grid,.community-layout,.checklist{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark">✦</span><span>Lanka<span>Trip</span></span></a>
-<nav class="navlinks" id="navlinks"><a href="#destinations" data-en="Destinations" data-si="ගමනාන්ත">Destinations</a><a href="#planner" data-en="Trip Planner" data-si="ගමන් සැලසුම">Trip Planner</a><a href="#how" data-en="How it works" data-si="භාවිතා කරන හැටි">How it works</a><a href="#faq" data-en="FAQ" data-si="ප්‍රශ්න">FAQ</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#destinations" data-en="Destinations" data-si="ගමනාන්ත">Destinations</a><a href="#districts" data-en="25 Districts" data-si="දිස්ත්‍රික්ක 25">25 Districts</a><a href="#travel-tools" data-en="Travel Tools" data-si="සංචාරක මෙවලම්">Travel Tools</a><a href="#community" data-en="Share an Idea" data-si="අදහසක් දෙන්න">Share an Idea</a><a href="#planner" data-en="Trip Planner" data-si="ගමන් සැලසුම">Trip Planner</a><a href="#how" data-en="How it works" data-si="භාවිතා කරන හැටි">How it works</a><a href="#faq" data-en="FAQ" data-si="ප්‍රශ්න">FAQ</a></nav>
 <div class="nav-actions"><button class="lang" id="langBtn" type="button">සිංහල</button><a class="btn small" href="#planner" data-en="Plan a trip" data-si="ගමන සැලසුම් කරන්න">Plan a trip</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
 </div></header>
 <main>
@@ -39,6 +60,37 @@ header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blu
 <div class="chips" id="filters"><button class="chip active" data-filter="All" data-en="All places" data-si="සියල්ල">All places</button><button class="chip" data-filter="Nature" data-en="Nature" data-si="සොබාදහම">Nature</button><button class="chip" data-filter="Beach" data-en="Beaches" data-si="වෙරළ">Beaches</button><button class="chip" data-filter="Culture" data-en="Culture" data-si="සංස්කෘතිය">Culture</button><button class="chip" data-filter="Adventure" data-en="Adventure" data-si="ත්‍රාසජනක">Adventure</button></div>
 <div class="dest-grid" id="destGrid"></div>
 </div></section>
+
+<section class="section" id="districts" style="background:#f0f5ed"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="EXPLORE THE ISLAND" data-si="දිවයින පුරා සොයා බලන්න">EXPLORE THE ISLAND</div><h2 data-en="All 25 districts of Sri Lanka" data-si="ශ්‍රී ලංකාවේ දිස්ත්‍රික්ක 25ම">All 25 districts of Sri Lanka</h2></div><p data-en="Choose a district to explore its location and discover nearby places. This directory is a starting point, not a complete list of attractions." data-si="දිස්ත්‍රික්කයක් තෝරා එහි පිහිටීම සහ අවට ස්ථාන සොයා බලන්න. මෙය ආරම්භක මඟපෙන්වීමක් පමණි; සියලුම සංචාරක ස්ථාන ලැයිස්තුවක් නොවේ.">Choose a district to explore its location and discover nearby places. This directory is a starting point, not a complete list of attractions.</p></div>
+<div class="searchbar"><span style="padding:8px 4px 8px 10px">⌕</span><input id="districtSearch" type="search" placeholder="Search a district..." aria-label="Search districts"></div>
+<div class="expanded-grid" id="districtGrid"></div>
+</div></section>
+<section class="section" id="travel-tools"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="TRAVEL WITH CONFIDENCE" data-si="විශ්වාසයෙන් සංචාරය කරන්න">TRAVEL WITH CONFIDENCE</div><h2 data-en="Useful travel tools" data-si="ප්‍රයෝජනවත් සංචාරක මෙවලම්">Useful travel tools</h2></div><p data-en="A practical set of planning helpers. Always confirm current conditions and official information before departure." data-si="ගමන සැලසුම් කිරීමට ප්‍රයෝජනවත් මෙවලම්. පිටත්වීමට පෙර වත්මන් තත්ත්වය සහ නිල තොරතුරු තහවුරු කරගන්න.">A practical set of planning helpers. Always confirm current conditions and official information before departure.</p></div>
+<div class="tool-grid">
+<article class="tool-card"><div class="feature-icon">🚆</div><h3 data-en="Plan your transport" data-si="ප්‍රවාහනය සැලසුම් කරන්න">Plan your transport</h3><p data-en="Check your route, stations and travel connections before setting off." data-si="ගමන ආරම්භ කිරීමට පෙර මාර්ගය, දුම්රිය ස්ථාන සහ සම්බන්ධතා පරීක්ෂා කරන්න.">Check your route, stations and travel connections before setting off.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" data-en="Open Google Maps ↗" data-si="Google Maps විවෘත කරන්න ↗">Open Google Maps ↗</a></article>
+<article class="tool-card"><div class="feature-icon">🛏️</div><h3 data-en="Find a place to stay" data-si="නවාතැන් සොයාගන්න">Find a place to stay</h3><p data-en="Compare accommodation options, recent reviews, location and cancellation rules directly with providers." data-si="නවාතැන් සපයන්නන් සමඟ මිල, නවතම අදහස්, ස්ථානය සහ අවලංගු කිරීමේ නීති සසඳන්න.">Compare accommodation options, recent reviews, location and cancellation rules directly with providers.</p><a href="https://www.google.com/maps/search/hotels+in+Sri+Lanka/" target="_blank" rel="noopener noreferrer" data-en="Search accommodation ↗" data-si="නවාතැන් සොයන්න ↗">Search accommodation ↗</a></article>
+<article class="tool-card"><div class="feature-icon">🌦️</div><h3 data-en="Check the weather" data-si="කාලගුණය බලන්න">Check the weather</h3><p data-en="Weather can change quickly, especially in the hills and near the sea. Check an up-to-date forecast." data-si="විශේෂයෙන් කඳුකරයේ සහ මුහුදුබඩ ප්‍රදේශවල කාලගුණය ඉක්මනින් වෙනස් විය හැකියි. නවතම අනාවැකිය බලන්න.">Weather can change quickly, especially in the hills and near the sea. Check an up-to-date forecast.</p><a href="https://www.meteo.gov.lk/" target="_blank" rel="noopener noreferrer" data-en="Department of Meteorology ↗" data-si="කාලගුණ විද්‍යා දෙපාර්තමේන්තුව ↗">Department of Meteorology ↗</a></article>
+<article class="tool-card"><div class="feature-icon">🏞️</div><h3 data-en="National parks & wildlife" data-si="ජාතික වනෝද්‍යාන සහ වනජීවී">National parks & wildlife</h3><p data-en="Check park notices, entry conditions and permit information before visiting." data-si="ගමනට පෙර උද්‍යාන නිවේදන, ප්‍රවේශ කොන්දේසි සහ අවසර තොරතුරු බලන්න.">Check park notices, entry conditions and permit information before visiting.</p><a href="https://www.dwc.gov.lk/" target="_blank" rel="noopener noreferrer" data-en="Wildlife Department ↗" data-si="වනජීවී දෙපාර්තමේන්තුව ↗">Wildlife Department ↗</a></article>
+<article class="tool-card"><div class="feature-icon">🏛️</div><h3 data-en="Heritage sites & tickets" data-si="ඓතිහාසික ස්ථාන සහ ටිකට්">Heritage sites & tickets</h3><p data-en="Confirm current ticket information and visitor guidance for cultural heritage sites." data-si="සංස්කෘතික උරුම ස්ථාන සඳහා වත්මන් ටිකට් සහ සංචාරක උපදෙස් තහවුරු කරගන්න.">Confirm current ticket information and visitor guidance for cultural heritage sites.</p><a href="https://ccf.gov.lk/vsl/tickets" target="_blank" rel="noopener noreferrer" data-en="Central Cultural Fund ↗" data-si="මධ්‍යම සංස්කෘතික අරමුදල ↗">Central Cultural Fund ↗</a></article>
+<article class="tool-card"><div class="feature-icon">🧳</div><h3 data-en="Before-you-go checklist" data-si="ගමනට පෙර පරීක්ෂා ලැයිස්තුව">Before-you-go checklist</h3><p data-en="Tick off the essentials. Your checklist is saved only in this browser." data-si="අත්‍යවශ්‍ය දේ සලකුණු කරන්න. ලැයිස්තුව මෙම browser එකේ පමණක් සුරැකේ.">Tick off the essentials. Your checklist is saved only in this browser.</p><a href="#checklist" data-en="Open checklist ↓" data-si="පරීක්ෂා ලැයිස්තුව ↓">Open checklist ↓</a></article>
+</div>
+<div class="panel" id="checklist" style="margin-top:22px"><h3 data-en="My travel checklist" data-si="මගේ සංචාරක පරීක්ෂා ලැයිස්තුව">My travel checklist</h3><div class="checklist" id="travelChecklist">
+<label><input type="checkbox" data-check="documents"><span data-en="Identity documents and required tickets" data-si="හැඳුනුම්පත් සහ අවශ්‍ය ටිකට්පත්">Identity documents and required tickets</span></label>
+<label><input type="checkbox" data-check="stay"><span data-en="Accommodation details confirmed" data-si="නවාතැන් විස්තර තහවුරු කර ඇත">Accommodation details confirmed</span></label>
+<label><input type="checkbox" data-check="weather"><span data-en="Weather and route checked" data-si="කාලගුණය සහ මාර්ගය පරීක්ෂා කර ඇත">Weather and route checked</span></label>
+<label><input type="checkbox" data-check="medicines"><span data-en="Personal essentials and prescribed items" data-si="පුද්ගලික අත්‍යවශ්‍ය දේ සහ නියමිත ද්‍රව්‍ය">Personal essentials and prescribed items</span></label>
+<label><input type="checkbox" data-check="contacts"><span data-en="Important contact details available" data-si="වැදගත් සම්බන්ධතා තොරතුරු සූදානම්">Important contact details available</span></label>
+<label><input type="checkbox" data-check="safety"><span data-en="Local rules and safety guidance reviewed" data-si="ප්‍රදේශීය නීති සහ ආරක්ෂක උපදෙස් කියවා ඇත">Local rules and safety guidance reviewed</span></label>
+</div><button class="btn light small" id="resetChecklist" type="button" style="margin-top:14px" data-en="Reset checklist" data-si="ලැයිස්තුව නැවත සකසන්න">Reset checklist</button></div>
+</div></section>
+<section class="section" id="community" style="background:#edf3e9"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="HELP US IMPROVE" data-si="අපට වැඩිදියුණු වීමට සහාය වන්න">HELP US IMPROVE</div><h2 data-en="Share a travel idea" data-si="සංචාරක අදහසක් බෙදාගන්න">Share a travel idea</h2></div><p data-en="Suggest a destination, correction or useful travel tip. Keep submissions general—do not include private contact details." data-si="ගමනාන්තයක්, නිවැරදි කිරීමක් හෝ ප්‍රයෝජනවත් උපදෙසක් යෝජනා කරන්න. පුද්ගලික සම්බන්ධතා තොරතුරු ඇතුළත් නොකරන්න.">Suggest a destination, correction or useful travel tip. Keep submissions general—do not include private contact details.</p></div>
+<div class="community-layout">
+<div class="community-card"><h3 data-en="Send a suggestion" data-si="යෝජනාවක් යොමු කරන්න">Send a suggestion</h3><form id="ideaForm"><label for="ideaType" data-en="Suggestion type" data-si="යෝජනාවේ වර්ගය">Suggestion type</label><select id="ideaType" required><option value="Destination">Destination / ගමනාන්තය</option><option value="Correction">Correction / නිවැරදි කිරීම</option><option value="Travel tip">Travel tip / සංචාරක උපදෙස</option><option value="Other">Other / වෙනත්</option></select><label for="ideaTitle" data-en="Short title" data-si="කෙටි මාතෘකාව">Short title</label><input id="ideaTitle" maxlength="70" required placeholder="e.g. A place to visit"><label for="ideaText" data-en="Your suggestion" data-si="ඔබේ යෝජනාව">Your suggestion</label><textarea id="ideaText" rows="4" maxlength="600" required placeholder="Share useful, respectful information..."></textarea><button class="btn" type="submit" data-en="Save suggestion" data-si="යෝජනාව සුරකින්න">Save suggestion</button></form><div class="status-note" data-en="Prototype limitation: suggestions are saved only in this browser on this device. They are not sent to LankaTrip or visible to other visitors." data-si="සීමාව: යෝජනා මෙම උපාංගයේ browser එකේ පමණක් සුරැකේ. ඒවා LankaTrip වෙත යැවෙන්නේවත් වෙනත් අමුත්තන්ට පෙනෙන්නේවත් නැහැ.">Prototype limitation: suggestions are saved only in this browser on this device. They are not sent to LankaTrip or visible to other visitors.</div></div>
+<div class="community-card"><h3 data-en="Suggestion review (this device)" data-si="යෝජනා සමාලෝචනය (මෙම උපාංගය)">Suggestion review (this device)</h3><p class="muted" data-en="Review and remove local test submissions. This is not a secure online admin system." data-si="මෙහි දේශීය පරීක්ෂණ යෝජනා සමාලෝචනය කර ඉවත් කළ හැකියි. මෙය ආරක්ෂිත online admin පද්ධතියක් නොවේ.">Review and remove local test submissions. This is not a secure online admin system.</p><div id="ideaList" class="community-list"><p class="muted">No suggestions yet.</p></div></div>
+</div></div></section>
 <section class="section" id="planner" style="background:#edf3e9"><div class="wrap">
 <div class="section-head"><div><div class="kicker" data-en="MAKE IT YOUR OWN" data-si="ඔබේ ගමන ඔබම සැලසුම් කරන්න">MAKE IT YOUR OWN</div><h2 data-en="Build your Sri Lanka trip" data-si="ඔබේ ශ්‍රී ලංකා ගමන සකස් කරගන්න">Build your Sri Lanka trip</h2></div><p data-en="Choose places, set your travel style and get a simple estimated budget with a day-by-day outline." data-si="ස්ථාන තෝරන්න, ඔබේ ගමන් රටාව සකසන්න. වියදම් ඇස්තමේන්තුවක් සහ දිනෙන් දින සැලැස්මක් ලබාගන්න.">Choose places, set your travel style and get a simple estimated budget with a day-by-day outline.</p></div>
 <div class="planner-grid">
@@ -181,7 +233,7 @@ function applyLanguage(){
  $("langBtn").textContent=lang==="en"?"සිංහල":"English";
  $("searchInput").placeholder=tr("Search destinations...","ගමනාන්ත සොයන්න...");
  document.querySelectorAll("#filters .chip").forEach(b=>{const key=b.dataset.filter;b.classList.toggle("active",key===activeFilter)});
- renderDestinations();updateSelected();if(lastPlan)calculate();
+ renderDestinations();updateSelected();if(lastPlan)calculate();renderDistricts();
 }
 $("langBtn").addEventListener("click",()=>{lang=lang==="en"?"si":"en";applyLanguage()});
 $("guideClose").addEventListener("click",closeGuide);$("guideBackdrop").addEventListener("click",e=>{if(e.target===$("guideBackdrop"))closeGuide()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeGuide()});
@@ -191,7 +243,51 @@ $("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-
 $("searchBtn").addEventListener("click",renderDestinations);$("searchInput").addEventListener("input",renderDestinations);
 $("calculateBtn").addEventListener("click",calculate);$("saveBtn").addEventListener("click",savePlan);$("loadBtn").addEventListener("click",loadPlan);$("clearBtn").addEventListener("click",clearTrip);$("routeBtn").addEventListener("click",openRouteMap);
 $("printBtn").addEventListener("click",()=>{if(!lastPlan)calculate();window.print()});
-$("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
+
+const districts=[
+["Colombo","කොළඹ","Western Province","බස්නාහිර පළාත"],["Gampaha","ගම්පහ","Western Province","බස්නාහිර පළාත"],["Kalutara","කළුතර","Western Province","බස්නාහිර පළාත"],
+["Kandy","මහනුවර","Central Province","මධ්‍යම පළාත"],["Matale","මාතලේ","Central Province","මධ්‍යම පළාත"],["Nuwara Eliya","නුවරඑළිය","Central Province","මධ්‍යම පළාත"],
+["Galle","ගාල්ල","Southern Province","දකුණු පළාත"],["Matara","මාතර","Southern Province","දකුණු පළාත"],["Hambantota","හම්බන්තොට","Southern Province","දකුණු පළාත"],
+["Jaffna","යාපනය","Northern Province","උතුරු පළාත"],["Kilinochchi","කිලිනොච්චිය","Northern Province","උතුරු පළාත"],["Mannar","මන්නාරම","Northern Province","උතුරු පළාත"],["Mullaitivu","මුලතිව්","Northern Province","උතුරු පළාත"],["Vavuniya","වවුනියාව","Northern Province","උතුරු පළාත"],
+["Batticaloa","මඩකලපුව","Eastern Province","නැගෙනහිර පළාත"],["Ampara","අම්පාර","Eastern Province","නැගෙනහිර පළාත"],["Trincomalee","ත්‍රිකුණාමලය","Eastern Province","නැගෙනහිර පළාත"],
+["Kurunegala","කුරුණෑගල","North Western Province","වයඹ පළාත"],["Puttalam","පුත්තලම","North Western Province","වයඹ පළාත"],
+["Anuradhapura","අනුරාධපුර","North Central Province","උතුරු මැද පළාත"],["Polonnaruwa","පොළොන්නරුව","North Central Province","උතුරු මැද පළාත"],
+["Badulla","බදුල්ල","Uva Province","ඌව පළාත"],["Monaragala","මොනරාගල","Uva Province","ඌව පළාත"],
+["Ratnapura","රත්නපුර","Sabaragamuwa Province","සබරගමුව පළාත"],["Kegalle","කෑගල්ල","Sabaragamuwa Province","සබරගමුව පළාත"]
+];
+function renderDistricts(){
+ const q=($("districtSearch").value||"").trim().toLowerCase();
+ const rows=districts.filter(d=>d.join(" ").toLowerCase().includes(q));
+ $("districtGrid").innerHTML=rows.map(d=>'<article class="district-card"><h3>'+ (lang==="si"?d[1]:d[0]) +'</h3><p>'+ (lang==="si"?d[3]:d[2]) +'</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+", Sri Lanka")+'">'+tr("Explore district ↗","දිස්ත්‍රික්කය බලන්න ↗")+'</a></article>').join("")||'<p class="empty">'+tr("No matching district found.","ගැළපෙන දිස්ත්‍රික්කයක් හමු නොවීය.")+'</p>';
+}
+function readIdeas(){try{return JSON.parse(localStorage.getItem("lankatrip_ideas")||"[]")}catch(e){return []}}
+function renderIdeas(){
+ const items=readIdeas();
+ $("ideaList").innerHTML=items.length?items.map((x,i)=>'<div class="community-item"><strong>'+escapeText(x.title)+'</strong><small>'+escapeText(x.type)+' · '+escapeText(x.status)+'</small><p>'+escapeText(x.text)+'</p><button class="guide-btn" type="button" data-remove-idea="'+i+'">'+tr("Remove","ඉවත් කරන්න")+'</button></div>').join(""):'<p class="muted">'+tr("No local suggestions yet.","තවම යෝජනා නැහැ.")+'</p>';
+}
+function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("districtSearch").addEventListener("input",renderDistricts);
+$("ideaForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const items=readIdeas();
+ items.unshift({type:$("ideaType").value,title:$("ideaTitle").value.trim(),text:$("ideaText").value.trim(),status:"Pending review"});
+ try{localStorage.setItem("lankatrip_ideas",JSON.stringify(items));$("ideaForm").reset();renderIdeas();toast(tr("Suggestion saved on this device.","යෝජනාව මෙම උපාංගයේ සුරැකුණා."));}
+ catch(err){toast(tr("Could not save this suggestion.","යෝජනාව සුරැකීමට නොහැකි වුණා."));}
+});
+$("ideaList").addEventListener("click",e=>{
+ const b=e.target.closest("[data-remove-idea]");if(!b)return;
+ const items=readIdeas();items.splice(Number(b.dataset.removeIdea),1);localStorage.setItem("lankatrip_ideas",JSON.stringify(items));renderIdeas();
+});
+document.querySelectorAll("[data-check]").forEach(el=>{
+ const key="lankatrip_check_"+el.dataset.check;
+ el.checked=localStorage.getItem(key)==="1";
+ el.addEventListener("change",()=>localStorage.setItem(key,el.checked?"1":"0"));
+});
+$("resetChecklist").addEventListener("click",()=>{
+ document.querySelectorAll("[data-check]").forEach(el=>{el.checked=false;localStorage.removeItem("lankatrip_check_"+el.dataset.check)});
+});
+renderDistricts();renderIdeas();
+\n$("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
 try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=JSON.parse(saved);selected=Array.isArray(p.selected)?p.selected:[];$("travellers").value=p.people||2;$("days").value=p.days||3;$("style").value=p.style||"standard";$("extra").value=p.extra||0;updateSelected();calculate()}}catch(e){}
 </script>
 </body>
