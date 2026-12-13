@@ -53,7 +53,7 @@ header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blu
 <div class="result-box"><div class="muted" data-en="Estimated total (LKR)" data-si="මුළු ඇස්තමේන්තුව (රු.)">Estimated total (LKR)</div><strong id="totalCost">Rs. 0</strong><p id="perPerson">Add destinations and calculate to see an estimate.</p></div>
 <div style="margin-top:18px"><h4 data-en="Estimated cost breakdown" data-si="වියදම් බෙදීම">Estimated cost breakdown</h4><div id="breakdown" class="muted" data-en="Your breakdown will appear here." data-si="වියදම් විස්තර මෙතැන පෙන්වයි.">Your breakdown will appear here.</div></div>
 <div style="margin-top:18px"><h4 data-en="Day-by-day outline" data-si="දිනෙන් දින සැලැස්ම">Day-by-day outline</h4><div class="day-list" id="itinerary"><p class="muted" data-en="Your itinerary will appear here after you calculate." data-si="ගණනය කළ පසු ඔබේ ගමන් සැලැස්ම මෙතැන පෙන්වයි.">Your itinerary will appear here after you calculate.</p></div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn small" id="saveBtn" data-en="Save my trip" data-si="ගමන සුරකින්න">Save my trip</button><button class="btn light small" id="printBtn" data-en="Print / PDF" data-si="Print / PDF">Print / PDF</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><button class="btn small" id="saveBtn" data-en="Save my trip" data-si="ගමන සුරකින්න">Save my trip</button><button class="btn light small" id="printBtn" data-en="Print / PDF" data-si="Print / PDF">Print / PDF</button><button class="btn light small" id="routeBtn" data-en="Open route map" data-si="මාර්ග සිතියම විවෘත කරන්න">Open route map</button><button class="btn light small" id="loadBtn" data-en="Load saved trip" data-si="සුරැකි ගමන ලබාගන්න">Load saved trip</button><button class="btn light small" id="clearBtn" data-en="Clear trip" data-si="ගමන හිස් කරන්න">Clear trip</button></div>
 <p class="muted" style="font-size:.78rem;margin-top:12px" data-en="Estimates are indicative only, not live prices or quotations. Actual costs vary by season, transport, accommodation and personal choices." data-si="මෙම අගයන් දළ ඇස්තමේන්තු පමණි. සජීවී මිල ගණන් හෝ නිල මිල කැඳවීම් නොවේ. සැබෑ වියදම් සමය, ප්‍රවාහනය, නවාතැන් සහ ඔබේ තේරීම් අනුව වෙනස් වේ.">Estimates are indicative only, not live prices or quotations. Actual costs vary by season, transport, accommodation and personal choices.</p>
 </div>
 </div>
@@ -114,6 +114,31 @@ function calculate(){
  lastPlan={people,days,style,selected:[...selected],extra,total,breakdown,itinerary,created:new Date().toISOString()};
 }
 function savePlan(){if(!lastPlan)calculate();try{localStorage.setItem("lankatrip_saved_plan",JSON.stringify(lastPlan));toast(tr("Trip saved in this browser.","ගමන මෙම browser එකේ සුරකින ලදී."))}catch(e){toast(tr("Could not save on this device.","මෙම උපාංගයේ සුරැකීමට නොහැකි විය."))}}
+function loadPlan(){
+ try{const raw=localStorage.getItem("lankatrip_saved_plan");if(!raw){toast(tr("No saved trip found on this browser.","මෙම browser එකේ සුරැකි ගමනක් නැහැ."));return}
+ const p=JSON.parse(raw);selected=Array.isArray(p.selected)?p.selected.filter(id=>destinations.some(d=>d.id===id)):[];
+ $("travellers").value=p.people||2;$("days").value=p.days||3;$("style").value=p.style||"standard";$("extra").value=p.extra||0;
+ updateSelected();calculate();toast(tr("Your saved trip has been loaded.","ඔබේ සුරැකි ගමන ලබාගත්තා."));
+ }catch(e){toast(tr("Saved trip could not be loaded.","සුරැකි ගමන ලබාගැනීමට නොහැකි විය."))}
+}
+function clearTrip(){
+ selected=[];$("travellers").value=2;$("days").value=3;$("style").value="standard";$("extra").value=0;
+ lastPlan=null;localStorage.removeItem("lankatrip_saved_plan");updateSelected();
+ $("totalCost").textContent="Rs. 0";$("perPerson").textContent=tr("Add destinations and calculate to see an estimate.","ගමනාන්ත තෝරා ගණනය කළ පසු වියදම පෙන්වයි.");
+ $("breakdown").textContent=tr("Your breakdown will appear here.","වියදම් විස්තර මෙතැන පෙන්වයි.");
+ $("itinerary").innerHTML='<p class="muted">'+tr("Your itinerary will appear here after you calculate.","ගණනය කළ පසු ගමන් සැලැස්ම මෙතැන පෙන්වයි.")+'</p>';
+ toast(tr("Trip planner cleared.","ගමන් සැලසුම හිස් කළා."));
+}
+function openRouteMap(){
+ if(!selected.length){toast(tr("Add at least one destination first.","මුලින්ම ගමනාන්තයක් හෝ කිහිපයක් එක් කරන්න."));return}
+ const places=selected.map(id=>destinations.find(d=>d.id===id)).filter(Boolean);
+ const origin=encodeURIComponent(places[0].name+", Sri Lanka");
+ const destination=encodeURIComponent(places[places.length-1].name+", Sri Lanka");
+ const waypoints=places.length>2?"&waypoints="+encodeURIComponent(places.slice(1,-1).map(d=>d.name+", Sri Lanka").join("|")):"";
+ const url="https://www.google.com/maps/dir/?api=1&origin="+origin+"&destination="+destination+"&travelmode=driving"+waypoints;
+ window.open(url,"_blank","noopener");
+}
+
 function applyLanguage(){
  document.documentElement.lang=lang;
  document.querySelectorAll("[data-en][data-si]").forEach(el=>{const v=el.getAttribute("data-"+lang);if(v!==null){if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.placeholder=v;else el.innerHTML=v}});
@@ -127,7 +152,7 @@ $("menuBtn").addEventListener("click",()=>$("navlinks").classList.toggle("open")
 $("navlinks").addEventListener("click",e=>{if(e.target.closest("a"))$("navlinks").classList.remove("open")});
 $("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-filter]");if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll("#filters .chip").forEach(x=>x.classList.toggle("active",x===b));renderDestinations()});
 $("searchBtn").addEventListener("click",renderDestinations);$("searchInput").addEventListener("input",renderDestinations);
-$("calculateBtn").addEventListener("click",calculate);$("saveBtn").addEventListener("click",savePlan);
+$("calculateBtn").addEventListener("click",calculate);$("saveBtn").addEventListener("click",savePlan);$("loadBtn").addEventListener("click",loadPlan);$("clearBtn").addEventListener("click",clearTrip);$("routeBtn").addEventListener("click",openRouteMap);
 $("printBtn").addEventListener("click",()=>{if(!lastPlan)calculate();window.print()});
 $("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
 try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=JSON.parse(saved);selected=Array.isArray(p.selected)?p.selected:[];$("travellers").value=p.people||2;$("days").value=p.days||3;$("style").value=p.style||"standard";$("extra").value=p.extra||0;updateSelected();calculate()}}catch(e){}
