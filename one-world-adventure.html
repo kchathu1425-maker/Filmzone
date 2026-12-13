@@ -249,6 +249,23 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 }
 @media(max-width:390px){.visual{height:295px}.visual-label{font-size:8px;padding:6px 7px}.adventure-games{padding:12px}}
 
+
+/* LIVING GLOBE MOTION — brighter orbital animation */
+.globe-live{transform-origin:310px 245px;animation:globeTurn 13s ease-in-out infinite alternate}
+.globe-longitude{transform-origin:310px 245px;animation:longitudeSpin 9s linear infinite}
+.globe-longitude.second{animation-duration:14s;animation-direction:reverse}
+.globe-sweep{animation:globeSweep 5.5s ease-in-out infinite alternate}
+.earthgrid{animation:orbitSpin 24s linear infinite!important;stroke:#7edbff!important;opacity:.58!important}
+@keyframes globeTurn{0%{transform:scaleX(.82)}100%{transform:scaleX(1.08)}}
+@keyframes longitudeSpin{0%{transform:scaleX(.28)}50%{transform:scaleX(1)}100%{transform:scaleX(.28)}}
+@keyframes globeSweep{0%{transform:translateY(-75px);opacity:.04}100%{transform:translateY(90px);opacity:.22}}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+.route{stroke:#7bdcff!important;stroke-width:2.4!important;opacity:.9!important;stroke-dasharray:5 11!important;animation:dash 8s linear infinite!important}
+.visual:after{content:"";position:absolute;width:9px;height:9px;left:50%;top:50%;border-radius:50%;background:#b9f4ff;box-shadow:0 0 14px 5px #39cfff;pointer-events:none;animation:orbitSpark 7s linear infinite}
+@keyframes orbitSpark{0%{transform:rotate(0deg) translateX(215px) rotate(0deg)}100%{transform:rotate(360deg) translateX(215px) rotate(-360deg)}}
+@media(max-width:700px){.visual:after{animation-duration:9s}}
+@media(prefers-reduced-motion:reduce){.globe-live,.globe-longitude,.globe-sweep,.earthgrid,.route,.visual:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -274,6 +291,12 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 <g class="earth"><circle cx="310" cy="245" r="145" fill="url(#ocean)" stroke="#8bf6db" stroke-width="2"/>
 <g clip-path="url(#clipEarth)" fill="none" stroke="#a8f7ee" opacity=".25"><ellipse cx="310" cy="245" rx="65" ry="145"/><ellipse cx="310" cy="245" rx="112" ry="145"/><path d="M160 195 Q310 225 460 195 M160 245 Q310 275 460 245 M160 295 Q310 325 460 295"/></g>
 <g clip-path="url(#clipEarth)" fill="url(#continent)"><path d="M205 145l42-27 39 13 12 30-25 21-8 34-37-8-28-30z"/><path d="M268 250l36 8 20 40-20 51-13 48-24-42-10-60z"/><path d="M330 142l51-23 44 28 32 35-26 26-40-12-22 28-43-26-20-31z"/><path d="M345 260l45-19 35 26-15 46-48 26-30-36z"/></g></g>
+<g class="globe-live" clip-path="url(#clipEarth)">
+  <ellipse class="globe-longitude" cx="310" cy="245" rx="48" ry="145" fill="none" stroke="#b5f3ff" stroke-width="2" opacity=".42"/>
+  <ellipse class="globe-longitude second" cx="310" cy="245" rx="105" ry="145" fill="none" stroke="#b5f3ff" stroke-width="1.4" opacity=".28"/>
+  <path class="globe-sweep" d="M165 170 Q310 125 455 170 L455 205 Q310 160 165 205Z" fill="#c4f5ff" opacity=".12"/>
+  <path d="M170 245 Q310 210 450 245" fill="none" stroke="#c4f5ff" stroke-width="2" opacity=".28"/>
+</g>
 <g class="earthgrid" fill="none" stroke="#9deee8" opacity=".55"><ellipse cx="310" cy="245" rx="245" ry="90" stroke-width="1.5"/><ellipse cx="310" cy="245" rx="225" ry="125" transform="rotate(55 310 245)" stroke-width="1.2"/></g>
 <g fill="none" stroke="#75e8c5" stroke-width="2" opacity=".65"><path class="route" d="M75 120 Q190 30 310 245 T540 125"/><path class="route" d="M85 390 Q220 460 310 245 T535 385"/></g>
 <g class="person" fill="#7af0c4"><circle cx="78" cy="120" r="16"/><path d="M52 144q26-18 52 0l9 61H43z"/><path d="M55 195l-9 47m51-47 10 47" stroke="#7af0c4" stroke-width="12" stroke-linecap="round"/></g>
