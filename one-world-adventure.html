@@ -201,6 +201,54 @@ footer{border-color:#244363}
 @media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center;padding-top:32px}.hero-copy>p{margin:auto}.buttons{justify-content:center}.visual{height:330px}.adventure-games{grid-column:auto;display:block;text-align:left}.adventure-game{margin-top:9px}.adventure-games-head{margin-bottom:10px}h1{font-size:48px}.visual-label{font-size:9px;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.adventure-game{transition:none}}
 
+
+/* GLOBAL ADVENTURE — refined Design 3 composition */
+.hero{
+  grid-template-columns:minmax(215px,.78fr) minmax(390px,1.35fr) minmax(245px,.82fr);
+  gap:22px;min-height:650px;padding:28px 0 42px;align-items:center
+}
+.hero-copy{max-width:340px}
+.kicker{font-size:10px;letter-spacing:1.8px;padding:8px 11px}
+h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margin:22px 0 18px}
+.hero-copy>p{font-size:15px;line-height:1.8}
+.buttons{gap:9px}.btn{padding:12px 14px;font-size:12px}
+.visual{height:560px;min-width:0;overflow:visible}
+.visual:before{width:440px;height:440px;background:radial-gradient(circle,#1677b52b 0%,#0b3c7030 42%,transparent 72%);filter:blur(38px)}
+.scene{width:112%;max-width:none;transform:scale(1.06);filter:drop-shadow(0 20px 35px #001a38)}
+.earth{filter:drop-shadow(0 0 22px #36b9ff55)}
+.earthgrid{stroke:#6ccfff;opacity:.36}
+.route{stroke:#67d5ff;opacity:.8}
+.visual-label{background:#07172ceF;border:1px solid #32618a;padding:8px 11px;font-size:10px;box-shadow:0 8px 24px #0006}
+.label-a{left:-1%;top:13%}.label-b{right:-1%;bottom:17%}.label-c{left:8%;bottom:7%}
+.adventure-games{width:100%;padding:17px;border-radius:18px;border:1px solid #315b83;background:linear-gradient(160deg,#102847f5,#08172bf5);box-shadow:0 22px 55px #0009,0 0 32px #1689d51a}
+.adventure-games-head{font-size:19px;margin-bottom:15px}
+.adventure-games-head>span{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:#153b60;font-size:20px}
+.adventure-games-head strong{font-size:18px;letter-spacing:.2px}
+.adventure-games-head>a{background:#164a78;color:#dff5ff}
+.adventure-game{min-height:68px;margin-top:10px;padding:11px 12px;border:1px solid #31506d;background:linear-gradient(105deg,#122d4a,#0d2139)!important;border-radius:12px}
+.adventure-game:hover{transform:translateY(-2px);border-color:#62dfff}
+.adventure-game .game-icon{width:34px;height:34px;display:grid;place-items:center;background:#173d61;border-radius:10px;font-size:19px}
+.adventure-game b{font-size:12px;letter-spacing:.2px}.adventure-game small{font-size:10px;color:#a9bfd7}
+.adventure-game i{background:#173d61;color:#9fe7ff}
+@media(max-width:1080px){
+ .hero{grid-template-columns:minmax(205px,.78fr) minmax(320px,1.2fr);gap:14px}
+ .adventure-games{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+ .adventure-games-head{grid-column:1/-1;margin:0 0 4px}
+ .adventure-game{margin:0;min-width:0}.adventure-game small{font-size:9px}
+}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;gap:5px;min-height:0;padding:35px 0 28px;text-align:center}
+ .hero-copy{max-width:100%;margin:auto}
+ .visual{height:340px;margin:0 auto;width:100%;max-width:520px}
+ .scene{width:108%;transform:scale(1)}
+ .adventure-games{display:block;grid-column:auto;text-align:left;padding:15px}
+ .adventure-game{margin-top:9px;min-height:64px}
+ .adventure-games-head{margin-bottom:10px}
+ .visual-label{font-size:9px}
+ h1{font-size:48px}
+}
+@media(max-width:390px){.visual{height:295px}.visual-label{font-size:8px;padding:6px 7px}.adventure-games{padding:12px}}
+
 </style>
 </head>
 <body>
