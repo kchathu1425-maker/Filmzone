@@ -491,7 +491,7 @@ async function loadIdeas(){
   renderIdeaList(data||[]);
   setDbStatus('Connected: ideas shared here can be seen by other ONE WORLD visitors.',true);
 }
-async function containsPrivateDetails(value){return /\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b/.test(value)||/(?:\+?\d[\d\s().-]{7,}\d)/.test(value)||/(?:https?:\/\/|www\.)\S+/i.test(value)}
+function containsPrivateDetails(value){return /\b[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}\b/.test(value)||/(?:\+?\d[\d\s().-]{7,}\d)/.test(value)||/(?:https?:\/\/|www\.)\S+/i.test(value)}
 async function shareIdea(){
   const input=document.getElementById('ideaInput'),idea=input.value.trim();
   const rawNickname=document.getElementById('ideaName').value.trim().replace(/[<>]/g,'').slice(0,24);
