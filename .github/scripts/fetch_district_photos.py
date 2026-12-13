@@ -13,6 +13,7 @@ DISTRICTS = [
     "Monaragala", "Ratnapura", "Kegalle"
 ]
 PREFERRED_FILES = {
+    "Colombo": "File:A view of Colombo's skyline from the Lotus Tower.jpg",
     "Jaffna": "File:Jaffna Fort Srilanka.jpg",
     "Batticaloa": "File:Batticaloa view.jpg",
     "Puttalam": "File:SL Puttalam asv2020-01 img4 Lagoon.jpg",
