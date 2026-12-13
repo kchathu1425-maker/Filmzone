@@ -984,7 +984,7 @@ ca:['ඔටාවා','ඉංග්‍රීසි සහ ප්‍රංශ ෆ
 ke:['නයිරෝබි','ස්වහීලි සහ ඉංග්‍රීසි නිල භාෂා වේ; තවත් භාෂා රැසක් කතා කරයි','කෙන්යානු ශිලිං (KES)','නැගෙනහිර අප්‍රිකාව','බොහෝ ප්‍රජාවන්ගේ භාෂා, අත්කම්, සංගීතය, කතාන්දර සහ ආහාර සම්ප්‍රදායන් මෙහි සංස්කෘතියට එක් වේ.','මාසායි මාරා සහ කෙන්යා කන්ද','උගාලි, න්‍යාමා චෝමා සහ සුකුමා විකී','සවානා තණබිම්, උස්බිම්, විල් සහ ඉන්දියානු සාගර වෙරළ','මහා රිෆ්ට් නිම්නය කෙන්යාව හරහා විහිදේ.'],
 it:['රෝමය','ඉතාලි','යුරෝ (EUR)','දකුණු යුරෝපය','ප්‍රාදේශීය සම්ප්‍රදායන්, ඓතිහාසික ගෘහ නිර්මාණය, නිර්මාණකරණය, සංගීතය සහ ආහාර වැදගත් වේ.','කොලෝසියම, වැනීසිය සහ ෆ්ලොරන්ස් පැරණි නගරය','පීසා, පැස්ටා සහ රිසොටෝ','ඇල්ප්ස් සහ ඇපෙනයින් කඳු, විල් සහ මධ්‍යධරණී වෙරළ','වතිකානු නගරය සහ සැන් මැරිනෝ යන ස්වාධීන රාජ්‍ය දෙක ඉතාලියෙන් වටවී ඇත.'],
 kr:['සෝල්','කොරියානු','දකුණු කොරියානු වොන් (KRW)','නැගෙනහිර ආසියාව','සාම්ප්‍රදායික උරුමය සමඟ නූතන සංගීතය, චිත්‍රපට, නිර්මාණකරණය සහ තාක්ෂණය ප්‍රසිද්ධයි.','ග්යොංබොක්ගුං මාලිගය සහ ජෙජු දූපත','කිම්චි, බිබිම්බාප් සහ ටොක්බොක්කි','කඳු, වනාන්තර, දූපත් සහ වෙරළබඩ තෙත්බිම්','කොරියානු ලේඛන ක්‍රමය වන හංගුල් 15 වන සියවසේ නිර්මාණය කරන ලදී.'],
-nz:['වෙලින්ටන්','ඉංග්‍රීසි, මඕරි සහ නවසීලන්ත සංඥා භාෂාව නිල භාෂා වේ','නවසීලන්ත ඩොලරය (NZD)','ඕෂනියාව','මඕරි උරුමය නවසීලන්ත සංස්කෘතියේ වැදගත් කොටසකි. ලොව පුරා සිට පැමිණි ප්‍රජාවන් ද එහි කොටසක් වේ.','මිල්ෆර්ඩ් සවුන්ඩ්, උළුරු නොව උළුරු නොවන; ඕක්ලන්ඩ් සහ රොටොරුවා','හැංගි සහ පව්ලෝවා','කඳු, විල්, වනාන්තර, ග්ලැසියර සහ වෙරළ තීර','නවසීලන්තයේ ස්වභාවික දර්ශන සහ ජෛව විවිධත්වය සුවිශේෂී වේ.']
+nz:['වෙලින්ටන්','ඉංග්‍රීසි, මඕරි සහ නවසීලන්ත සංඥා භාෂාව නිල භාෂා වේ','නවසීලන්ත ඩොලරය (NZD)','ඕෂනියාව','මඕරි උරුමය නවසීලන්ත සංස්කෘතියේ වැදගත් කොටසකි. ලොව පුරා සිට පැමිණි ප්‍රජාවන් ද එහි කොටසක් වේ.','මිල්ෆර්ඩ් සවුන්ඩ්, ආරෝකි / කුක් කන්ද සහ රොටොරුවා','හැංගි සහ පව්ලෝවා','කඳු, විල්, වනාන්තර, ග්ලැසියර සහ වෙරළ තීර','නවසීලන්තයේ ස්වභාවික දර්ශන සහ ජෛව විවිධත්වය සුවිශේෂී වේ.']
 };
 let owSelectedCountry='lk';
 function selectOWCountry(code){const c=OW_COUNTRIES[code];if(!c)return;owSelectedCountry=code;const si=owLanguage==='si';const labels=si?['අගනුවර','භාෂා','මුදල් ඒකකය','කලාපය','සංස්කෘතිය','ප්‍රසිද්ධ ස්ථාන','ආහාර','ස්වභාවික පරිසරය','විශේෂ කරුණ']:['Capital','Languages','Currency','Region','Culture','Famous places','Food','Nature','Fun fact'];const vals=si?(OW_COUNTRY_SI[code]||[c.capital,c.languages,c.currency,c.region,c.culture,c.landmark,c.food,c.nature,c.fact]):[c.capital,c.languages,c.currency,c.region,c.culture,c.landmark,c.food,c.nature,c.fact];const root=document.getElementById('owCountryDetail');if(!root)return;root.style.setProperty('--country-photo','url("'+c.photo+'")');root.innerHTML='<h4>'+c.flag+' '+(si?c.si:c.name)+'</h4><div class="country-facts">'+vals.map((v,i)=>'<div class="country-fact"><strong>'+labels[i]+'</strong>'+v+'</div>').join('')+'</div>'}
@@ -1160,6 +1160,8 @@ async function adminDeleteIdea(id){if(!confirm('Remove this community idea? Its 
 
 
 initLanguage();
+// Translate text added later by games, polls, country cards and community panels.
+if(window.MutationObserver){let owTranslateQueued=false;const owTranslationObserver=new MutationObserver(records=>{if(!records.some(record=>record.addedNodes&&record.addedNodes.length)||owTranslateQueued)return;owTranslateQueued=true;Promise.resolve().then(()=>{owTranslateQueued=false;translateDocument()})});owTranslationObserver.observe(document.body,{childList:true,subtree:true});}
 owInitEngagement();
 initCommunity();
 </script>
