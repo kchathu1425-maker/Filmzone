@@ -71,7 +71,8 @@ function makeCar(){
  asset.on('load',()=>{
   try{
    carModelEntity=asset.resource.instantiateRenderEntity();
-   carModelEntity.setLocalScale(2.37,2.37,2.37);\n   carModelEntity.setLocalEulerAngles(0,180,0);
+   carModelEntity.setLocalScale(2.37,2.37,2.37);
+   carModelEntity.setLocalEulerAngles(0,180,0);
    car.addChild(carModelEntity);
    fallbackCar.enabled=false;
    status.textContent='Real 3D sports-car model loaded successfully. Press ACCEL to drive.';
