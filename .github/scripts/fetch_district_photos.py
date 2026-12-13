@@ -13,10 +13,10 @@ DISTRICTS = [
     "Monaragala", "Ratnapura", "Kegalle"
 ]
 PREFERRED_FILES = {
-    "Mullaitivu": "File:Chalai beach Mullaitivu.jpg",
-    "Mannar": "File:Mannar Island Sri Lanka.jpg",
-    "Kurunegala": "File:Ethagala Kurunegala.jpg",
-    "Trincomalee": "File:Nilaveli Beach Sri Lanka.jpg",
+    "Mullaitivu": "File:Mullaitivu.jpg",
+    "Mannar": "File:Mannar Island - June 2019.jpg",
+    "Kurunegala": "File:Kurunegala Sri Lanka.JPG",
+    "Trincomalee": "File:Nillaveli Beach.JPG",
     "Colombo": "File:A view of Colombo's skyline from the Lotus Tower.jpg",
     "Jaffna": "File:Jaffna Fort Srilanka.jpg",
     "Batticaloa": "File:Batticaloa view.jpg",
