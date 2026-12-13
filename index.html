@@ -619,28 +619,34 @@ function owInitEngagement(){owRenderStreak();owRenderAchievements();owRenderPoll
 // WORLD CONNECT 3D globe: Three.js scene, draggable on touch and desktop.
 let ow3d={renderer:null,scene:null,camera:null,globe:null,pin:null,frame:0,drag:false,lastX:0,lastY:0,ready:false,canvas:null};
 function ow3dTexture(){
- const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
- const ocean=x.createLinearGradient(0,0,0,512);ocean.addColorStop(0,'#0d5570');ocean.addColorStop(.5,'#087c91');ocean.addColorStop(1,'#06334e');x.fillStyle=ocean;x.fillRect(0,0,1024,512);
- x.strokeStyle='rgba(155,240,232,.19)';x.lineWidth=1;
- for(let lon=0;lon<360;lon+=30){let xx=lon/360*1024;x.beginPath();x.moveTo(xx,0);x.lineTo(xx,512);x.stroke()}
- for(let lat=0;lat<=180;lat+=30){let yy=lat/180*512;x.beginPath();x.moveTo(0,yy);x.lineTo(1024,yy);x.stroke()}
- const land=[[[70,65],[120,45],[165,65],[185,100],[160,130],[150,170],[120,185],[105,155],[85,145],[65,110]],[[155,185],[180,205],[190,255],[175,310],[160,365],[140,330],[130,270]],[[300,70],[350,55],[390,75],[420,105],[465,110],[490,145],[455,165],[420,155],[400,190],[365,170],[340,145],[315,120]],[[420,185],[460,175],[500,205],[515,250],[485,285],[455,310],[430,280],[410,235]],[[510,70],[570,45],[625,60],[650,100],[625,130],[585,120],[550,145],[520,115]],[[570,210],[625,195],[680,215],[700,260],[665,295],[620,285],[590,250]],[[740,245],[790,225],[845,245],[865,285],[830,315],[780,305]],[[880,95],[930,80],[960,115],[940,150],[900,145]]];
- x.fillStyle='#65d6a4';x.strokeStyle='#b2f7c7';x.lineWidth=2;
- land.forEach(poly=>{x.beginPath();poly.forEach((p,i)=>{let xx=p[0]/1024*1024,yy=p[1]/512*512;i?x.lineTo(xx,yy):x.moveTo(xx,yy)});x.closePath();x.fill();x.stroke()});
- return new THREE.CanvasTexture(c);
+ const loader=new THREE.TextureLoader();loader.setCrossOrigin('anonymous');
+ const tex=loader.load('https://raw.githubusercontent.com/jeromeetienne/threex.planets/master/images/earthmap1k.jpg',undefined,undefined,()=>{const label=document.getElementById('ow3dPlace');if(label)label.textContent='Detailed Earth texture unavailable — using fallback map.'});
+ tex.colorSpace=THREE.SRGBColorSpace;return tex;
+}
+function ow3dCountryBorders(){
+ const url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson';
+ fetch(url).then(r=>{if(!r.ok)throw new Error('map data');return r.json()}).then(data=>{
+  const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');
+  x.strokeStyle='rgba(255,235,155,.88)';x.lineWidth=1.35;
+  const drawRing=ring=>{x.beginPath();ring.forEach((p,i)=>{const px=(p[0]+180)/360*c.width,py=(90-p[1])/180*c.height;i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()};
+  data.features.forEach(f=>{const g=f.geometry;if(!g)return;if(g.type==='Polygon')g.coordinates.forEach(drawRing);else if(g.type==='MultiPolygon')g.coordinates.forEach(poly=>poly.forEach(drawRing))});
+  const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;
+  const layer=new THREE.Mesh(new THREE.SphereGeometry(2.158,96,64),new THREE.MeshBasicMaterial({map,transparent:true,opacity:.9,depthWrite:false}));ow3d.globe.add(layer);
+ }).catch(()=>{const label=document.getElementById('ow3dPlace');if(label)label.textContent='Earth view ready · country boundary layer could not load.'});
 }
 function ow3dInit(){
  const canvas=document.getElementById('ow3dCanvas');if(!canvas||ow3d.ready)return;
  if(!window.THREE){document.getElementById('ow3dPlace').textContent='3D engine could not load. Refresh with internet access.';return}
  try{
-  ow3d.canvas=canvas;ow3d.scene=new THREE.Scene();ow3d.camera=new THREE.PerspectiveCamera(38,1,.1,100);ow3d.camera.position.set(0,0,7.4);
+  ow3d.canvas=canvas;ow3d.scene=new THREE.Scene();ow3d.camera=new THREE.PerspectiveCamera(38,1,.1,100);ow3d.camera.position.set(0,0,6.2);
   ow3d.renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});ow3d.renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));ow3d.renderer.setClearColor(0x000000,0);
   ow3d.scene.add(new THREE.AmbientLight(0x9bdcff,1.8));const sun=new THREE.DirectionalLight(0xffffff,2.4);sun.position.set(-4,3,5);ow3d.scene.add(sun);
-  const globe=new THREE.Mesh(new THREE.SphereGeometry(2.15,72,56),new THREE.MeshPhongMaterial({map:ow3dTexture(),shininess:22,specular:0x245b70}));ow3d.globe=globe;ow3d.scene.add(globe);
+  const globe=new THREE.Mesh(new THREE.SphereGeometry(2.15,96,72),new THREE.MeshPhongMaterial({map:ow3dTexture(),shininess:34,specular:0x42677b}));ow3d.globe=globe;ow3d.scene.add(globe);ow3dCountryBorders();
   const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(2.22,64,48),new THREE.MeshBasicMaterial({color:0x42dfff,transparent:true,opacity:.10,side:THREE.BackSide}));ow3d.scene.add(atmosphere);
   const stars=new THREE.BufferGeometry(),positions=[];for(let i=0;i<500;i++){const v=new THREE.Vector3().randomDirection().multiplyScalar(4+Math.random()*9);positions.push(v.x,v.y,v.z)}stars.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));ow3d.scene.add(new THREE.Points(stars,new THREE.PointsMaterial({color:0xb9eaff,size:.025,transparent:true,opacity:.7})));
   const pin=new THREE.Group();const stem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.36,10),new THREE.MeshBasicMaterial({color:0xffd66e}));stem.position.y=.18;pin.add(stem);const dot=new THREE.Mesh(new THREE.SphereGeometry(.095,18,14),new THREE.MeshBasicMaterial({color:0xffe28a}));dot.position.y=.38;pin.add(dot);const halo=new THREE.Mesh(new THREE.SphereGeometry(.16,18,14),new THREE.MeshBasicMaterial({color:0xffbd55,transparent:true,opacity:.28}));halo.position.y=.38;pin.add(halo);pin.visible=false;ow3d.pin=pin;ow3d.globe.add(pin);
   const resize=()=>{const w=Math.max(260,canvas.clientWidth),h=Math.max(220,canvas.clientHeight);ow3d.renderer.setSize(w,h,false);ow3d.camera.aspect=w/h;ow3d.camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();
+  canvas.addEventListener('wheel',e=>{e.preventDefault();ow3d.camera.position.z=Math.max(3.4,Math.min(9,ow3d.camera.position.z+e.deltaY*.004));},{passive:false});
   canvas.addEventListener('pointerdown',e=>{ow3d.drag=true;ow3d.lastX=e.clientX;ow3d.lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(!ow3d.drag)return;ow3d.globe.rotation.y+=(e.clientX-ow3d.lastX)*.006;ow3d.globe.rotation.x+=(e.clientY-ow3d.lastY)*.006;ow3d.lastX=e.clientX;ow3d.lastY=e.clientY});
   const end=()=>ow3d.drag=false;canvas.addEventListener('pointerup',end);canvas.addEventListener('pointercancel',end);
@@ -651,7 +657,7 @@ function ow3dShowDestination(q){
  ow3dInit();const label=document.getElementById('ow3dPlace');if(label)label.textContent=q.place||'Explore the world';
  if(!ow3d.ready||!q.lat||!q.lon)return;
  const lat=THREE.MathUtils.degToRad(q.lat),lon=THREE.MathUtils.degToRad(q.lon);
- const p=new THREE.Vector3(-2.17*Math.cos(lat)*Math.sin(lon),2.17*Math.sin(lat),2.17*Math.cos(lat)*Math.cos(lon));
+ const p=new THREE.Vector3(2.17*Math.cos(lat)*Math.sin(lon),2.17*Math.sin(lat),-2.17*Math.cos(lat)*Math.cos(lon));
  ow3d.pin.position.copy(p);ow3d.pin.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),p.clone().normalize());ow3d.pin.visible=true;
  const normal=p.clone().normalize(),target=new THREE.Vector3(0,0,1);const desired=new THREE.Quaternion().setFromUnitVectors(normal,target);ow3d.globe.quaternion.slerp(desired,.82);
 }
