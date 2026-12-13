@@ -61,8 +61,10 @@ def candidates(category):
             continue
         meta = info.get("extmetadata", {})
         valid.append((title, thumb, meta, info.get("descriptionurl", "")))
-    time.sleep(8)  # Respect Wikimedia Commons API request limits.\n    return valid
-\ncredits = ["LankaTrip district photo credits", "Photos are sourced from Wikimedia Commons. Please retain these credits and license links."]
+    time.sleep(8)  # Respect Wikimedia Commons API request limits.
+    return valid
+
+credits = ["LankaTrip district photo credits", "Photos are sourced from Wikimedia Commons. Please retain these credits and license links."]
 failed = []
 for district in DISTRICTS:
     choices = candidates(district + " District")
