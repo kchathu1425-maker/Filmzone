@@ -340,6 +340,53 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 .hero-copy .kicker{font-size:11px;letter-spacing:2.5px;font-weight:800}
 @media(max-width:560px){.hero-copy h1{font-size:51px;letter-spacing:-2.8px}.hero-copy h1 .mint{letter-spacing:-3px}.hero-copy h1 .outline{font-size:.52em;letter-spacing:1px}}
 
+
+/* ONE WORLD homepage concept — based on the selected second reference */
+body{background:#030817}
+body:before{background:radial-gradient(ellipse at 50% 18%,#123e8a66,transparent 48%),radial-gradient(ellipse at 8% 48%,#173b8a44,transparent 35%),radial-gradient(ellipse at 92% 60%,#35136c44,transparent 36%),#030817}
+header,.nav{background:rgba(2,8,24,.82);backdrop-filter:blur(16px);border-bottom:1px solid #2857a655}
+.hero{display:block;position:relative;min-height:650px;padding:34px 0 20px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 37%,#1478ff33,transparent 42%),linear-gradient(180deg,#02081700 45%,#030817 98%)}
+.hero>.hero-copy{position:relative;z-index:2;text-align:center;max-width:900px;margin:20px auto 0}
+.hero-copy .kicker{justify-content:center;color:#8ddcff}
+.hero-copy h1{font-family:Georgia,serif;font-size:clamp(58px,8vw,104px);line-height:.94;letter-spacing:-4px;margin:16px 0 8px;text-shadow:0 6px 28px #168aff88}
+.hero-copy h1 .mint{color:#e9f7ff;text-shadow:0 0 10px #65cfff,0 0 32px #168cff}
+.hero-copy h1 .outline{font-family:"Brush Script MT","Segoe Script",cursive;font-size:.48em;font-weight:600;letter-spacing:1px;color:#ffc95c;-webkit-text-stroke:0;text-shadow:0 3px 22px #ff9d2d88}
+.hero-copy>p{max-width:650px;margin:12px auto;color:#c7d9f3;font-size:16px}
+.hero-copy .buttons{justify-content:center}
+.hero-copy .micro{color:#a8caff;letter-spacing:3px;text-transform:uppercase;font-size:11px}
+.hero>.visual{position:relative;z-index:1;height:350px;max-width:950px;margin:-28px auto -10px;display:flex;align-items:center;justify-content:center}
+.hero .scene{width:min(100%,820px);height:390px;object-fit:contain;filter:drop-shadow(0 0 30px #167cff55)}
+.hero .visual-label{display:none}
+.adventure-games{position:relative;z-index:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;max-width:1100px;margin:0 auto;padding:0}
+.adventure-games-head{display:none}
+.adventure-game{min-height:104px;border:1px solid #287de8aa!important;border-radius:16px!important;background:linear-gradient(135deg,#071b3aee,#080d28ee)!important;box-shadow:0 0 20px #087bff22,inset 0 0 20px #0b60a522;padding:15px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px}
+.adventure-game .game-icon{font-size:28px}
+.adventure-game b{font-size:14px;color:#f4f8ff}
+.adventure-game small{color:#a8c6ee}
+.adventure-game i{display:none}
+.adventure-game:after{content:"";width:36px;height:2px;background:linear-gradient(90deg,#26cfff,#9e7bff);margin-top:5px}
+.design-about{display:grid;grid-template-columns:1fr 1.05fr 1fr;gap:18px;align-items:center;margin:32px 0 28px}
+.about-panel,.goal-panel{min-height:230px;padding:25px;border:1px solid #1c65bb99;border-radius:20px;background:linear-gradient(145deg,#071b3bea,#080d25ee);box-shadow:0 0 24px #126cff22}
+.about-kicker{font-size:10px;letter-spacing:2px;color:#71dfff;font-weight:800}
+.about-panel h2,.goal-panel h2{font-size:25px;line-height:1.15;margin:12px 0}
+.about-panel h2 span,.goal-panel h2 span{color:#62d8ff}
+.about-panel p,.goal-panel p{font-size:14px;color:#b7cbe6}
+.about-link{display:inline-block;margin-top:10px;color:#8fe7ff;font-weight:700}
+.about-orbit{min-height:230px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(circle,#0b4c9a66,transparent 65%)}
+.about-earth{font-size:125px;filter:drop-shadow(0 0 24px #16aaff);animation:aboutEarthFloat 5s ease-in-out infinite}
+.about-orbit:before,.about-orbit:after{content:"";position:absolute;width:250px;height:90px;border:1px solid #51cfff99;border-radius:50%;transform:rotate(-25deg);animation:aboutOrbit 16s linear infinite}
+.about-orbit:after{transform:rotate(55deg);border-color:#b18cff88}
+.orbit-dot{position:absolute;color:#c8f4ff;text-shadow:0 0 12px #5acfff;font-size:24px}
+.od1{top:22px;left:22%}.od2{right:17%;top:35px}.od3{bottom:35px;left:48%}
+.orbit-caption{position:absolute;bottom:12px;font-size:9px;letter-spacing:2px;color:#a5d7ff}
+.goal-motto{margin-top:20px;color:#ffc86b;font-family:Georgia,serif;font-style:italic;font-size:19px}
+#engagement{margin-top:30px}
+@keyframes aboutEarthFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes aboutOrbit{to{rotate:360deg}}
+@media(max-width:800px){.design-about{grid-template-columns:1fr}.about-orbit{min-height:190px;order:-1}.adventure-games{grid-template-columns:repeat(2,minmax(0,1fr))}.adventure-game:last-child{grid-column:1/-1}.hero{min-height:0}.hero>.visual{height:290px;margin:-10px auto 0}.hero .scene{height:320px}.hero-copy h1{font-size:clamp(54px,12vw,78px)}}
+@media(max-width:480px){.hero-copy>p{font-size:14px}.hero-copy .micro{letter-spacing:1px}.adventure-game{min-height:90px;padding:10px!important}.about-panel,.goal-panel{padding:20px}}
+
 </style>
 </head>
 <body>
@@ -402,6 +449,11 @@ h1{font-size:clamp(42px,4.2vw,61px);letter-spacing:-2.4px;line-height:1.04;margi
 <div class="wrap">
 <div class="stats"><div class="stat"><strong>01</strong><small>SHARED PLANET</small></div><div class="stat"><strong id="points">0</strong><small>YOUR POINTS</small></div><div class="stat"><strong id="ideaCount">0</strong><small>IDEAS ON THIS DEVICE</small></div></div>
 
+<section class="design-about" aria-label="About ONE WORLD">
+ <article class="about-panel"><span class="about-kicker">OUR PURPOSE</span><h2>About <span>ONE WORLD</span></h2><p>ONE WORLD is a global place to play, learn, share ideas and discover the many things that connect us. Small moments can help build a kinder, more curious world.</p><a class="about-link" href="#daily">Discover more ↗</a></article>
+ <div class="about-orbit" aria-hidden="true"><div class="about-earth">🌍</div><span class="orbit-dot od1">✦</span><span class="orbit-dot od2">✦</span><span class="orbit-dot od3">✦</span><span class="orbit-caption">ONE PLANET · ONE COMMUNITY</span></div>
+ <article class="goal-panel"><span class="about-kicker">OUR GOAL</span><h2>A better world, <span>together.</span></h2><p>A more united, kind and knowledgeable world—where everyone can contribute something positive.</p><div class="goal-motto">Unity · Peace · Hope</div></article>
+</section>
 <section id="engagement">
 <div class="section-top"><div><div class="eyebrow">COME BACK · GROW TOGETHER</div><h2>Your ONE WORLD Journey</h2></div><p>Small daily actions build a stronger global community.</p></div>
 <div class="engage-grid">
