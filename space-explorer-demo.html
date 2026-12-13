@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#030711">
+<title>ONE WORLD — Space Explorer Demo</title>
+<style>
+:root{color-scheme:dark;--cyan:#8cecff;--mint:#8affd1;--glass:#071321bb}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030711;color:#eaf8ff;font-family:Inter,system-ui,Arial,sans-serif}
+#space{position:fixed;inset:0}canvas{display:block;width:100%;height:100%}
+.hud{position:fixed;inset:0;pointer-events:none;padding:clamp(14px,3vw,30px);display:flex;flex-direction:column;justify-content:space-between}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.brand{font-size:12px;letter-spacing:.24em;font-weight:800;color:#dff8ff}.brand span{color:var(--mint)}.eyebrow{font-size:9px;letter-spacing:.22em;color:#80b7ca;margin-top:7px}
+.panel{background:linear-gradient(135deg,#0b1c2ac9,#07111db8);border:1px solid #8adff333;box-shadow:0 12px 40px #0005;backdrop-filter:blur(14px);border-radius:12px;padding:12px 15px}.status{font-size:9px;letter-spacing:.2em;color:#8bb9c9}.planet{font-size:14px;font-weight:700;margin-top:5px}.coords{font:10px ui-monospace,monospace;color:#a6c5d2;margin-top:5px}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border:1px solid #a7efff88;border-radius:50%;opacity:.7}.center:before,.center:after{content:"";position:absolute;background:#a7efff88}.center:before{width:36px;height:1px;left:-8px;top:10px}.center:after{height:36px;width:1px;top:-8px;left:10px}
+.bottom{display:flex;justify-content:space-between;align-items:end;gap:12px}.mission{max-width:360px}.mission h1{font-size:clamp(19px,3vw,30px);line-height:1.08;letter-spacing:-.04em;margin:7px 0}.mission p{font-size:11px;color:#a9c4d1;line-height:1.55;margin:0}.controls{font-size:9px;color:#8eb0bf;line-height:1.8;text-align:right}.key{display:inline-block;border:1px solid #82cddd55;border-radius:4px;padding:1px 5px;color:#e2faff;background:#0b1b2a;margin:0 1px}
+.buttons{display:flex;gap:8px;pointer-events:auto;margin-top:12px}.btn{border:1px solid #8cecff66;background:#0b2334d9;color:#dffaff;border-radius:7px;padding:9px 12px;font-size:10px;letter-spacing:.08em;cursor:pointer}.btn.primary{background:#a1f3e2;color:#04121b;border-color:#a1f3e2;font-weight:800}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#030711;z-index:5;transition:opacity .6s}.loadbox{text-align:center}.loadtitle{font-size:11px;letter-spacing:.25em}.bar{width:190px;height:2px;background:#1b3445;margin:15px auto;overflow:hidden}.bar i{display:block;height:100%;width:30%;background:#8cecff;animation:load 1.2s ease-in-out infinite}@keyframes load{to{transform:translateX(240px)}}
+#notice{position:fixed;left:50%;top:18%;transform:translateX(-50%);font-size:10px;color:#d5f5ff;background:#061522cc;border:1px solid #8cecff44;padding:8px 12px;border-radius:20px;opacity:0;transition:opacity .4s;pointer-events:none}
+.touch{display:none;position:fixed;bottom:20px;right:18px;pointer-events:auto;gap:7px}.touch button{width:43px;height:43px;border-radius:50%;background:#0b2238aa;border:1px solid #a4eaff77;color:white;font-size:17px}
+@media(max-width:650px){.controls{display:none}.bottom{align-items:end}.mission{max-width:75%}.panel{padding:9px 11px}.touch{display:grid;grid-template-columns:repeat(3,43px)}.touch button:nth-child(1){grid-column:2}.touch button:nth-child(2){grid-column:1;grid-row:2}.touch button:nth-child(3){grid-column:2;grid-row:2}.touch button:nth-child(4){grid-column:3;grid-row:2}.touch button:nth-child(5){grid-column:2;grid-row:3}}
+</style>
+</head>
+<body>
+<div id="space"></div>
+<div id="loading"><div class="loadbox"><div class="loadtitle">INITIALIZING DEEP SPACE</div><div class="bar"><i></i></div><div class="eyebrow">LOADING PLANETARY SYSTEM</div></div></div>
+<div id="notice">DRAG TO LOOK AROUND · W / S TO MOVE</div>
+<div class="hud">
+ <div class="top">
+  <div><div class="brand">ONE WORLD <span> / SPACE DIVISION</span></div><div class="eyebrow">EXPLORATION FLIGHT // DEMO 01</div></div>
+  <div class="panel"><div class="status">DESTINATION</div><div class="planet">NOVA · PLANET 01</div><div class="coords">SECTOR 08 · 24.6 LY</div></div>
+ </div>
+ <div class="center"></div>
+ <div class="bottom">
+  <div class="panel mission"><div class="status">MISSION // FIRST CONTACT</div><h1>A new world<br>awaits.</h1><p>Approach the blue planet. Explore the orbital view and experience the first Space Explorer visual demo.</p><div class="buttons"><button class="btn primary" id="start">START FLIGHT</button><button class="btn" id="reset">RESET VIEW</button></div></div>
+  <div class="controls"><div><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> FLIGHT</div><div><span class="key">DRAG</span> LOOK AROUND</div><div><span class="key">R</span> RESET CAMERA</div></div>
+ </div>
+</div>
+<div class="touch" aria-label="Mobile flight controls"><button data-key="w">↑</button><button data-key="a">←</button><button data-key="s">↓</button><button data-key="d">→</button><button data-key="shift">✦</button></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const root=document.querySelector('#space');
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x030711);
+scene.fog=new THREE.FogExp2(0x030711,.00065);
+const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,4000);
+camera.position.set(0,9,34);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+root.appendChild(renderer.domElement);
+scene.add(new THREE.AmbientLight(0x8299c5,.65));
+const sun=new THREE.DirectionalLight(0xffe6c8,3.3);sun.position.set(-35,24,28);scene.add(sun);
+const fill=new THREE.PointLight(0x438cff,45,260);fill.position.set(35,-12,-35);scene.add(fill);
+// Deep-space star field
+const starGeo=new THREE.BufferGeometry(),starPos=[],starColors=[];
+for(let i=0;i<6500;i++){const r=THREE.MathUtils.randFloat(300,1700),u=Math.random()*Math.PI*2,v=Math.acos(THREE.MathUtils.randFloatSpread(2));starPos.push(r*Math.sin(v)*Math.cos(u),r*Math.cos(v),r*Math.sin(v)*Math.sin(u));const c=new THREE.Color().setHSL(.53+Math.random()*.12,.25,.55+Math.random()*.4);starColors.push(c.r,c.g,c.b)}
+starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starPos,3));starGeo.setAttribute('color',new THREE.Float32BufferAttribute(starColors,3));
+const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({size:1.55,vertexColors:true,sizeAttenuation:false,transparent:true,opacity:.92}));scene.add(stars);
+// Subtle distant nebula clouds
+const nebula=new THREE.Mesh(new THREE.SphereGeometry(1250,32,24),new THREE.ShaderMaterial({side:THREE.BackSide,transparent:true,depthWrite:false,uniforms:{time:{value:0}},vertexShader:'varying vec3 vP; void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 vP; uniform float time; void main(){float n=sin(vP.x*.012+sin(vP.y*.009))*cos(vP.z*.011+time*.02);float a=smoothstep(.15,.9,n)*.12;vec3 c=mix(vec3(.04,.12,.3),vec3(.23,.08,.32),sin(vP.y*.006)*.5+.5);gl_FragColor=vec4(c,a);}' }));scene.add(nebula);
+// Planet: public-domain NASA/Three.js sample maps, if network access is available
+const loader=new THREE.TextureLoader();loader.crossOrigin='anonymous';
+const loadTex=(url)=>new Promise(resolve=>loader.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;resolve(t)},undefined,()=>resolve(null)));
+const [earthMap,normalMap,cloudMap]=await Promise.all([
+ loadTex('https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg'),
+ loadTex('https://threejs.org/examples/textures/planets/earth_normal_2048.jpg'),
+ loadTex('https://threejs.org/examples/textures/planets/earth_clouds_1024.png')
+]);
+const planetGroup=new THREE.Group();planetGroup.position.set(0,-4,-66);scene.add(planetGroup);
+const planetMat=new THREE.MeshStandardMaterial({color:earthMap?0xffffff:0x246a9c,map:earthMap||null,roughness:.94,metalness:.02});
+if(normalMap){planetMat.normalMap=normalMap;planetMat.normalScale.set(.65,.65)}
+const planet=new THREE.Mesh(new THREE.SphereGeometry(22,96,72),planetMat);planetGroup.add(planet);
+if(cloudMap){const clouds=new THREE.Mesh(new THREE.SphereGeometry(22.16,80,64),new THREE.MeshStandardMaterial({map:cloudMap,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}));planetGroup.add(clouds);planetGroup.userData.clouds=clouds}
+const atmosphere=new THREE.Mesh(new THREE.SphereGeometry(22.8,80,64),new THREE.ShaderMaterial({vertexShader:'varying vec3 vN; varying vec3 vV; void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vN=normalize(normalMatrix*normal);vV=normalize(-mv.xyz);gl_Position=projectionMatrix*mv;}',fragmentShader:'varying vec3 vN;varying vec3 vV;void main(){float f=pow(1.-max(dot(normalize(vN),normalize(vV)),0.),3.2);gl_FragColor=vec4(.16,.58,1.,f*.48);}',side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));planetGroup.add(atmosphere);
+// Polar orbital ring and a small moon
+const ring=new THREE.Mesh(new THREE.TorusGeometry(29,.045,8,240),new THREE.MeshBasicMaterial({color:0x7ecbff,transparent:true,opacity:.35}));ring.rotation.x=1.23;ring.rotation.y=.22;planetGroup.add(ring);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(3.1,48,40),new THREE.MeshStandardMaterial({color:0x8795a8,roughness:1}));moon.position.set(38,9,-4);planetGroup.add(moon);
+// Detailed custom spacecraft, with layered hull, swept wings, canopy and engine glow
+const ship=new THREE.Group();scene.add(ship);
+const hullMat=new THREE.MeshStandardMaterial({color:0xb9c9d5,metalness:.82,roughness:.28});
+const darkMat=new THREE.MeshStandardMaterial({color:0x182b3c,metalness:.75,roughness:.32});
+const accentMat=new THREE.MeshStandardMaterial({color:0x48cde8,metalness:.65,roughness:.25,emissive:0x073344});
+function part(g,m,x,y,z,sx=1,sy=1,sz=1,rz=0){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.z=rz;ship.add(o);return o}
+part(new THREE.CylinderGeometry(.52,.95,11,12,1),hullMat,0,0,0,1,1,1,Math.PI/2);
+part(new THREE.ConeGeometry(.72,4.2,12),hullMat,7.25,0,0,1,1,1,-Math.PI/2);
+part(new THREE.ConeGeometry(.95,2.4,12),darkMat,-6.4,0,0,1,1,1,Math.PI/2);
+const wingShape=new THREE.Shape();wingShape.moveTo(-4,-.45);wingShape.lineTo(2.6,-.6);wingShape.lineTo(7.2,-4.5);wingShape.lineTo(5.4,-4.9);wingShape.lineTo(-1.5,-2.1);wingShape.lineTo(-4,-.45);
+const wingGeo=new THREE.ExtrudeGeometry(wingShape,{depth:.22,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.12,bevelThickness:.1});
+const leftWing=new THREE.Mesh(wingGeo,hullMat);leftWing.position.set(-1,.35,0);ship.add(leftWing);
+const rightWing=new THREE.Mesh(wingGeo,hullMat);rightWing.position.set(-1,.35,0);rightWing.rotation.x=Math.PI;ship.add(rightWing);
+part(new THREE.SphereGeometry(1,24,16),new THREE.MeshPhysicalMaterial({color:0x173c59,metalness:.45,roughness:.12,clearcoat:1,clearcoatRoughness:.08}),1.1,.78,0,2.0,.5,.82);
+for(const z of [-1.35,1.35]){
+ part(new THREE.BoxGeometry(3.3,.42,.38),darkMat,-3.5,-.55,z,1,1,1,-.12);
+ part(new THREE.CylinderGeometry(.32,.48,1.5,16),darkMat,-5.1,-.2,z,1,1,1,Math.PI/2);
+ const glow=part(new THREE.CylinderGeometry(.24,.3,.16,20),new THREE.MeshBasicMaterial({color:0x5deaff}),-5.9,-.2,z,1,1,1,Math.PI/2);
+ const light=new THREE.PointLight(0x39cfff,4,14);light.position.copy(glow.position);ship.add(light);
+}
+for(let i=0;i<5;i++){const line=part(new THREE.BoxGeometry(1.7,.035,.055),accentMat,-.8,.56,(i-2)*.19);line.rotation.y=.05}
+ship.position.set(0,-1,13);ship.rotation.y=Math.PI;
+const shipLight=new THREE.PointLight(0x46bfff,2.5,25);shipLight.position.set(0,0,5);ship.add(shipLight);
+// Cockpit micro HUD markers
+const keys={};let started=false,drag=false,lastX=0,lastY=0,yaw=0,pitch=0,velocity=0;
+const notice=document.querySelector('#notice');setTimeout(()=>notice.style.opacity=1,1500);setTimeout(()=>notice.style.opacity=0,6500);
+function reset(){yaw=0;pitch=0;velocity=0;camera.position.set(0,9,34);camera.lookAt(0,0,-28);ship.position.set(0,-1,13)}
+document.querySelector('#reset').onclick=reset;
+document.querySelector('#start').onclick=()=>{started=true;document.querySelector('#start').textContent='FLIGHT ACTIVE';document.querySelector('#start').disabled=true;notice.textContent='FLIGHT ACTIVE · EXPLORE THE ORBIT';notice.style.opacity=1;setTimeout(()=>notice.style.opacity=0,2600)};
+addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;if(e.key.toLowerCase()==='r')reset()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)});
+renderer.domElement.addEventListener('pointerup',()=>drag=false);
+renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;yaw-= (e.clientX-lastX)*.003;pitch=THREE.MathUtils.clamp(pitch+(e.clientY-lastY)*.002,-.55,.55);lastX=e.clientX;lastY=e.clientY});
+document.querySelectorAll('[data-key]').forEach(b=>{const k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
+const clock=new THREE.Clock();
+function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta(),.04);
+ planet.rotation.y+=dt*.018;if(planetGroup.userData.clouds)planetGroup.userData.clouds.rotation.y-=dt*.009;moon.position.applyAxisAngle(new THREE.Vector3(0,1,0),dt*.035);
+ stars.rotation.y= t*.0007;nebula.material.uniforms.time.value=t;
+ const thrust=keys.w||keys.arrowup?1:keys.s||keys.arrowdown?-.5:0;velocity=THREE.MathUtils.damp(velocity,thrust?thrust:0,1.6,dt);
+ if(keys.a||keys.arrowleft)yaw+=dt*.8;if(keys.d||keys.arrowright)yaw-=dt*.8;
+ ship.rotation.y=THREE.MathUtils.damp(ship.rotation.y,Math.PI+yaw,.9,dt);ship.rotation.z=THREE.MathUtils.damp(ship.rotation.z,((keys.a||keys.arrowleft)?-.2:0)+((keys.d||keys.arrowright)?.2:0),2,dt);
+ ship.position.x=THREE.MathUtils.damp(ship.position.x,Math.sin(yaw)*2.6,1.5,dt);
+ ship.position.y=THREE.MathUtils.damp(ship.position.y,-1+Math.sin(t*1.5)*.22+pitch*3,1.4,dt);
+ if(started){planetGroup.position.z=THREE.MathUtils.damp(planetGroup.position.z,-66+velocity*7,1.1,dt)}
+ const target=new THREE.Vector3(ship.position.x*.35,ship.position.y+7,ship.position.z+22);camera.position.lerp(target,.018);camera.lookAt(0,-2,-45);
+ renderer.render(scene,camera)}
+animate();
+document.querySelector('#loading').style.opacity=0;setTimeout(()=>document.querySelector('#loading').remove(),700);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))});
+</script>
+</body></html>
