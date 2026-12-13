@@ -25,7 +25,7 @@ header{position:sticky;top:0;z-index:50;background:#ffffffed;backdrop-filter:blu
 .district-card{padding:0;overflow:hidden}
 .district-photo{height:132px;position:relative;overflow:hidden;background:linear-gradient(135deg,#17495a,#34776e)}
 .district-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.district-info{padding:15px 17px 17px}
+.district-info{padding:15px 17px 17px}.district-highlights{margin-top:9px!important;font-size:.82rem!important;line-height:1.45}.district-highlights strong{color:#e2f4ec}
 .district-card h3{margin:0 0 5px;color:#eaf5f6;font-size:1.02rem}
 .district-card p{margin:0;color:#adc4c9;font-size:.88rem}
 .district-card a{display:inline-block;margin-top:12px;color:#8be3c5;font-weight:800;font-size:.88rem;text-decoration:underline}
@@ -271,8 +271,13 @@ function calculate(){
  const siNames={"Accommodation":"නවාතැන්","Food":"ආහාර","Local transport":"දේශීය ප්‍රවාහනය","Entry & activity allowance":"ප්‍රවේශ / ක්‍රියාකාරකම් සඳහා වෙන්කළ මුදල","Between-destination travel":"ගමනාන්ත අතර ප්‍රවාහනය","Other costs":"අමතර වියදම්"};
  $("breakdown").innerHTML=breakdown.map(([n,v])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dcebd5"><span>${tr(n,siNames[n])}</span><strong>${money(v)}</strong></div>`).join("");
  const stops=places.length?places:[destinations.find(d=>d.id==="kandy")];
- const itinerary=Array.from({length:days},(_,i)=>{const d=stops[i%stops.length];return {day:i+1,name:d.name,si:d.si,desc:d.desc,descSi:d.descSi,mapQuery:d.mapQuery}});
- $("itinerary").innerHTML=itinerary.map(v=>`<div class="day-card"><h4>${tr("Day "+v.day,"දින "+v.day)} — ${tr(v.name,v.si)}</h4><p>${tr(v.desc,v.descSi)} ${tr("Allow time for meals, rest and travel between places.","ආහාර, විවේකය සහ ස්ථාන අතර ගමන් කිරීමට කාලය වෙන් කරන්න.")}</p><p style="margin-top:9px"><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.mapQuery)}" target="_blank" rel="noopener noreferrer">${tr("Open this place in Google Maps ↗","Google Maps හි ස්ථානය බලන්න ↗")}</a></p></div>`).join("");
+ const dayGroups=Array.from({length:days},()=>[]);
+ if(places.length){places.forEach((d,i)=>{const dayIndex=Math.min(days-1,Math.floor(i*days/places.length));dayGroups[dayIndex].push(d);});}
+ else dayGroups[0].push(stops[0]);
+ const itinerary=dayGroups.map((group,i)=>({day:i+1,places:group}));
+ $("itinerary").innerHTML=itinerary.map(v=>{const entries=v.places;
+  return `<div class="day-card"><h4>${tr("Day "+v.day,"දින "+v.day)} — ${entries.length?entries.map(d=>tr(d.name,d.si)).join(" + "):tr("Flexible / rest day","නිදහස් / විවේක දිනය")}</h4>${entries.length?entries.map(d=>`<p><strong>${tr(d.name,d.si)}</strong> — ${tr(d.desc,d.descSi)} <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.mapQuery)}" target="_blank" rel="noopener noreferrer">${tr("Map ↗","සිතියම ↗")}</a></p>`).join(""):`<p>${tr("Keep this day flexible for rest, travel delays or nearby places.","විවේකය, ගමන් ප්‍රමාද හෝ අවට ස්ථාන සඳහා මෙම දිනය වෙන්කරගන්න.")}</p>`}<p class="muted" style="margin-top:8px">${tr("Allow realistic travel time between stops; this is a suggested outline, not a timed route.","නැවතුම් අතර ප්‍රමාණවත් ගමන් කාලයක් වෙන්කරගන්න. මෙය යෝජිත සැලැස්මක් පමණි; නිශ්චිත වේලාවන් සහිත මාර්ගයක් නොවේ.")}</p></div>`;
+ }).join("");
  lastPlan={people,days,style,selected:[...selected],extra,total,breakdown,itinerary,created:new Date().toISOString()};
 }
 function savePlan(){if(!lastPlan)calculate();try{localStorage.setItem("lankatrip_saved_plan",JSON.stringify(lastPlan));toast(tr("Trip saved in this browser.","ගමන මෙම browser එකේ සුරකින ලදී."))}catch(e){toast(tr("Could not save on this device.","මෙම උපාංගයේ සුරැකීමට නොහැකි විය."))}}
@@ -360,10 +365,37 @@ const districts=[
 ["Badulla","බදුල්ල","Uva Province","ඌව පළාත"],["Monaragala","මොනරාගල","Uva Province","ඌව පළාත"],
 ["Ratnapura","රත්නපුර","Sabaragamuwa Province","සබරගමුව පළාත"],["Kegalle","කෑගල්ල","Sabaragamuwa Province","සබරගමුව පළාත"]
 ];
+const districtHighlights={
+ Colombo:["Colombo Fort · Galle Face Green","කොළඹ කොටුව · ගාලු මුවදොර"],
+ Gampaha:["Negombo Lagoon · Henarathgoda Gardens","මීගමුව කලපුව · හෙනරත්ගොඩ උද්භිද උද්‍යානය"],
+ Kalutara:["Kalutara Bodhiya · Beruwala","කළුතර බෝධිය · බේරුවල"],
+ Kandy:["Temple of the Tooth · Peradeniya Gardens","ශ්‍රී දළදා මාලිගාව · පේරාදෙණිය උද්‍යානය"],
+ Matale:["Aluvihare Temple · Sembuwatta Lake","අළුවිහාරය · සෙම්බුවත්ත වැව"],
+ "Nuwara Eliya":["Gregory Lake · Horton Plains","ග්‍රෙගරි වැව · හෝර්ටන් තැන්න"],
+ Galle:["Galle Fort · Unawatuna","ගාලු කොටුව · උණවටුන"],
+ Matara:["Dondra Lighthouse · Polhena Beach","දෙවුන්දර ප්‍රදීපාගාරය · පොල්හේන වෙරළ"],
+ Hambantota:["Bundala National Park · Kalametiya","බූන්දල ජාතික උද්‍යානය · කලමැටිය"],
+ Jaffna:["Jaffna Fort · Nallur Kandaswamy Temple","යාපනය කොටුව · නල්ලූර් කන්දසාමි කෝවිල"],
+ Kilinochchi:["Iranamadu Tank · Kilinochchi War Memorial","ඉරණමඩු වැව · කිලිනොච්චි ස්මාරකය"],
+ Mannar:["Mannar Fort · Baobab Tree","මන්නාරම් කොටුව · බයෝබැබ් ගස"],
+ Mullaitivu:["Mullaitivu Lagoon · Nanthikadal","මුලතිව් කලපුව · නන්දිකඩාල්"],
+ Vavuniya:["Vavuniya Tank · Madukanda Temple","වවුනියා වැව · මඩුකන්ද විහාරය"],
+ Batticaloa:["Batticaloa Fort · Kallady Bridge","මඩකලපුව කොටුව · කල්ලඩි පාලම"],
+ Ampara:["Arugam Bay · Lahugala National Park","ආරුගම්බේ · ලාහුගල ජාතික උද්‍යානය"],
+ Trincomalee:["Fort Frederick · Nilaveli Beach","ෆෙඩ්රික් කොටුව · නිලාවේලි වෙරළ"],
+ Kurunegala:["Athugala · Ridi Viharaya","ඇතුගල · රිදී විහාරය"],
+ Puttalam:["Kalpitiya Lagoon · Wilpattu area","කල්පිටිය කලපුව · විල්පත්තුව අවට"],
+ Anuradhapura:["Sacred City · Mihintale","අනුරාධපුර පූජා නගරය · මිහින්තලය"],
+ Polonnaruwa:["Ancient City · Parakrama Samudra","පොළොන්නරුව පුරාවිද්‍යා නගරය · පරාක්‍රම සමුද්‍රය"],
+ Badulla:["Dunhinda Falls · Bogoda Bridge","දුන්හිඳ ඇල්ල · බෝගොඩ පාලම"],
+ Monaragala:["Maligawila · Yudaganawa","මාලිගාවිල · යුදගනාව"],
+ Ratnapura:["Saman Devalaya · Gem Museum","සමන් දේවාලය · මැණික් කෞතුකාගාරය"],
+ Kegalle:["Pinnawala · Bathalegala Rock","පින්නවල · බතලේගල"]
+};
 function renderDistricts(){
  const q=($("districtSearch").value||"").trim().toLowerCase();
  const rows=districts.filter(d=>d.join(" ").toLowerCase().includes(q));
- $("districtGrid").innerHTML=rows.map(d=>{const photo=districtPhotos[districts.indexOf(d)];return '<article class="district-card"><div class="district-photo"><img src="'+photo+'" alt="'+d[0]+' district scenery" loading="lazy" onerror="this.style.display=\'none\';this.parentElement.style.background=\'linear-gradient(135deg,#17495a,#34776e)\'"></div><div class="district-info"><h3>'+ (lang==="si"?d[1]:d[0]) +'</h3><p>'+ (lang==="si"?d[3]:d[2]) +'</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+", Sri Lanka")+'">'+tr("Explore district ↗","දිස්ත්‍රික්කය බලන්න ↗")+'</a></div></article>'}).join("")||'<p class="empty">'+tr("No matching district found.","ගැළපෙන දිස්ත්‍රික්කයක් හමු නොවීය.")+'</p>';
+ $("districtGrid").innerHTML=rows.map(d=>{const photo=districtPhotos[districts.indexOf(d)],high=districtHighlights[d[0]]||["Local attractions","ප්‍රදේශීය ස්ථාන"];return '<article class="district-card"><div class="district-photo"><img src="'+photo+'" alt="'+d[0]+' district scenery" loading="lazy" onerror="this.style.display=\\'none\\';this.parentElement.style.background=\\'linear-gradient(135deg,#17495a,#34776e)\\'"></div><div class="district-info"><h3>'+ (lang==="si"?d[1]:d[0]) +'</h3><p>'+ (lang==="si"?d[3]:d[2]) +'</p><p class="district-highlights"><strong>'+tr("Places to explore:","සොයා බලන්න:")+'</strong> '+(lang==="si"?high[1]:high[0])+'</p><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+", Sri Lanka")+'">'+tr("Explore district ↗","දිස්ත්‍රික්කය බලන්න ↗")+'</a></div></article>'}).join("")||'<p class="empty">'+tr("No matching district found.","ගැළපෙන දිස්ත්‍රික්කයක් හමු නොවීය.")+'</p>';
 }
 function readIdeas(){try{return JSON.parse(localStorage.getItem("lankatrip_ideas")||"[]")}catch(e){return []}}
 function renderIdeas(){
