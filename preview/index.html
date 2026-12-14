@@ -320,12 +320,14 @@ section#planner .btn.light{background:#183b50!important;color:#fff!important;bor
 
 .hotel-tools{padding:76px 0;background:#eef4eb}.hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.hotel-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.hotel-card h3{margin:0 0 8px}.hotel-meta{color:var(--muted);font-size:14px;margin:5px 0}.hotel-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hotel-actions a{display:inline-flex;padding:9px 13px;border-radius:999px;background:#e7f1e8;color:#145b3d;font-weight:700;font-size:13px}.hotel-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}.hotel-filter select,.hotel-filter input,.cost-grid input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}.hotel-note{background:#fff8e7;border:1px solid #f0dfb4;border-radius:14px;padding:14px;margin-top:16px;color:#66501d;font-size:14px}.cost-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:28px}.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}.cost-grid label{display:grid;gap:6px;font-size:14px;font-weight:650}.cost-total{font-size:clamp(26px,4vw,38px);font-weight:850;color:var(--green);margin-top:14px}.hotel-empty{padding:18px;background:#fff;border-radius:14px;color:var(--muted)}
 /* Contrast fix: accommodation and budget cards use light surfaces */
-.hotel-tools{color:#17251f!important;background:#eef4eb!important}
+/* Accommodation & budget section: remove the white panel surfaces and use a clear soft-green theme. */
+.hotel-tools{color:#17251f!important;background:#dcebdc!important}
 .hotel-tools .section-head h2,.hotel-tools .section-head p,.hotel-tools .section-head .eyebrow,.hotel-tools .hotel-filter label,.hotel-tools .hotel-filter span,.hotel-tools .cost-box h3,.hotel-tools .cost-box p,.hotel-tools .cost-box label,.hotel-tools .cost-total,.hotel-tools .cost-per-person{color:#17251f!important}
 .hotel-tools .hotel-meta{color:#42564b!important}.hotel-tools .hotel-card h3{color:#145b3d!important}.hotel-tools .hotel-note{color:#594716!important}
-.hotel-tools .cost-box{background:#fff!important;color:#17251f!important}
-.hotel-tools .cost-grid input,.hotel-tools .hotel-filter input,.hotel-tools .hotel-filter select{color:#17251f!important;background:#fff!important;border:1px solid #b9c9bd!important}
-.hotel-tools .hotel-grid .hotel-empty{color:#42564b!important}
+.hotel-tools .hotel-card,.hotel-tools .cost-box,.hotel-tools .hotel-grid .hotel-empty{background:#eaf3e8!important;color:#17251f!important;border:1px solid #bfd3c0!important}
+.hotel-tools .cost-grid input,.hotel-tools .hotel-filter input,.hotel-tools .hotel-filter select{color:#17251f!important;background:#fff!important;border:1px solid #9fb9a4!important}
+.hotel-tools .hotel-actions a{background:#d1e6d2!important;color:#124c39!important}
+.hotel-tools .hotel-note{background:#fff3d6!important;border-color:#e6d3a2!important}
 .district-selected-details{display:none;margin-top:16px;padding:20px;border-radius:18px;background:#102b3e;border:1px solid #47758a;color:#edf5ff;box-shadow:0 12px 28px #0003}
 .district-selected-details.open{display:block}.district-selected-details h3{margin:0 0 6px;color:#a8f0d4}.district-selected-details p{margin:7px 0;color:#d2e0eb}
 .district-selected-details a{display:inline-block;margin-top:9px;margin-right:10px;padding:9px 13px;border-radius:999px;background:#d7f3e7;color:#124c39;font-weight:800}
