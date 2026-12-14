@@ -319,11 +319,44 @@ section#planner .selected-pill{background:#17483f!important;color:#d5ffec!import
 section#planner .btn.light{background:#183b50!important;color:#fff!important;border:1px solid #55788d!important}
 
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+.preview-ribbon{background:#fff2c8;color:#493b16;text-align:center;padding:10px 16px;font-weight:800;border-bottom:1px solid #e6d18b}
+#districtMap{height:470px;border-radius:20px;border:1px solid #355269;overflow:hidden;background:#102235}
+.map-note{color:var(--muted);font-size:.9rem;margin-top:10px}
+@media(max-width:580px){#districtMap{height:380px}}
+
+/* Added discovery, community stories, gallery and quiz */
+.new-feature-section{padding:64px 0;border-top:1px solid var(--line)}
+.new-feature-section .section-head{margin-bottom:22px}
+.hidden-grid,.gallery-grid,.route-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.new-card{background:#102235;border:1px solid #29465c;border-radius:18px;overflow:hidden;color:#edf5ff}
+.new-card img{width:100%;height:175px;object-fit:cover;display:block}
+.new-card-body{padding:16px}
+.new-card h3{margin:0 0 7px;color:#a8f0d4;font-size:1.08rem}
+.new-card p{margin:0;color:#b6c8d7;font-size:.92rem}
+.new-card .btn{margin-top:13px}
+.daily-feature{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.daily-panel{padding:22px;border-radius:20px;background:linear-gradient(135deg,#123b46,#164d53);border:1px solid #397b78;color:#fff}
+.daily-panel h3{margin:0 0 8px;color:#b8f3d8}
+.quiz-options{display:grid;gap:9px;margin:15px 0}
+.quiz-option{padding:12px 14px;text-align:left;border:1px solid #355269;border-radius:12px;background:#0a1b2b;color:#edf5ff}
+.quiz-option:disabled{opacity:.8;cursor:default}
+.quiz-feedback{min-height:28px;color:#a8f0d4;font-weight:750}
+.story-form{display:grid;gap:10px}
+.story-form input,.story-form textarea{width:100%;padding:12px;border:1px solid #355269;border-radius:12px;background:#0a1b2b;color:#edf5ff}
+.story-list{display:grid;gap:10px;margin-top:15px}
+.story-entry{padding:14px;border:1px solid #355269;border-radius:13px;background:#0a1b2b}
+.story-entry p{margin:6px 0 0;color:#b6c8d7;white-space:pre-wrap}
+.badge-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.achievement{padding:8px 12px;border-radius:999px;background:#173c39;color:#a9f1d8;border:1px solid #397b78;font-weight:800;font-size:.86rem}
+@media(max-width:760px){.hidden-grid,.gallery-grid,.route-grid{grid-template-columns:1fr 1fr}.daily-feature{grid-template-columns:1fr}}
+@media(max-width:520px){.hidden-grid,.gallery-grid,.route-grid{grid-template-columns:1fr}.new-card img{height:200px}}
+</style></head>
+<body><div class="preview-ribbon">PREVIEW / පරීක්ෂණ අනුවාදය — ප්‍රධාන වෙබ් අඩවිය වෙනස් කර නැත</div>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brand-mark">✦</span><span>Lanka<span>Trip</span></span></a>
-<nav class="navlinks" id="navlinks"><a href="#destinations" data-en="Destinations" data-si="ගමනාන්ත">Destinations</a><a href="#districts" data-en="25 Districts" data-si="දිස්ත්‍රික්ක 25">25 Districts</a><a href="#travel-tools" data-en="Travel Tools" data-si="සංචාරක මෙවලම්">Travel Tools</a><a href="#community" data-en="Share an Idea" data-si="අදහසක් දෙන්න">Share an Idea</a><a href="#planner" data-en="Trip Planner" data-si="ගමන් සැලසුම">Trip Planner</a><a href="#how" data-en="How it works" data-si="භාවිතා කරන හැටි">How it works</a><a href="#faq" data-en="FAQ" data-si="ප්‍රශ්න">FAQ</a></nav>
+<nav class="navlinks" id="navlinks"><a href="#destinations" data-en="Destinations" data-si="ගමනාන්ත">Destinations</a><a href="#district-map" data-en="Interactive Map" data-si="අන්තර්ක්‍රියාකාරී සිතියම">Interactive Map</a><a href="#districts" data-en="25 Districts" data-si="දිස්ත්‍රික්ක 25">25 Districts</a><a href="#travel-tools" data-en="Travel Tools" data-si="සංචාරක මෙවලම්">Travel Tools</a><a href="#community" data-en="Share an Idea" data-si="අදහසක් දෙන්න">Share an Idea</a><a href="#planner" data-en="Trip Planner" data-si="ගමන් සැලසුම">Trip Planner</a><a href="#how" data-en="How it works" data-si="භාවිතා කරන හැටි">How it works</a><a href="#hidden-places" data-en="Hidden Places" data-si="සැඟවුණු ස්ථාන">Hidden Places</a><a href="#daily-discover" data-en="Daily Discover" data-si="දෛනික සොයාගැනීම">Daily Discover</a><a href="#faq" data-en="FAQ" data-si="ප්‍රශ්න">FAQ</a></nav>
 <div class="nav-actions"><button class="lang" id="langBtn" type="button">සිංහල</button><a class="btn small" href="#planner" data-en="Plan a trip" data-si="ගමන සැලසුම් කරන්න">Plan a trip</a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button></div>
 </div></header>
 <main>
@@ -341,7 +374,11 @@ section#planner .btn.light{background:#183b50!important;color:#fff!important;bor
 <div class="dest-grid" id="destGrid"></div>
 </div></section>
 
-<section class="section" id="districts" style="background:#f0f5ed"><div class="wrap">
+<section class="section" id="district-map"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="Explore the island" data-si="දිවයින සොයා බලන්න">Explore the island</div><h2 data-en="Interactive Sri Lanka map" data-si="ශ්‍රී ලංකාවේ අන්තර්ක්‍රියාකාරී සිතියම">Interactive Sri Lanka map</h2></div><p data-en="Choose a district marker to see its name and open directions. All 25 districts are included." data-si="දිස්ත්‍රික්කයක් තෝරා එහි නම සහ මාර්ග විස්තර බලන්න. දිස්ත්‍රික්ක 25ම ඇතුළත්ය.">Choose a district marker to see its name and open directions. All 25 districts are included.</p></div>
+<div id="districtMap" role="application" aria-label="Interactive map of Sri Lanka"></div>
+<div class="map-note" data-en="Map data © OpenStreetMap contributors. Directions open in Google Maps. Map tiles require an internet connection." data-si="සිතියම් දත්ත © OpenStreetMap දායකයින්. මාර්ග Google Maps තුළ විවෘත වේ. සිතියම සඳහා අන්තර්ජාලය අවශ්‍යයි.">Map data © OpenStreetMap contributors. Directions open in Google Maps. Map tiles require an internet connection.</div>
+</div></section><section class="section" id="districts" style="background:#f0f5ed"><div class="wrap">
 <div class="section-head"><div><div class="kicker" data-en="EXPLORE THE ISLAND" data-si="දිවයින පුරා සොයා බලන්න">EXPLORE THE ISLAND</div><h2 data-en="All 25 districts of Sri Lanka" data-si="ශ්‍රී ලංකාවේ දිස්ත්‍රික්ක 25ම">All 25 districts of Sri Lanka</h2></div><p data-en="Choose a district to explore its location and discover nearby places. This directory is a starting point, not a complete list of attractions." data-si="දිස්ත්‍රික්කයක් තෝරා එහි පිහිටීම සහ අවට ස්ථාන සොයා බලන්න. මෙය ආරම්භක මඟපෙන්වීමක් පමණි; සියලුම සංචාරක ස්ථාන ලැයිස්තුවක් නොවේ.">Choose a district to explore its location and discover nearby places. This directory is a starting point, not a complete list of attractions.</p></div>
 <div class="searchbar"><span style="padding:8px 4px 8px 10px">⌕</span><input id="districtSearch" type="search" placeholder="Search a district..." aria-label="Search districts"></div>
 <div class="expanded-grid" id="districtGrid"></div>
@@ -371,6 +408,33 @@ section#planner .btn.light{background:#183b50!important;color:#fff!important;bor
 <div class="community-card"><h3 data-en="Send a suggestion" data-si="යෝජනාවක් යොමු කරන්න">Send a suggestion</h3><form id="ideaForm"><label for="ideaType" data-en="Suggestion type" data-si="යෝජනාවේ වර්ගය">Suggestion type</label><select id="ideaType" required><option value="Destination">Destination / ගමනාන්තය</option><option value="Correction">Correction / නිවැරදි කිරීම</option><option value="Travel tip">Travel tip / සංචාරක උපදෙස</option><option value="Other">Other / වෙනත්</option></select><label for="ideaTitle" data-en="Short title" data-si="කෙටි මාතෘකාව">Short title</label><input id="ideaTitle" maxlength="70" required placeholder="e.g. A place to visit"><label for="ideaText" data-en="Your suggestion" data-si="ඔබේ යෝජනාව">Your suggestion</label><textarea id="ideaText" rows="4" maxlength="600" required placeholder="Share useful, respectful information..."></textarea><button class="btn" type="submit" data-en="Save suggestion" data-si="යෝජනාව සුරකින්න">Save suggestion</button></form><div class="status-note" data-en="Submissions open GitHub. You must sign in and press Submit new issue. Ideas are public and reviewed before use. Never include private details." data-si="යෝජනාව යැවීමට GitHub විවෘත වේ. ඔබ sign in වී Submit new issue ඔබන්න ඕන. යෝජනා public වන අතර භාවිතයට පෙර සමාලෝචනය කරයි. පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න.">Submissions open GitHub. Sign in and press Submit new issue to send your suggestion. Ideas are public and reviewed before use. Never include private details.</div></div>
 <div class="community-card"><h3 data-en="Admin review (GitHub)" data-si="Admin සමාලෝචනය (GitHub)">Admin review (GitHub)</h3><p class="muted" data-en="New ideas are collected as GitHub issues with the enhancement label. Admin can review, close or approve them there." data-si="නව අදහස් GitHub issues ලෙස enhancement label එක යටතේ එකතු වේ. Admin හට එහිදී ඒවා සමාලෝචනය කර අනුමත කිරීමට හෝ වසා දැමීමට හැකියි.">New ideas are collected as GitHub issues with the enhancement label. Admin can review, close or approve them there.</p><div class="community-list"><a class="btn light small" href="https://github.com/kchathu1425-maker/Filmzone/issues?q=is%3Aissue+label%3Aenhancement+in%3Atitle+%22Travel+idea%22" target="_blank" rel="noopener noreferrer">Open community submissions ↗</a></div></div>
 </div></div></section>
+
+<section class="new-feature-section" id="hidden-places"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="BEYOND THE USUAL" data-si="සාමාන්‍ය තැන්වලින් ඔබ්බට">BEYOND THE USUAL</div><h2 data-en="Hidden places to discover" data-si="සොයාගත යුතු සැඟවුණු ස්ථාන">Hidden places to discover</h2></div><p data-en="A few quieter places and lesser-known stops to add to your Sri Lanka wish list." data-si="ඔබේ ශ්‍රී ලංකා සංචාර ලැයිස්තුවට එක්කරගත හැකි නිස්කලංක සහ අඩුවෙන් ප්‍රසිද්ධ ස්ථාන කිහිපයක්.">A few quieter places and lesser-known stops to add to your Sri Lanka wish list.</p></div>
+<div class="hidden-grid">
+<article class="new-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Mountain landscape"><div class="new-card-body"><h3 data-en="Riverston" data-si="රිවස්ටන්">Riverston</h3><p data-en="A scenic mountain area in the Knuckles region. Check local weather and access conditions before travelling." data-si="නකල්ස් ප්‍රදේශයේ කඳුකර දර්ශන සහිත ප්‍රදේශයක්. යාමට පෙර කාලගුණය සහ මාර්ග තත්ත්වය පරීක්ෂා කරන්න.">A scenic mountain area in the Knuckles region. Check local weather and access conditions before travelling.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Riverston+Sri+Lanka" data-en="View on map ↗" data-si="සිතියමේ බලන්න ↗">View on map ↗</a></div></article>
+<article class="new-card"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=80" alt="Lake and hills"><div class="new-card-body"><h3 data-en="Madulsima" data-si="මඩොල්සිම">Madulsima</h3><p data-en="Known for wide hill-country views. Use marked paths and follow local safety advice." data-si="පුළුල් කඳුකර දර්ශන සඳහා ප්‍රසිද්ධයි. සලකුණු කළ මාර්ග භාවිතා කර ප්‍රදේශීය ආරක්ෂක උපදෙස් පිළිපදින්න.">Known for wide hill-country views. Use marked paths and follow local safety advice.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Madulsima+Sri+Lanka" data-en="View on map ↗" data-si="සිතියමේ බලන්න ↗">View on map ↗</a></div></article>
+<article class="new-card"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80" alt="Forest"><div class="new-card-body"><h3 data-en="Makandawa Forest Reserve" data-si="මාකන්දාව වනාන්තර රක්ෂිතය">Makandawa Forest Reserve</h3><p data-en="A rainforest reserve near Kitulgala. Check access rules and use an authorised guide where required." data-si="කිතුල්ගල අසල වැසි වනාන්තර රක්ෂිතයකි. ඇතුළුවීමේ නීති පරීක්ෂා කර අවශ්‍ය විට බලයලත් මඟපෙන්වන්නෙකු භාවිතා කරන්න.">A rainforest reserve near Kitulgala. Check access rules and use an authorised guide where required.</p><a class="map-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Makandawa+Forest+Reserve+Sri+Lanka" data-en="View on map ↗" data-si="සිතියමේ බලන්න ↗">View on map ↗</a></div></article>
+</div></div></section>
+<section class="new-feature-section" id="travel-routes"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="PLAN THE JOURNEY" data-si="ගමන සැලසුම් කරන්න">PLAN THE JOURNEY</div><h2 data-en="Suggested travel routes" data-si="යෝජිත සංචාරක මාර්ග">Suggested travel routes</h2></div><p data-en="Open a route in Google Maps to review directions. Travel times and road conditions can change." data-si="මාර්ග උපදෙස් පරීක්ෂා කිරීමට Google Maps විවෘත කරන්න. ගමන් කාලය සහ මාර්ග තත්ත්වය වෙනස් විය හැක.">Open a route in Google Maps to review directions. Travel times and road conditions can change.</p></div>
+<div class="route-grid">
+<article class="new-card"><div class="new-card-body"><h3 data-en="Hill Country Escape" data-si="කඳුකර සංචාරය">Hill Country Escape</h3><p>Colombo → Kandy → Nuwara Eliya → Ella</p><a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Colombo/Kandy/Nuwara+Eliya/Ella/" data-en="Open route ↗" data-si="මාර්ගය විවෘත කරන්න ↗">Open route ↗</a></div></article>
+<article class="new-card"><div class="new-card-body"><h3 data-en="Southern Coast" data-si="දකුණු වෙරළබඩ සංචාරය">Southern Coast</h3><p>Colombo → Galle → Mirissa → Tangalle</p><a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Colombo/Galle/Mirissa/Tangalle/" data-en="Open route ↗" data-si="මාර්ගය විවෘත කරන්න ↗">Open route ↗</a></div></article>
+<article class="new-card"><div class="new-card-body"><h3 data-en="Cultural Triangle" data-si="සංස්කෘතික ත්‍රිකෝණය">Cultural Triangle</h3><p>Sigiriya → Dambulla → Polonnaruwa → Anuradhapura</p><a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/Sigiriya/Dambulla/Polonnaruwa/Anuradhapura/" data-en="Open route ↗" data-si="මාර්ගය විවෘත කරන්න ↗">Open route ↗</a></div></article>
+</div></div></section>
+<section class="new-feature-section" id="daily-discover"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="A LITTLE DISCOVERY EVERY DAY" data-si="සෑම දිනකම අලුත් සොයාගැනීමක්">A LITTLE DISCOVERY EVERY DAY</div><h2 data-en="Daily travel discovery" data-si="දවසේ සංචාරක සොයාගැනීම">Daily travel discovery</h2></div><p data-en="A daily place, a quick fact and a short quiz. New content rotates by date." data-si="දවසේ ස්ථානයක්, කෙටි දැනුම් කරුණක් සහ ප්‍රශ්නාවලියක්. දිනය අනුව අන්තර්ගතය වෙනස් වේ.">A daily place, a quick fact and a short quiz. New content rotates by date.</p></div>
+<div class="daily-feature"><div class="daily-panel"><div class="kicker" data-en="PLACE OF THE DAY" data-si="අද දවසේ ස්ථානය">PLACE OF THE DAY</div><h3 id="dailyPlaceName">Ella</h3><p id="dailyPlaceText">A beautiful hill-country destination.</p></div><div class="daily-panel"><div class="kicker" data-en="TODAY'S TRAVEL FACT" data-si="අද දවසේ සංචාරක කරුණ">TODAY'S TRAVEL FACT</div><h3 id="dailyFactTitle">Did you know?</h3><p id="dailyFactText"></p></div></div>
+<div class="panel" style="margin-top:18px"><h3 data-en="Daily travel quiz" data-si="දවසේ සංචාරක ප්‍රශ්නය">Daily travel quiz</h3><p id="quizQuestion"></p><div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div><div class="badge-row" id="achievementBadges"></div></div>
+</div></section>
+<section class="new-feature-section" id="travel-gallery"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="VISUAL INSPIRATION" data-si="දෘශ්‍ය ආශ්වාදය">VISUAL INSPIRATION</div><h2 data-en="Sri Lanka photo gallery" data-si="ශ්‍රී ලංකා ඡායාරූප එකතුව">Sri Lanka photo gallery</h2></div><p data-en="A visual collection of destinations to help you choose your next stop." data-si="ඔබේ මීළඟ සංචාරක ස්ථානය තෝරාගැනීමට උපකාරී වන ඡායාරූප එකතුවක්.">A visual collection of destinations to help you choose your next stop.</p></div><div class="gallery-grid" id="travelGalleryGrid"></div>
+</div></section>
+<section class="new-feature-section" id="travel-stories"><div class="wrap">
+<div class="section-head"><div><div class="kicker" data-en="COMMUNITY VOICES" data-si="ප්‍රජාවේ අත්දැකීම්">COMMUNITY VOICES</div><h2 data-en="Travel stories" data-si="සංචාරක අත්දැකීම්">Travel stories</h2></div><p data-en="Share a short travel memory. Stories are saved only in this browser in this preview." data-si="ඔබේ සංචාරක මතකයක් කෙටියෙන් බෙදාගන්න. මෙම Preview එකේ කතා මෙම browser එකේ පමණක් සුරැකේ.">Share a short travel memory. Stories are saved only in this browser in this preview.</p></div>
+<div class="community-layout"><div class="community-card"><form class="story-form" id="storyForm"><label for="storyTitle" data-en="Story title" data-si="අත්දැකීමේ මාතෘකාව">Story title</label><input id="storyTitle" maxlength="70" required placeholder="A day in Ella"><label for="storyPlace" data-en="Place" data-si="ස්ථානය">Place</label><input id="storyPlace" maxlength="60" required placeholder="Ella"><label for="storyText" data-en="Your story" data-si="ඔබේ අත්දැකීම">Your story</label><textarea id="storyText" rows="4" maxlength="600" required placeholder="Share a useful travel memory..."></textarea><button class="btn" type="submit" data-en="Save story on this device" data-si="මෙම උපාංගයේ කතාව සුරකින්න">Save story on this device</button></form><p class="status-note" data-en="Preview privacy note: do not enter contact details or private information. These stories are not uploaded or shared publicly." data-si="Preview රහස්‍යතා සටහන: දුරකථන අංක හෝ පුද්ගලික තොරතුරු ඇතුළත් නොකරන්න. මෙම කතා අන්තර්ජාලයට උඩුගත කිරීමක් හෝ ප්‍රසිද්ධ බෙදාගැනීමක් සිදු නොවේ.">Preview privacy note: do not enter contact details or private information. These stories are not uploaded or shared publicly.</p></div><div class="community-card"><h3 data-en="Saved stories" data-si="සුරැකි අත්දැකීම්">Saved stories</h3><div id="storyList" class="story-list"></div><button class="btn light small" id="clearStories" type="button" data-en="Clear my stories" data-si="මගේ කතා මකන්න">Clear my stories</button></div></div>
+</div></section>
 <section class="section" id="planner" style="background:#081827 !important;color:#edf5ff !important"><div class="wrap">
 <div class="section-head"><div><div class="kicker" data-en="MAKE IT YOUR OWN" data-si="ඔබේ ගමන ඔබම සැලසුම් කරන්න">MAKE IT YOUR OWN</div><h2 data-en="Build your Sri Lanka trip" data-si="ඔබේ ශ්‍රී ලංකා ගමන සකස් කරගන්න">Build your Sri Lanka trip</h2></div><p data-en="Choose places, set your travel style and get a simple estimated budget with a day-by-day outline." data-si="ස්ථාන තෝරන්න, ඔබේ ගමන් රටාව සකසන්න. වියදම් ඇස්තමේන්තුවක් සහ දිනෙන් දින සැලැස්මක් ලබාගන්න.">Choose places, set your travel style and get a simple estimated budget with a day-by-day outline.</p></div>
 <div class="planner-grid">
@@ -630,6 +694,67 @@ renderDistricts();
 
 $("year").textContent=new Date().getFullYear();renderDestinations();updateSelected();
 try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=JSON.parse(saved);selected=Array.isArray(p.selected)?p.selected:[];$("travellers").value=p.people||2;$("days").value=p.days||3;$("style").value=p.style||"standard";$("extra").value=p.extra||0;updateSelected();calculate()}}catch(e){}
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+(function(){
+ const points=[
+ ["Colombo","කොළඹ",6.9271,79.8612],["Gampaha","ගම්පහ",7.0873,80.0144],["Kalutara","කළුතර",6.5854,79.9607],["Kandy","මහනුවර",7.2906,80.6337],["Matale","මාතලේ",7.4675,80.6234],["Nuwara Eliya","නුවරඑළිය",6.9497,80.7891],["Galle","ගාල්ල",6.0535,80.2210],["Matara","මාතර",5.9549,80.5550],["Hambantota","හම්බන්තොට",6.1241,81.1185],["Jaffna","යාපනය",9.6615,80.0255],["Kilinochchi","කිලිනොච්චිය",9.3803,80.3770],["Mannar","මන්නාරම",8.9810,79.9044],["Vavuniya","වවුනියාව",8.7514,80.4971],["Mullaitivu","මුලතිව්",9.2671,80.8142],["Batticaloa","මඩකලපුව",7.7310,81.6747],["Ampara","අම්පාර",7.2975,81.6820],["Trincomalee","ත්‍රිකුණාමලය",8.5874,81.2152],["Kurunegala","කුරුණෑගල",7.4863,80.3623],["Puttalam","පුත්තලම",8.0362,79.8283],["Anuradhapura","අනුරාධපුරය",8.3114,80.4037],["Polonnaruwa","පොළොන්නරුව",7.9403,81.0188],["Badulla","බදුල්ල",6.9934,81.0550],["Monaragala","මොනරාගල",6.8728,81.3507],["Ratnapura","රත්නපුර",6.7056,80.3847],["Kegalle","කෑගල්ල",7.2513,80.3464]
+ ];
+ const el=document.getElementById("districtMap"); if(!el)return;
+ if(!window.L){el.innerHTML='<p style="padding:22px;color:#fff">Map library could not load. Check your internet connection.</p>';return;}
+ const map=L.map(el).setView([7.8731,80.7718],7);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
+ points.forEach(([en,si,lat,lon])=>{const marker=L.marker([lat,lon]).addTo(map);const dir="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(en+", Sri Lanka");marker.bindPopup('<strong>'+en+' / '+si+'</strong><br><a target="_blank" rel="noopener noreferrer" href="'+dir+'">Open directions ↗</a>')});
+ setTimeout(()=>map.invalidateSize(),250);
+})();
+</script>
+<script>
+(function(){
+ const $id=id=>document.getElementById(id);
+ const dailyPlaces=[
+  ["Ella","ඇල්ල","Hill-country views and the famous Nine Arch Bridge make Ella a popular stop.","කඳුකර දර්ශන සහ ප්‍රසිද්ධ ආරුක්කු නවයේ පාලම නිසා ඇල්ල ජනප්‍රිය සංචාරක ස්ථානයකි."],
+  ["Galle Fort","ගාලු කොටුව","Explore the historic fort area and its coastal views.","ඓතිහාසික කොටුව සහ වෙරළබඩ දර්ශන නැරඹීමට හැකිය."],
+  ["Sigiriya","සීගිරිය","The ancient rock fortress is recognised as a UNESCO World Heritage Site.","පුරාණ සීගිරි ගල් බලකොටුව යුනෙස්කෝ ලෝක උරුම ස්ථානයකි."],
+  ["Nuwara Eliya","නුවරඑළිය","A hill-country town known for cool weather and tea-growing landscapes.","සිසිල් කාලගුණය සහ තේ වගා කඳුකර දර්ශන සඳහා ප්‍රසිද්ධ නගරයකි."]
+ ];
+ const facts=[
+  ["Sri Lanka has eight UNESCO World Heritage Sites.","ශ්‍රී ලංකාවේ යුනෙස්කෝ ලෝක උරුම ස්ථාන අටක් ඇත."],
+  ["The Central Highlands are recognised for their biodiversity.","මධ්‍යම කඳුකරය ජෛව විවිධත්වය සඳහා ජාත්‍යන්තර පිළිගැනීමක් ලබා ඇත."],
+  ["The island has many distinct climate zones across short distances.","කෙටි දුරක් තුළ විවිධ දේශගුණික කලාප රැසක් ශ්‍රී ලංකාවේ ඇත."],
+  ["Sri Lanka is well known for its tea-growing highlands.","ශ්‍රී ලංකාව තේ වගා කරන කඳුකර ප්‍රදේශ සඳහා ප්‍රසිද්ධය."]
+ ];
+ const quizzes=[
+  {q:["Which ancient site is famous for its rock fortress?","ගල් බලකොටුව සඳහා ප්‍රසිද්ධ පුරාණ ස්ථානය කුමක්ද?"],a:[["Sigiriya","සීගිරිය"],["Galle Fort","ගාලු කොටුව"],["Dunhinda","දුන්හිඳ"]],correct:0,why:["Sigiriya is the famous ancient rock fortress.","ප්‍රසිද්ධ පුරාණ ගල් බලකොටුව සීගිරියයි."]},
+  {q:["Which city is famous for the Temple of the Tooth?","දළදා මාලිගාව සඳහා ප්‍රසිද්ධ නගරය කුමක්ද?"],a:[["Kandy","මහනුවර"],["Matara","මාතර"],["Jaffna","යාපනය"]],correct:0,why:["The Temple of the Tooth is in Kandy.","ශ්‍රී දළදා මාලිගාව පිහිටා ඇත්තේ මහනුවරයි."]},
+  {q:["Which place is known for the Nine Arch Bridge?","ආරුක්කු නවයේ පාලම සඳහා ප්‍රසිද්ධ ස්ථානය කුමක්ද?"],a:[["Ella","ඇල්ල"],["Puttalam","පුත්තලම"],["Mannar","මන්නාරම"]],correct:0,why:["The Nine Arch Bridge is near Ella.","ආරුක්කු නවයේ පාලම පිහිටා ඇත්තේ ඇල්ල අසලයි."]}
+ ];
+ const day=Math.floor(Date.now()/86400000), place=dailyPlaces[day%dailyPlaces.length], fact=facts[day%facts.length], quiz=quizzes[day%quizzes.length];
+ const language=()=>document.documentElement.lang==="si"?1:0;
+ const t=x=>x[language()];
+ $id("dailyPlaceName").textContent=place[language()];
+ $id("dailyPlaceText").textContent=place[2+language()];
+ $id("dailyFactText").textContent=fact[language()];
+ $id("quizQuestion").textContent=quiz.q[language()];
+ quiz.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="quiz-option";b.type="button";b.textContent=answer[language()];b.addEventListener("click",()=>{document.querySelectorAll(".quiz-option").forEach(x=>x.disabled=true);const good=i===quiz.correct;$id("quizFeedback").textContent=(good?(language()?"නිවැරදියි! ":"Correct! "):(language()?"නිවැරදි පිළිතුර: ":"Correct answer: "))+quiz.a[quiz.correct][language()]+" — "+quiz.why[language()];if(good){localStorage.setItem("lankatrip_quiz_"+day,"1");renderBadges()}});$id("quizOptions").appendChild(b)});
+ function renderBadges(){const got=localStorage.getItem("lankatrip_quiz_"+day)==="1";$id("achievementBadges").innerHTML=got?'<span class="achievement">🏅 '+(language()?"අද ප්‍රශ්න ජයග්‍රාහකයා":"Daily Quiz Star")+'</span>':'<span class="achievement">'+(language()?"ප්‍රශ්නය නිවැරදිව පිළිතුරු දී අද ලාංඡනය ලබාගන්න":"Answer correctly to earn today's badge")+'</span>'}
+ renderBadges();
+ const galleryItems=[
+  ["Sigiriya","සීගිරිය","https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Sigiriya_Rock%2C_Sri_Lanka.jpg/960px-Sigiriya_Rock%2C_Sri_Lanka.jpg"],
+  ["Nine Arch Bridge","ආරුක්කු නවයේ පාලම","https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Nine_Arch_Bridge_in_Ella.jpg/330px-Nine_Arch_Bridge_in_Ella.jpg"],
+  ["Galle Fort","ගාලු කොටුව","https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80"],
+  ["Tea Country","තේ වගා කඳුකරය","https://images.unsplash.com/photo-1586183189334-7e7e9c4b0a0a?auto=format&fit=crop&w=900&q=80"],
+  ["Sri Lankan Coast","ශ්‍රී ලංකා වෙරළ","https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"],
+  ["Rainforest","වැසි වනාන්තරය","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"]
+ ];
+ $id("travelGalleryGrid").innerHTML=galleryItems.map(g=>'<article class="new-card"><img loading="lazy" src="'+g[2]+'" alt="'+g[0]+'"><div class="new-card-body"><h3>'+g[language()]+'</h3></div></article>').join("");
+ function stories(){let data=[];try{data=JSON.parse(localStorage.getItem("lankatrip_stories")||"[]")}catch(e){}$id("storyList").innerHTML=data.length?data.map((v,i)=>'<article class="story-entry"><strong>'+escapeText(v.title)+' · '+escapeText(v.place)+'</strong><p>'+escapeText(v.text)+'</p></article>').join(""):'<p class="muted">'+(language()?"තවම කතා සුරැකී නැහැ.":"No stories saved yet.")+'</p>'}
+ function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+ $id("storyForm").addEventListener("submit",e=>{e.preventDefault();const item={title:$id("storyTitle").value.trim(),place:$id("storyPlace").value.trim(),text:$id("storyText").value.trim()};if(!item.title||!item.place||!item.text)return;let data=[];try{data=JSON.parse(localStorage.getItem("lankatrip_stories")||"[]")}catch(e){}data.unshift(item);localStorage.setItem("lankatrip_stories",JSON.stringify(data.slice(0,20)));$id("storyForm").reset();stories()});
+ $id("clearStories").addEventListener("click",()=>{localStorage.removeItem("lankatrip_stories");stories()});
+ stories();
+ window.addEventListener("storage",stories);
+})();
 </script>
 </body>
 </html>
