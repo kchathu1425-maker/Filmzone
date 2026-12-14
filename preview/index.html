@@ -319,6 +319,17 @@ section#planner .selected-pill{background:#17483f!important;color:#d5ffec!import
 section#planner .btn.light{background:#183b50!important;color:#fff!important;border:1px solid #55788d!important}
 
 .hotel-tools{padding:76px 0;background:#eef4eb}.hotel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}.hotel-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}.hotel-card h3{margin:0 0 8px}.hotel-meta{color:var(--muted);font-size:14px;margin:5px 0}.hotel-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.hotel-actions a{display:inline-flex;padding:9px 13px;border-radius:999px;background:#e7f1e8;color:#145b3d;font-weight:700;font-size:13px}.hotel-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:20px}.hotel-filter select,.hotel-filter input,.cost-grid input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}.hotel-note{background:#fff8e7;border:1px solid #f0dfb4;border-radius:14px;padding:14px;margin-top:16px;color:#66501d;font-size:14px}.cost-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:28px}.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:16px}.cost-grid label{display:grid;gap:6px;font-size:14px;font-weight:650}.cost-total{font-size:clamp(26px,4vw,38px);font-weight:850;color:var(--green);margin-top:14px}.hotel-empty{padding:18px;background:#fff;border-radius:14px;color:var(--muted)}
+/* Contrast fix: accommodation and budget cards use light surfaces */
+.hotel-tools{color:#17251f!important;background:#eef4eb!important}
+.hotel-tools .section-head h2,.hotel-tools .section-head p,.hotel-tools .section-head .eyebrow,.hotel-tools .hotel-filter label,.hotel-tools .hotel-filter span,.hotel-tools .cost-box h3,.hotel-tools .cost-box p,.hotel-tools .cost-box label,.hotel-tools .cost-total,.hotel-tools .cost-per-person{color:#17251f!important}
+.hotel-tools .hotel-meta{color:#42564b!important}.hotel-tools .hotel-card h3{color:#145b3d!important}.hotel-tools .hotel-note{color:#594716!important}
+.hotel-tools .cost-box{background:#fff!important;color:#17251f!important}
+.hotel-tools .cost-grid input,.hotel-tools .hotel-filter input,.hotel-tools .hotel-filter select{color:#17251f!important;background:#fff!important;border:1px solid #b9c9bd!important}
+.hotel-tools .hotel-grid .hotel-empty{color:#42564b!important}
+.district-selected-details{display:none;margin-top:16px;padding:20px;border-radius:18px;background:#102b3e;border:1px solid #47758a;color:#edf5ff;box-shadow:0 12px 28px #0003}
+.district-selected-details.open{display:block}.district-selected-details h3{margin:0 0 6px;color:#a8f0d4}.district-selected-details p{margin:7px 0;color:#d2e0eb}
+.district-selected-details a{display:inline-block;margin-top:9px;margin-right:10px;padding:9px 13px;border-radius:999px;background:#d7f3e7;color:#124c39;font-weight:800}
+.district-selected-details .detail-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#a8c4d3}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -378,6 +389,7 @@ section#planner .btn.light{background:#183b50!important;color:#fff!important;bor
 <section class="section" id="district-map"><div class="wrap">
 <div class="section-head"><div><div class="kicker" data-en="Explore the island" data-si="දිවයින සොයා බලන්න">Explore the island</div><h2 data-en="Interactive Sri Lanka map" data-si="ශ්‍රී ලංකාවේ අන්තර්ක්‍රියාකාරී සිතියම">Interactive Sri Lanka map</h2></div><p data-en="Choose a district marker to see its name and open directions. All 25 districts are included." data-si="දිස්ත්‍රික්කයක් තෝරා එහි නම සහ මාර්ග විස්තර බලන්න. දිස්ත්‍රික්ක 25ම ඇතුළත්ය.">Choose a district marker to see its name and open directions. All 25 districts are included.</p></div>
 <div id="districtMap" role="application" aria-label="Interactive map of Sri Lanka"></div>
+<div id="districtSelectedDetails" class="district-selected-details" aria-live="polite"><div class="detail-label" data-en="SELECTED DISTRICT" data-si="තෝරාගත් දිස්ත්‍රික්කය">SELECTED DISTRICT</div><h3 id="selectedDistrictName"></h3><p id="selectedDistrictProvince"></p><p id="selectedDistrictHighlights"></p><a id="selectedDistrictMapLink" target="_blank" rel="noopener noreferrer" href="#">Open district in Google Maps ↗</a><a id="selectedDistrictDirections" target="_blank" rel="noopener noreferrer" href="#">Get directions ↗</a></div>
 <div class="map-note" data-en="Map data © OpenStreetMap contributors. Directions open in Google Maps. Map tiles require an internet connection." data-si="සිතියම් දත්ත © OpenStreetMap දායකයින්. මාර්ග Google Maps තුළ විවෘත වේ. සිතියම සඳහා අන්තර්ජාලය අවශ්‍යයි.">Map data © OpenStreetMap contributors. Directions open in Google Maps. Map tiles require an internet connection.</div>
 </div></section><section class="section" id="districts" style="background:#f0f5ed"><div class="wrap">
 <div class="section-head"><div><div class="kicker" data-en="EXPLORE THE ISLAND" data-si="දිවයින පුරා සොයා බලන්න">EXPLORE THE ISLAND</div><h2 data-en="All 25 districts of Sri Lanka" data-si="ශ්‍රී ලංකාවේ දිස්ත්‍රික්ක 25ම">All 25 districts of Sri Lanka</h2></div><p data-en="Choose a district to explore its location and discover nearby places. This directory is a starting point, not a complete list of attractions." data-si="දිස්ත්‍රික්කයක් තෝරා එහි පිහිටීම සහ අවට ස්ථාන සොයා බලන්න. මෙය ආරම්භක මඟපෙන්වීමක් පමණි; සියලුම සංචාරක ස්ථාන ලැයිස්තුවක් නොවේ.">Choose a district to explore its location and discover nearby places. This directory is a starting point, not a complete list of attractions.</p></div>
@@ -712,7 +724,27 @@ try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=J
  if(!window.L){el.innerHTML='<p style="padding:22px;color:#fff">Map library could not load. Check your internet connection.</p>';return;}
  const map=L.map(el).setView([7.8731,80.7718],7);
  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(map);
- points.forEach(([en,si,lat,lon])=>{const marker=L.marker([lat,lon]).addTo(map);const dir="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(en+", Sri Lanka");marker.bindPopup('<strong>'+en+' / '+si+'</strong><br><a target="_blank" rel="noopener noreferrer" href="'+dir+'">Open directions ↗</a>')});
+ function showDistrictDetails(en,si){
+  const d=typeof districts!=="undefined"?districts.find(x=>x[0]===en):null;
+  const high=typeof districtHighlights!=="undefined"?(districtHighlights[en]||["Local attractions","ප්‍රදේශීය ස්ථාන"]):["Local attractions","ප්‍රදේශීය ස්ථාන"];
+  const isSi=typeof lang!=="undefined"&&lang==="si";
+  const box=document.getElementById("districtSelectedDetails");
+  document.getElementById("selectedDistrictName").textContent=isSi?si:en;
+  document.getElementById("selectedDistrictProvince").textContent=d?(isSi?d[3]:d[2]):"Sri Lanka";
+  document.getElementById("selectedDistrictHighlights").textContent=(isSi?"සොයා බලන්න: ":"Places to explore: ")+(isSi?high[1]:high[0]);
+  const query=encodeURIComponent(en+", Sri Lanka");
+  document.getElementById("selectedDistrictMapLink").href="https://www.google.com/maps/search/?api=1&query="+query;
+  document.getElementById("selectedDistrictMapLink").textContent=isSi?"Google Maps හි දිස්ත්‍රික්කය බලන්න ↗":"Open district in Google Maps ↗";
+  document.getElementById("selectedDistrictDirections").href="https://www.google.com/maps/dir/?api=1&destination="+query;
+  document.getElementById("selectedDistrictDirections").textContent=isSi?"ගමන් මාර්ගය බලන්න ↗":"Get directions ↗";
+  box.classList.add("open");
+ }
+ points.forEach(([en,si,lat,lon])=>{
+  const marker=L.marker([lat,lon]).addTo(map);
+  marker.bindPopup('<strong>'+en+' / '+si+'</strong><br>'+(typeof lang!=="undefined"&&lang==="si"?"විස්තර බැලීමට තෝරන්න":"Select to view details"));
+  marker.on("click",()=>showDistrictDetails(en,si));
+  marker.on("popupopen",()=>showDistrictDetails(en,si));
+ });
  setTimeout(()=>map.invalidateSize(),250);
 })();
 </script>
