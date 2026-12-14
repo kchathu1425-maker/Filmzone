@@ -332,6 +332,7 @@ section#planner .btn.light{background:#183b50!important;color:#fff!important;bor
 .district-selected-details.open{display:block}.district-selected-details h3{margin:0 0 6px;color:#a8f0d4}.district-selected-details p{margin:7px 0;color:#d2e0eb}
 .district-selected-details a{display:inline-block;margin-top:9px;margin-right:10px;padding:9px 13px;border-radius:999px;background:#d7f3e7;color:#124c39;font-weight:800}
 .district-selected-details .detail-label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#a8c4d3}
+ .district-selected-details.open{display:block!important;visibility:visible!important;opacity:1!important}.district-popup{min-width:190px;line-height:1.55;color:#17251f}.district-popup strong{display:inline-block;margin-bottom:4px}.district-popup span{display:inline-block;margin:5px 0}.district-popup a{display:inline-block;margin-top:6px;color:#145b3d;font-weight:800}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
@@ -729,21 +730,27 @@ try{const saved=localStorage.getItem("lankatrip_saved_plan");if(saved){const p=J
  function showDistrictDetails(en,si){
   const d=typeof districts!=="undefined"?districts.find(x=>x[0]===en):null;
   const high=typeof districtHighlights!=="undefined"?(districtHighlights[en]||["Local attractions","ප්‍රදේශීය ස්ථාන"]):["Local attractions","ප්‍රදේශීය ස්ථාන"];
-  const isSi=typeof lang!=="undefined"&&lang==="si";
+  const isSi=document.documentElement.lang==="si"||document.body.classList.contains("lang-si");
   const box=document.getElementById("districtSelectedDetails");
-  document.getElementById("selectedDistrictName").textContent=isSi?si:en;
-  document.getElementById("selectedDistrictProvince").textContent=d?(isSi?d[3]:d[2]):"Sri Lanka";
-  document.getElementById("selectedDistrictHighlights").textContent=(isSi?"සොයා බලන්න: ":"Places to explore: ")+(isSi?high[1]:high[0]);
+  const name=document.getElementById("selectedDistrictName"),province=document.getElementById("selectedDistrictProvince"),highlights=document.getElementById("selectedDistrictHighlights"),mapLink=document.getElementById("selectedDistrictMapLink"),directions=document.getElementById("selectedDistrictDirections");
+  if(!box||!name||!province||!highlights||!mapLink||!directions)return;
+  name.textContent=isSi?si:en;
+  province.textContent=d?(isSi?d[3]:d[2]):"Sri Lanka";
+  highlights.textContent=(isSi?"සොයා බලන්න: ":"Places to explore: ")+(isSi?high[1]:high[0]);
   const query=encodeURIComponent(en+", Sri Lanka");
-  document.getElementById("selectedDistrictMapLink").href="https://www.google.com/maps/search/?api=1&query="+query;
-  document.getElementById("selectedDistrictMapLink").textContent=isSi?"Google Maps හි දිස්ත්‍රික්කය බලන්න ↗":"Open district in Google Maps ↗";
-  document.getElementById("selectedDistrictDirections").href="https://www.google.com/maps/dir/?api=1&destination="+query;
-  document.getElementById("selectedDistrictDirections").textContent=isSi?"ගමන් මාර්ගය බලන්න ↗":"Get directions ↗";
+  mapLink.href="https://www.google.com/maps/search/?api=1&query="+query;
+  mapLink.textContent=isSi?"Google Maps හි දිස්ත්‍රික්කය බලන්න ↗":"Open district in Google Maps ↗";
+  directions.href="https://www.google.com/maps/dir/?api=1&destination="+query;
+  directions.textContent=isSi?"ගමන් මාර්ගය බලන්න ↗":"Get directions ↗";
   box.classList.add("open");
+  box.style.setProperty("display","block","important");
  }
  points.forEach(([en,si,lat,lon])=>{
+  const d=typeof districts!=="undefined"?districts.find(x=>x[0]===en):null;
+  const high=typeof districtHighlights!=="undefined"?(districtHighlights[en]||["Local attractions","ප්‍රදේශීය ස්ථාන"]):["Local attractions","ප්‍රදේශීය ස්ථාන"];
+  const isSi=document.documentElement.lang==="si"||document.body.classList.contains("lang-si");
   const marker=L.marker([lat,lon]).addTo(map);
-  marker.bindPopup('<strong>'+en+' / '+si+'</strong><br>'+(typeof lang!=="undefined"&&lang==="si"?"විස්තර බැලීමට තෝරන්න":"Select to view details"));
+  marker.bindPopup('<div class="district-popup"><strong>'+en+' / '+si+'</strong><br>'+(d?(isSi?d[3]:d[2]):"Sri Lanka")+'<br><span>'+(isSi?high[1]:high[0])+'</span><br><a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(en+", Sri Lanka")+'" target="_blank" rel="noopener noreferrer">'+(isSi?"Google Maps හි බලන්න ↗":"Open in Google Maps ↗")+'</a></div>');
   marker.on("click",()=>showDistrictDetails(en,si));
   marker.on("popupopen",()=>showDistrictDetails(en,si));
  });
