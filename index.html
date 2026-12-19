@@ -171,9 +171,9 @@ $('#shuffle').addEventListener('click',()=>{const gallery=$('.gallery');Array.fr
 
 let threeScenePrompts=[];
 function splitIntoThree(text){
- const parts=text.split(/(?<=[.!?])\\s+|\\n+/).map(x=>x.trim()).filter(Boolean);
+ const parts=text.split(/(?<=[.!?])\s+|\n+/).map(x=>x.trim()).filter(Boolean);
  if(parts.length>=3){const out=[[],[],[]];parts.forEach((p,i)=>out[Math.min(2,Math.floor(i*3/parts.length))].push(p));return out.map(a=>a.join(' '));}
- const words=text.trim().split(/\\s+/);const out=['','',''];words.forEach((w,i)=>out[Math.min(2,Math.floor(i*3/words.length))]+=(out[Math.min(2,Math.floor(i*3/words.length))]?' ':'')+w);return out;
+ const words=text.trim().split(/\s+/);const out=['','',''];words.forEach((w,i)=>out[Math.min(2,Math.floor(i*3/words.length))]+=(out[Math.min(2,Math.floor(i*3/words.length))]?' ':'')+w);return out;
 }
 function renderThreeScenes(){
  const host=$('#threeScenes');host.innerHTML='';
@@ -207,7 +207,7 @@ $('#mergeClips').addEventListener('click',async()=>{
   const base='https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
   await ffmpeg.load({coreURL:await toBlobURL(base+'/ffmpeg-core.js','text/javascript'),wasmURL:await toBlobURL(base+'/ffmpeg-core.wasm','application/wasm')});
   for(let i=0;i<3;i++)await ffmpeg.writeFile('scene'+(i+1)+'.mp4',new Uint8Array(await files[i].arrayBuffer()));
-  await ffmpeg.writeFile('list.txt',new TextEncoder().encode("file 'scene1.mp4'\\nfile 'scene2.mp4'\\nfile 'scene3.mp4'\\n"));
+  await ffmpeg.writeFile('list.txt',new TextEncoder().encode("file 'scene1.mp4'\nfile 'scene2.mp4'\nfile 'scene3.mp4'\n"));
   status.textContent='Joining your three clips in order…';
   await ffmpeg.exec(['-f','concat','-safe','0','-i','list.txt','-c','copy','-movflags','+faststart','joined.mp4']);
   const data=await ffmpeg.readFile('joined.mp4');
