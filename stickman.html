@@ -19,10 +19,11 @@
 <p class="muted">Exports WebM video (not MP4) using your browser. No AI service or daily credits. For best results, record short clips on older computers.</p>
 </section>
 <aside class="panel"><h2>Scene settings</h2><div class="controls">
-<div class="field"><label for="scene">Background</label><select id="scene"><option value="kitchen">Warm kitchen</option><option value="room">Living room</option><option value="park">Green park</option><option value="night">Night city</option><option value="plain">Plain studio</option></select></div>
+<div class="field"><label for="scene">Background</label><select id="scene"><option value="kitchen">Warm kitchen</option><option value="room">Living room</option><option value="park">Green park</option><option value="night">Night city</option><option value="beach">Sunny beach</option><option value="school">Classroom</option><option value="bedroom">Bedroom</option><option value="street">City street</option><option value="garden">Flower garden</option><option value="plain">Plain studio</option></select></div>
 <div class="field"><label for="storyMode">Story mode</label><select id="storyMode"><option value="single">Single scene</option><option value="three">3-scene mini story</option></select></div>
-<div class="field"><label for="action">Character action</label><select id="action"><option value="walk">Walk</option><option value="run">Run</option><option value="dance">Dance</option><option value="talk">Talk / gesture</option><option value="idle">Stand and react</option></select></div>
+<div class="field"><label for="action">Character action</label><select id="action"><option value="walk">Walk</option><option value="run">Run</option><option value="dance">Dance</option><option value="talk">Talk / gesture</option><option value="idle">Stand and react</option><option value="sit">Sit down</option><option value="turn">Turn around</option><option value="hug">Arm around friend</option><option value="jump">Jump happily</option><option value="wave">Wave hello</option></select></div>
 <div class="field"><label for="cast">Characters in scene</label><select id="cast"><option value="1">One character</option><option value="2">Two characters</option></select></div>
+<div class="field"><label for="girl">Character 2</label><select id="girl"><option value="girl">Girl character</option><option value="boy">Boy character</option></select></div>
 <div class="field"><label for="color">Character colour</label><input id="color" type="color" value="#f5f2f7"></div>
 <div class="field"><label for="dialogue">Dialogue / speech bubble</label><textarea id="dialogue" maxlength="100" placeholder="Hey! Where did my snack go?"></textarea></div>
 <div class="field"><label for="speaker">Speaker</label><select id="speaker"><option value="1">Character 1</option><option value="2">Character 2</option></select></div>
@@ -32,7 +33,7 @@
 <div class="field"><label for="audio">Your voice / sound (optional)</label><input id="audio" type="file" accept="audio/*"></div>
 <div class="field"><label class="muted"><input id="withCaption" type="checkbox" checked> Show caption in video</label></div>
 </div><div class="actions"><button class="btn" id="downloadFrame">Save preview image</button></div>
-<p class="muted">3-scene mode automatically moves through kitchen → living room → park. Choose Talk / gesture and add dialogue to show a speech bubble with animated mouth movement. Add your own audio for narration.</p></aside>
+<p class="muted">New actions include sitting, turning, jumping, waving and a friendly arm-around-shoulder pose. Character 2 can be a girl. Extra backgrounds include beach, classroom, bedroom, city street and flower garden.</p></aside>
 </div>
 <div class="footer">MELDORYN STUDIO · CREATE ORIGINAL STORIES</div>
 </main>
@@ -48,7 +49,7 @@ function draw(t){
  const phase=t/1000*5,a=$('action').value;
  const story=$('storyMode').value,part=story==='three'?Math.min(2,Math.floor((t/Math.max(1,duration()))*3)):0;
  const scenes=['kitchen','room','park'];const bg=story==='three'?scenes[part]:$('scene').value;
- const palettes={kitchen:['#f5d8ae','#d8a071','#8a5b43'],room:['#d4dfec','#91a3bd','#56627a'],park:['#c9ebd2','#79b98b','#3d7654'],night:['#25294e','#424a78','#1a203d'],plain:['#c9b8d6','#9582a5','#5b4b67']};
+ const palettes={kitchen:['#f5d8ae','#d8a071','#8a5b43'],room:['#d4dfec','#91a3bd','#56627a'],park:['#c9ebd2','#79b98b','#3d7654'],night:['#25294e','#424a78','#1a203d'],beach:['#a8e2f4','#f4d89b','#b98a54'],school:['#d9e9f2','#a7c1d2','#667e91'],bedroom:['#e7cfe0','#c19bb8','#765b77'],street:['#d9d9e8','#9ca4bb','#59617a'],garden:['#c8edcf','#8cc48e','#477b50'],plain:['#c9b8d6','#9582a5','#5b4b67']};
  const p=palettes[bg],g=ctx.createLinearGradient(0,0,0,640);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,360,640);
  // soft background details
  ctx.globalAlpha=.22;ctx.fillStyle='#fff';for(let i=0;i<18;i++){ctx.beginPath();ctx.arc((i*83)%360,(i*47)%330,2+(i%3),0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
@@ -74,24 +75,24 @@ function draw(t){
   for(let i=0;i<6;i++){let x=i*62-5,h=140+(i%3)*45;ctx.fillStyle='#252d52';ctx.fillRect(x,465-h,52,h);for(let j=0;j<4;j++){ctx.fillStyle='#ffdf92';ctx.fillRect(x+9+(j%2)*21,480-h+Math.floor(j/2)*30,8,11);}}
  }else{ctx.fillStyle='#e9dff0';ctx.fillRect(24,90,312,340);ctx.strokeStyle='#b6a2c5';ctx.lineWidth=3;ctx.strokeRect(24,90,312,340);}
  ctx.fillStyle=p[2];ctx.fillRect(0,465,360,175);ctx.fillStyle='#ffffff18';ctx.fillRect(0,465,360,5);
- function stickman(x,y,offset,shirt,face){
+ function stickman(x,y,offset,shirt,face,gender='boy'){
   const walk=Math.sin(phase+offset),bob=Math.abs(Math.sin((phase+offset)*2))*5;
-  ctx.save();ctx.translate(x,y+bob);if(a==='dance')ctx.rotate(Math.sin(phase+offset)*.12);
+  ctx.save();ctx.translate(x,y+bob);if(a==='turn')ctx.scale(Math.cos(phase+offset),1);if(a==='dance'||a==='jump')ctx.rotate(Math.sin(phase+offset)*.12);const seated=a==='sit';if(a==='jump')ctx.translate(0,-Math.abs(Math.sin(phase*1.8))*42);
   ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(0,102,39,8,0,0,Math.PI*2);ctx.fill();
   // legs and shoes
   const swing=a==='walk'?walk:a==='run'?walk*1.55:a==='dance'?Math.sin((phase+offset)*1.7):0;
-  line(-5,43,-18+swing*22,94,8);line(5,43,18-swing*22,94,8);
+  if(seated){line(-5,43,-12,65,8);line(5,43,16,62,8);line(-12,65,24,65,8);line(16,62,37,62,8);}else{line(-5,43,-18+swing*22,94,8);line(5,43,18-swing*22,94,8);}
   ctx.strokeStyle='#24202b';ctx.lineWidth=10;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-18+swing*22,94);ctx.lineTo(-28+swing*22,96);ctx.moveTo(18-swing*22,94);ctx.lineTo(28-swing*22,96);ctx.stroke();
   // shirt / torso
   ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-13,-37,26,76,9);ctx.fill();ctx.strokeStyle='#302438';ctx.lineWidth=2;ctx.stroke();
   // arms
   ctx.strokeStyle=$('color').value;ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();
-  if(a==='run'){ctx.moveTo(-10,-22);ctx.lineTo(-35+walk*20,-2);ctx.moveTo(10,-22);ctx.lineTo(35-walk*20,-2);}
+  if(a==='hug'){ctx.moveTo(-10,-22);ctx.lineTo(22,-8);ctx.moveTo(10,-22);ctx.lineTo(38,-18);}else if(a==='wave'){ctx.moveTo(-10,-22);ctx.lineTo(-34,18);ctx.moveTo(10,-22);ctx.lineTo(25,-66);}else if(a==='sit'){ctx.moveTo(-10,-22);ctx.lineTo(-28,12);ctx.moveTo(10,-22);ctx.lineTo(28,12);}else if(a==='run'){ctx.moveTo(-10,-22);ctx.lineTo(-35+walk*20,-2);ctx.moveTo(10,-22);ctx.lineTo(35-walk*20,-2);}
   else if(a==='dance'){ctx.moveTo(-10,-22);ctx.lineTo(-43,-58+Math.sin(phase)*12);ctx.moveTo(10,-22);ctx.lineTo(43,-58-Math.sin(phase)*12);}
   else if(a==='talk'){ctx.moveTo(-10,-22);ctx.lineTo(-34,-5+Math.sin(phase*2)*12);ctx.moveTo(10,-22);ctx.lineTo(35,-47-Math.sin(phase*2)*10);}
   else{ctx.moveTo(-10,-22);ctx.lineTo(-34,18);ctx.moveTo(10,-22);ctx.lineTo(34,18);}ctx.stroke();
   // head
-  ctx.fillStyle=$('color').value;ctx.beginPath();ctx.arc(0,-64,29,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#28222e';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle=$('color').value;ctx.beginPath();ctx.arc(0,-64,29,0,Math.PI*2);ctx.fill();if(gender==='girl'){ctx.fillStyle='#59364f';ctx.beginPath();ctx.arc(0,-77,29,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-29,-78,9,38);ctx.fillRect(20,-78,9,38);ctx.fillStyle='#ffb4d0';ctx.beginPath();ctx.arc(0,-99,6,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='#28222e';ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle='#29212d';if(face==='cool'){ctx.fillRect(-18,-72,14,6);ctx.fillRect(4,-72,14,6);}else{ctx.beginPath();ctx.arc(-10,-68,2.8,0,Math.PI*2);ctx.arc(10,-68,2.8,0,Math.PI*2);ctx.fill();}
   ctx.strokeStyle='#382632';ctx.lineWidth=2.5;ctx.beginPath();if(talkActive && Number($('speaker').value)===(x<180?1:2)){ctx.ellipse(0,-55,5,3+Math.abs(Math.sin(phase*3))*4,0,0,Math.PI*2);}else if(face==='happy')ctx.arc(0,-57,9,.15,Math.PI-.15);else if(face==='sad')ctx.arc(0,-47,9,Math.PI+.2,Math.PI*2-.2);else if(face==='surprised')ctx.ellipse(0,-54,4,7,0,0,Math.PI*2);else ctx.moveTo(-7,-54),ctx.lineTo(7,-54);ctx.stroke();
   // cheek marks
@@ -100,7 +101,7 @@ function draw(t){
  }
  const face=$('face').value;
  const talkActive=a==='talk' && Math.sin(phase*3)>-.45;
- if($('cast').value==='2'){stickman(116,365,0,'#e98c63',face);stickman(245,365,1.4,'#65a8bd',face==='happy'?'surprised':face);}
+ if($('cast').value==='2'){const together=a==='hug',move=(a==='walk'||a==='run')?Math.sin(phase)*18:0;stickman(together?145:116+move,365,0,'#e98c63',face,'boy');stickman(together?205:245-move,365,1.4,'#65a8bd',face==='happy'?'surprised':face,$('girl').value);}
  else stickman(180,365,0,'#e98c63',face);
  if($('dialogue').value.trim()&&a==='talk'){
   const target=$('speaker').value==='2'&&$('cast').value==='2'?245:180;
@@ -120,7 +121,7 @@ function play(){running=true;start=performance.now()-elapsed;$('play').textConte
 function pause(){running=false;$('play').textContent='▶ Play';}
 $('play').onclick=()=>running?pause():play();
 $('restart').onclick=()=>{elapsed=0;start=performance.now();draw(0);play();};
-['scene','storyMode','action','cast','color','face','caption','dialogue','speaker','withCaption'].forEach(id=>$(id).addEventListener('input',()=>draw(elapsed)));
+['scene','storyMode','action','cast','girl','color','face','caption','dialogue','speaker','withCaption'].forEach(id=>$(id).addEventListener('input',()=>draw(elapsed)));
 $('downloadFrame').onclick=()=>{draw(elapsed);const a=document.createElement('a');a.download='meldoryn-stickman-preview.png';a.href=c.toDataURL('image/png');a.click();};
 $('record').onclick=async()=>{
  if(recording){recorder?.stop();return;}
