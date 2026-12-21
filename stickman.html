@@ -24,6 +24,7 @@
 <div class="field"><label for="action">Character action</label><select id="action"><option value="walk">Walk</option><option value="run">Run</option><option value="dance">Dance</option><option value="talk">Talk / gesture</option><option value="idle">Stand and react</option><option value="sit">Sit down</option><option value="turn">Turn around</option><option value="hug">Arm around friend</option><option value="jump">Jump happily</option><option value="wave">Wave hello</option></select></div>
 <div class="field"><label for="cast">Characters in scene</label><select id="cast"><option value="1">One character</option><option value="2">Two characters</option></select></div>
 <div class="field"><label for="girl">Character 2</label><select id="girl"><option value="girl">Girl character</option><option value="boy">Boy character</option></select></div>
+<div class="field"><label for="outfit">Clothing style</label><select id="outfit"><option value="casual">Casual shirt</option><option value="hoodie">Hoodie</option><option value="dress">Dress</option></select></div>
 <div class="field"><label for="color">Character colour</label><input id="color" type="color" value="#f5f2f7"></div>
 <div class="field"><label for="dialogue">Dialogue / speech bubble</label><textarea id="dialogue" maxlength="100" placeholder="Hey! Where did my snack go?"></textarea></div>
 <div class="field"><label for="speaker">Speaker</label><select id="speaker"><option value="1">Character 1</option><option value="2">Character 2</option></select></div>
@@ -104,7 +105,7 @@ function draw(t){
   // head
   ctx.fillStyle=$('color').value;ctx.beginPath();ctx.arc(0,-64,29,0,Math.PI*2);ctx.fill();if(gender==='girl'){ctx.fillStyle='#59364f';ctx.beginPath();ctx.arc(0,-77,29,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-29,-78,9,38);ctx.fillRect(20,-78,9,38);ctx.fillStyle='#ffb4d0';ctx.beginPath();ctx.arc(0,-99,6,0,Math.PI*2);ctx.fill();}ctx.strokeStyle='#28222e';ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle='#29212d';if(face==='cool'){ctx.fillRect(-18,-72,14,6);ctx.fillRect(4,-72,14,6);}else{ctx.beginPath();ctx.arc(-10,-68,2.8,0,Math.PI*2);ctx.arc(10,-68,2.8,0,Math.PI*2);ctx.fill();}
-  ctx.strokeStyle='#382632';ctx.lineWidth=2.5;ctx.beginPath();if(talkActive && Number($('speaker').value)===(x<180?1:2)){ctx.ellipse(0,-55,5,3+Math.abs(Math.sin(phase*3))*4,0,0,Math.PI*2);}else if(face==='happy')ctx.arc(0,-57,9,.15,Math.PI-.15);else if(face==='sad')ctx.arc(0,-47,9,Math.PI+.2,Math.PI*2-.2);else if(face==='surprised')ctx.ellipse(0,-54,4,7,0,0,Math.PI*2);else ctx.moveTo(-7,-54),ctx.lineTo(7,-54);ctx.stroke();
+  ctx.strokeStyle='#382632';ctx.lineWidth=2.5;ctx.beginPath();if(talkActive && Number($('speaker').value)===($('cast').value==='1'?1:(x<180?1:2))){ctx.ellipse(0,-55,5,3+Math.abs(Math.sin(phase*3))*4,0,0,Math.PI*2);}else if(face==='happy')ctx.arc(0,-57,9,.15,Math.PI-.15);else if(face==='sad')ctx.arc(0,-47,9,Math.PI+.2,Math.PI*2-.2);else if(face==='surprised')ctx.ellipse(0,-54,4,7,0,0,Math.PI*2);else ctx.moveTo(-7,-54),ctx.lineTo(7,-54);ctx.stroke();
   // cheek marks
   ctx.fillStyle='#e99b9b';ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(-19,-57,4,0,Math.PI*2);ctx.arc(19,-57,4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
   ctx.restore();
