@@ -197,38 +197,41 @@ function draw(t=0){
   ctx.restore();drawName(c.name);return;
  }
  if(c.kind==='cat'){
-  // Tail behind the body
-  ctx.save();ctx.strokeStyle='#c77c38';ctx.lineWidth=22;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(63,145);ctx.bezierCurveTo(135,155,145,78,105,55+Math.sin(phase)*5);ctx.stroke();ctx.strokeStyle='#f6c17b';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(66,140);ctx.bezierCurveTo(128,146,134,83,105,61);ctx.stroke();ctx.restore();
-  // Hind legs and paws
-  for(const side of [-1,1]){ctx.save();ctx.translate(side*43,0);ctx.rotate(side*walk*.25);rr(ctx,-22,142,44,73,18);ctx.fillStyle='#d98d46';ctx.fill();ellipse(0,211,25,17,'#f2a85c');ctx.strokeStyle='#b96e37';ctx.lineWidth=2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(k*10,210);ctx.lineTo(k*10,218);ctx.stroke()}ctx.restore()}
-  // Body and chest
-  let catBody=ctx.createRadialGradient(-25,35,15,0,90,120);catBody.addColorStop(0,'#ffd69b');catBody.addColorStop(1,'#d9853e');ellipse(0,82,91,100,catBody);ellipse(0,119,48,60,'#ffe2b6');
-  // Front legs, shoulders and paws
-  for(const side of [-1,1]){ctx.save();ctx.translate(side*66,0);ctx.rotate(side*(playing?walk*.32:-.04));ctx.strokeStyle='#bd7438';ctx.lineWidth=27;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,57);ctx.lineTo(side*9,151);ctx.stroke();ellipse(side*9,158,18,15,'#f2a85c');ctx.strokeStyle='#b96e37';ctx.lineWidth=2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(side*9+k*7,155);ctx.lineTo(side*9+k*7,164);ctx.stroke()}ctx.restore()}
-  // Head, ears and face
-  ellipse(-65,-8,27,30,'#d9853e');ellipse(65,-8,27,30,'#d9853e');
-  ctx.fillStyle='#f2a85c';ctx.beginPath();ctx.moveTo(-65,20);ctx.lineTo(-92,-91);ctx.lineTo(-5,-38);ctx.fill();ctx.beginPath();ctx.moveTo(65,20);ctx.lineTo(92,-91);ctx.lineTo(5,-38);ctx.fill();
-  ctx.fillStyle='#f5c0a0';ctx.beginPath();ctx.moveTo(-67,-8);ctx.lineTo(-82,-68);ctx.lineTo(-35,-35);ctx.fill();ctx.beginPath();ctx.moveTo(67,-8);ctx.lineTo(82,-68);ctx.lineTo(35,-35);ctx.fill();
-  ellipse(-34,70,8,12,'#30243b');ellipse(34,70,8,12,'#30243b');ellipse(0,105,12,9,'#e87991');
-  ctx.strokeStyle='#51352d';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,108,23,.2,Math.PI-.2);ctx.stroke();
-  // Whiskers
-  ctx.strokeStyle='#fff0d8';ctx.lineWidth=3;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*12,110);ctx.lineTo(side*58,101);ctx.moveTo(side*12,118);ctx.lineTo(side*56,126);ctx.stroke()}
+  // Tail behind the full body
+  ctx.save();ctx.strokeStyle='#b96e37';ctx.lineWidth=24;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(60,105);ctx.bezierCurveTo(145,145,155,55,112,18+Math.sin(phase)*8);ctx.stroke();ctx.strokeStyle='#f4bd78';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(61,101);ctx.bezierCurveTo(137,135,146,61,111,25);ctx.stroke();ctx.restore();
+  // Back legs and feet
+  for(const side of [-1,1]){ctx.save();ctx.translate(side*43,0);ctx.rotate(side*walk*.28);rr(ctx,-20,128,40,78,17);ctx.fillStyle='#d98d46';ctx.fill();ellipse(0,207,25,17,'#f2a85c');ctx.strokeStyle='#b96e37';ctx.lineWidth=2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(k*10,204);ctx.lineTo(k*10,214);ctx.stroke()}ctx.restore()}
+  // Full torso and chest
+  let catBody=ctx.createRadialGradient(-25,35,15,0,83,125);catBody.addColorStop(0,'#ffdba8');catBody.addColorStop(1,'#c97838');ellipse(0,82,88,91,catBody);ellipse(0,108,43,55,'#ffe2b6');
+  // Front legs, visibly attached to shoulders
+  for(const side of [-1,1]){ctx.save();ctx.translate(side*61,12);ctx.rotate(side*(playing?walk*.32:-.04));ctx.strokeStyle='#bd7438';ctx.lineWidth=25;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,5);ctx.lineTo(side*12,111);ctx.stroke();ellipse(side*12,119,17,15,'#f2a85c');ctx.restore()}
+  // Neck and clearly separate head
+  rr(ctx,-24,-74,48,52,18);ctx.fillStyle='#d98d46';ctx.fill();
+  ellipse(0,-126,88,82,'#d98d46');ellipse(-65,-91,25,28,'#d98d46');ellipse(65,-91,25,28,'#d98d46');
+  // Ears
+  ctx.fillStyle='#f2a85c';ctx.beginPath();ctx.moveTo(-58,-145);ctx.lineTo(-83,-235);ctx.lineTo(-8,-177);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(58,-145);ctx.lineTo(83,-235);ctx.lineTo(8,-177);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#f5c0a0';ctx.beginPath();ctx.moveTo(-57,-163);ctx.lineTo(-72,-218);ctx.lineTo(-25,-180);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(57,-163);ctx.lineTo(72,-218);ctx.lineTo(25,-180);ctx.closePath();ctx.fill();
+  // Face features positioned on the head, not the torso
+  ellipse(-31,-135,9,13,'#30243b');ellipse(31,-135,9,13,'#30243b');ellipse(0,-101,12,9,'#e87991');
+  ctx.strokeStyle='#51352d';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-99,22,.2,Math.PI-.2);ctx.stroke();
+  ctx.strokeStyle='#fff0d8';ctx.lineWidth=3;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*12,-101);ctx.lineTo(side*58,-111);ctx.moveTo(side*12,-94);ctx.lineTo(side*56,-86);ctx.stroke()}
   ctx.restore();drawName(c.name);return;
  }
  if(c.kind==='robot'){
-  // Flexible antenna and head
-  ctx.fillStyle='#e9c9ff';ctx.fillRect(-7,-105,14,25);ellipse(0,-111,12,12,'#ff729f');
-  // Robot legs with articulated knees and magnetic boots
-  for(const side of [-1,1]){ctx.save();ctx.translate(side*42,0);ctx.rotate(side*walk*.28);rr(ctx,-18,113,36,72,10);ctx.fillStyle='#8eabc4';ctx.fill();ctx.strokeStyle='#4b6e9a';ctx.lineWidth=4;ctx.stroke();ellipse(0,185,12,12,'#d8e8f4');rr(ctx,-27,190,54,25,8);ctx.fillStyle='#526f91';ctx.fill();ctx.restore()}
-  // Body with chest panel
-  rr(ctx,-88,-35,176,165,30);ctx.fillStyle=ctx.createLinearGradient(-88,-35,88,130);let rg=ctx.fillStyle;rg.addColorStop(0,'#f1fbff');rg.addColorStop(.5,'#b7d5e8');rg.addColorStop(1,'#7898b6');ctx.fill();ctx.strokeStyle='#4b6e9a';ctx.lineWidth=8;ctx.stroke();
-  rr(ctx,-44,84,88,34,8);ctx.fillStyle='#7396b8';ctx.fill();for(let i=0;i<3;i++){ellipse(-23+i*23,101,5,5,['#ff729f','#ffd36d','#7de0bd'][i])}
-  // Articulated arms and gripper hands
-  for(const side of [-1,1]){ctx.save();ctx.translate(side*88,-7);ctx.rotate(side*(playing?walk*.35:-.08));ctx.strokeStyle='#557b9e';ctx.lineWidth=22;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(side*10,55);ctx.stroke();ellipse(side*10,57,14,14,'#d8e8f4');ctx.strokeStyle='#7898b6';ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(side*10,57);ctx.lineTo(side*15,104);ctx.stroke();ellipse(side*15,110,15,13,'#b7d5e8');ctx.strokeStyle='#4b6e9a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(side*8,110);ctx.lineTo(side*3,127);ctx.moveTo(side*16,110);ctx.lineTo(side*21,127);ctx.stroke();ctx.restore()}
+  // Antenna and distinct head unit
+  ctx.strokeStyle='#a8c5dc';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(0,-194);ctx.lineTo(0,-222);ctx.stroke();ellipse(0,-229,12,12,'#ff729f');
+  rr(ctx,-72,-194,144,112,25);let headG=ctx.createLinearGradient(-72,-194,72,-82);headG.addColorStop(0,'#f4fbff');headG.addColorStop(1,'#9bb9d2');ctx.fillStyle=headG;ctx.fill();ctx.strokeStyle='#4b6e9a';ctx.lineWidth=7;ctx.stroke();
   // Face screen and expression
-  rr(ctx,-88,-35,176,165,30);ctx.strokeStyle='#4b6e9a';ctx.lineWidth=8;ctx.stroke();
-  ellipse(-32,34,12,16,'#2b456b');ellipse(32,34,12,16,'#2b456b');
-  ctx.strokeStyle='#385b82';ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,75,25,.1,Math.PI-.1);ctx.stroke();
+  rr(ctx,-55,-174,110,70,16);ctx.fillStyle='#263c5c';ctx.fill();ellipse(-27,-140,10,13,'#78e6f5');ellipse(27,-140,10,13,'#78e6f5');ctx.strokeStyle='#a6efff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,-121,17,.15,Math.PI-.15);ctx.stroke();
+  // Neck joint
+  rr(ctx,-19,-82,38,30,10);ctx.fillStyle='#6f8eaa';ctx.fill();
+  // Legs behind torso with visible knees and boots
+  for(const side of [-1,1]){ctx.save();ctx.translate(side*42,0);ctx.rotate(side*walk*.28);rr(ctx,-17,119,34,67,10);ctx.fillStyle='#8eabc4';ctx.fill();ctx.strokeStyle='#4b6e9a';ctx.lineWidth=4;ctx.stroke();ellipse(0,188,13,13,'#d8e8f4');rr(ctx,-27,194,54,26,8);ctx.fillStyle='#526f91';ctx.fill();ctx.restore()}
+  // Torso with chest control panel
+  rr(ctx,-78,-58,156,190,27);let bodyG=ctx.createLinearGradient(-78,-58,78,132);bodyG.addColorStop(0,'#f1fbff');bodyG.addColorStop(.5,'#b7d5e8');bodyG.addColorStop(1,'#7898b6');ctx.fillStyle=bodyG;ctx.fill();ctx.strokeStyle='#4b6e9a';ctx.lineWidth=8;ctx.stroke();
+  rr(ctx,-42,48,84,48,9);ctx.fillStyle='#7396b8';ctx.fill();for(let i=0;i<3;i++){ellipse(-23+i*23,72,6,6,['#ff729f','#ffd36d','#7de0bd'][i])}
+  // Separate articulated arms, elbows and gripper hands
+  for(const side of [-1,1]){ctx.save();ctx.translate(side*77,-42);ctx.rotate(side*(playing?walk*.32:-.05));ctx.strokeStyle='#557b9e';ctx.lineWidth=23;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(side*13,53);ctx.stroke();ellipse(side*13,55,14,14,'#d8e8f4');ctx.strokeStyle='#7898b6';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(side*13,55);ctx.lineTo(side*18,103);ctx.stroke();ellipse(side*18,111,15,13,'#b7d5e8');ctx.strokeStyle='#4b6e9a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(side*10,111);ctx.lineTo(side*4,128);ctx.moveTo(side*19,111);ctx.lineTo(side*24,128);ctx.stroke();ctx.restore()}
   ctx.restore();drawName(c.name);return;
  }
  if(c.kind==='girl'){
