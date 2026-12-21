@@ -31,7 +31,7 @@
 <div class="field"><label for="skinColor">Skin color</label><input id="skinColor" type="color" value="#f2bd91"></div>
 <div class="field"><label for="clothColor">Clothing color</label><input id="clothColor" type="color" value="#385bd8"></div>
 <div class="field"><label for="eyeColor">Eye color</label><input id="eyeColor" type="color" value="#573521"></div>
-<div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Cozy room</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
+<div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Simple room</option><option value="bedroom">Bedroom</option><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="shopping">Shopping mall</option><option value="store">Supermarket</option><option value="street">Town street</option><option value="cafe">Cafe</option><option value="school">Classroom</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
 <div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div>
@@ -43,16 +43,62 @@ let playing=false,raf=0,startTime=0,recording=false;
 const cfg=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
-function background(type,t){let g=ctx.createLinearGradient(0,0,0,540);if(type==='sunset'){g.addColorStop(0,'#5a6db5');g.addColorStop(.6,'#f7a77f');g.addColorStop(1,'#f6d39a')}else if(type==='park'){g.addColorStop(0,'#91d7ed');g.addColorStop(1,'#5aa86a')}else if(type==='space'){g.addColorStop(0,'#11163d');g.addColorStop(1,'#552d78')}else if(type==='room'){g.addColorStop(0,'#e7b8a6');g.addColorStop(1,'#7f5b88')}else{g.addColorStop(0,'#c5b8ff');g.addColorStop(1,'#f6c7e5')}ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
+function background(type,t){let g=ctx.createLinearGradient(0,0,0,540);if(type==='sunset'){g.addColorStop(0,'#5a6db5');g.addColorStop(.6,'#f7a77f');g.addColorStop(1,'#f6d39a')}else if(type==='park'){g.addColorStop(0,'#91d7ed');g.addColorStop(1,'#5aa86a')}else if(type==='space'){g.addColorStop(0,'#11163d');g.addColorStop(1,'#552d78')}else if(['room','bedroom','living','kitchen','cafe','school'].includes(type)){g.addColorStop(0,'#f4d9c8');g.addColorStop(1,'#9c789e')}else if(type==='shopping'||type==='store'){g.addColorStop(0,'#c8e9f5');g.addColorStop(1,'#e8d7ef')}else if(type==='street'){g.addColorStop(0,'#9ed5f0');g.addColorStop(1,'#f4d5a5')}else{g.addColorStop(0,'#c5b8ff');g.addColorStop(1,'#f6c7e5')}ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
 if(type==='sunset'){ellipse(760,145,68,68,'#ffe9a6');ctx.fillStyle='#d77e79';ctx.fillRect(0,400,960,140)}
 if(type==='park'){ctx.fillStyle='#4b9a61';ctx.fillRect(0,410,960,130);for(let i=0;i<9;i++){ellipse(70+i*110,340-(i%3)*22,48,55,'#397e58');}}
 if(type==='space'){for(let i=0;i<55;i++){let x=(i*173)%960,y=(i*97)%380;ellipse(x,y,2+(i%3),2+(i%3),'#fff3c4')}ellipse(790,155,55,55,'#b38de7')}
 if(type==='room'){ctx.fillStyle='#9a6f8c';ctx.fillRect(0,400,960,140);ctx.fillStyle='#f7d8b8';ctx.fillRect(80,70,190,170);ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.strokeRect(80,70,190,170)}
+if(type==='bedroom'){
+ ctx.fillStyle='#d9b6a9';ctx.fillRect(0,0,960,390);ctx.fillStyle='#8b637e';ctx.fillRect(0,390,960,150);
+ ctx.fillStyle='#fff0d8';ctx.fillRect(95,75,220,155);ctx.strokeStyle='#fff';ctx.lineWidth=9;ctx.strokeRect(95,75,220,155);ctx.beginPath();ctx.moveTo(205,75);ctx.lineTo(205,230);ctx.moveTo(95,152);ctx.lineTo(315,152);ctx.stroke();
+ ctx.fillStyle='#9b6b91';rr(ctx,560,295,310,160,20);ctx.fill();ctx.fillStyle='#f4c5d5';rr(ctx,540,270,350,90,24);ctx.fill();ctx.fillStyle='#fff0dc';rr(ctx,565,270,110,62,16);ctx.fill();ctx.fillStyle='#d8a5bb';ctx.fillRect(550,420,360,18);
+ ctx.fillStyle='#d7b8a0';ctx.fillRect(690,455,22,55);ctx.fillRect(850,455,22,55);
+}
+if(type==='living'){
+ ctx.fillStyle='#e8d4bd';ctx.fillRect(0,0,960,390);ctx.fillStyle='#9c7868';ctx.fillRect(0,390,960,150);
+ ctx.fillStyle='#f8e8c8';ctx.fillRect(90,65,190,145);ctx.strokeStyle='#fff';ctx.lineWidth=9;ctx.strokeRect(90,65,190,145);
+ ctx.fillStyle='#527d8b';rr(ctx,330,265,420,155,28);ctx.fill();ctx.fillStyle='#6d9aa0';rr(ctx,300,235,480,100,26);ctx.fill();
+ ctx.fillStyle='#e9b6a0';rr(ctx,365,250,105,75,16);ctx.fill();rr(ctx,610,250,105,75,16);ctx.fill();
+ ctx.fillStyle='#9b7354';ctx.fillRect(420,420,250,22);ctx.fillRect(440,442,14,48);ctx.fillRect(640,442,14,48);
+ ctx.fillStyle='#5c8b61';ctx.fillRect(820,285,18,120);ellipse(830,260,58,65,'#4b9568');
+}
+if(type==='kitchen'){
+ ctx.fillStyle='#f2dfc5';ctx.fillRect(0,0,960,390);ctx.fillStyle='#a77b62';ctx.fillRect(0,390,960,150);
+ ctx.fillStyle='#d7edf0';ctx.fillRect(80,65,210,155);ctx.strokeStyle='#fff';ctx.lineWidth=9;ctx.strokeRect(80,65,210,155);
+ ctx.fillStyle='#a5c3bd';ctx.fillRect(0,285,960,32);ctx.fillStyle='#8a5c4c';ctx.fillRect(0,317,960,100);
+ for(let x=65;x<940;x+=175){ctx.fillStyle='#f0e7d6';ctx.fillRect(x,325,140,78);ctx.strokeStyle='#6e5149';ctx.lineWidth=3;ctx.strokeRect(x,325,140,78);ctx.fillStyle='#d8c3aa';ctx.fillRect(x+55,345,28,5);}
+ ctx.fillStyle='#4e505d';rr(ctx,650,195,150,85,12);ctx.fill();ctx.fillStyle='#d7e0e1';ctx.fillRect(675,208,100,48);ctx.fillStyle='#fff';ellipse(700,230,8,8,'#fff');ellipse(750,230,8,8,'#fff');
+}
+if(type==='shopping'||type==='store'){
+ ctx.fillStyle='#f8f2f0';ctx.fillRect(0,0,960,540);
+ ctx.fillStyle='#ef6c91';ctx.fillRect(0,0,960,76);ctx.fillStyle='#fff';ctx.font='bold 34px system-ui';ctx.textAlign='center';ctx.fillText(type==='store'?'FRESH MARKET':'SHOPPING CENTER',480,51);ctx.textAlign='start';
+ ctx.fillStyle='#d7e8ee';ctx.fillRect(0,76,960,330);ctx.fillStyle='#c6b5cf';ctx.fillRect(0,406,960,134);
+ for(let i=0;i<3;i++){let x=70+i*300;ctx.fillStyle='#fff';rr(ctx,x,135,220,230,12);ctx.fill();ctx.fillStyle=['#f6b65d','#7bc5bb','#d58bb1'][i];ctx.fillRect(x,135,220,32);for(let j=0;j<3;j++){ctx.fillStyle=['#e8a5a5','#e8d18b','#8fc1e1'][j];rr(ctx,x+18+j*65,205,48,110,8);ctx.fill();}}
+ ctx.fillStyle='#fff';ctx.fillRect(0,385,960,20);
+}
+if(type==='street'){
+ ctx.fillStyle='#9ed7f1';ctx.fillRect(0,0,960,330);ctx.fillStyle='#d6bd9b';ctx.fillRect(0,330,960,210);ctx.fillStyle='#6d6b78';ctx.fillRect(0,430,960,110);ctx.fillStyle='#fff1c4';for(let x=30;x<960;x+=150)ctx.fillRect(x,480,75,8);
+ for(let i=0;i<5;i++){let x=i*210-25;ctx.fillStyle=['#f4a77f','#8eb6d4','#e9c36e'][i%3];ctx.fillRect(x,180,145,250);ctx.fillStyle='#fff0c9';for(let j=0;j<3;j++)ctx.fillRect(x+18+j*42,215,24,38);ctx.fillStyle='#9b5e66';ctx.fillRect(x-8,165,160,20);}
+ ctx.fillStyle='#53885e';ellipse(820,220,65,75,'#4e9565');ctx.fillStyle='#79553d';ctx.fillRect(812,260,16,170);
+}
+if(type==='cafe'){
+ ctx.fillStyle='#f1d8c0';ctx.fillRect(0,0,960,390);ctx.fillStyle='#805d58';ctx.fillRect(0,390,960,150);
+ ctx.fillStyle='#b7d9e6';ctx.fillRect(90,65,220,175);ctx.strokeStyle='#fff';ctx.lineWidth=10;ctx.strokeRect(90,65,220,175);
+ ctx.fillStyle='#754a43';ctx.fillRect(0,280,960,35);ctx.fillStyle='#c18b66';ctx.fillRect(0,315,960,105);
+ ctx.fillStyle='#f4e1c5';ctx.fillRect(360,340,260,18);ctx.fillRect(385,358,15,95);ctx.fillRect(580,358,15,95);
+ ctx.fillStyle='#fff';ellipse(490,330,38,8,'#fff');ctx.fillStyle='#9a5a48';rr(ctx,470,300,40,30,5);ctx.fill();
+ ctx.fillStyle='#fff0d8';ctx.font='bold 28px system-ui';ctx.fillText('CAFE',770,90);
+}
+if(type==='school'){
+ ctx.fillStyle='#e9d8b9';ctx.fillRect(0,0,960,390);ctx.fillStyle='#9a765e';ctx.fillRect(0,390,960,150);
+ ctx.fillStyle='#386b59';rr(ctx,210,65,540,190,8);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 30px system-ui';ctx.fillText('TODAY\'S LESSON',350,115);
+ ctx.fillStyle='#d5a66c';for(let x=90;x<900;x+=260){rr(ctx,x,320,190,32,7);ctx.fill();ctx.fillRect(x+18,352,12,80);ctx.fillRect(x+160,352,12,80);}
+}
 if(type==='plain'){ctx.fillStyle='#ffffff22';ellipse(780,110,120,120,'#ffffff30')}
 const opt=cfg(),live=opt.sceneMotion!=='off',sp=Number(opt.motionSpeed||100)/100;
 if(live){
  // Soft moving clouds across every outdoor scene
- if(type!=='room'&&type!=='space'){
+ if(!['room','bedroom','living','kitchen','shopping','store','street','cafe','school','space'].includes(type)){
   for(let i=0;i<4;i++){let x=((i*285+t*.018*sp)%1160)-100,y=75+(i%2)*72;ctx.globalAlpha=.22;ellipse(x,y,54,18,'#fff');ellipse(x+28,y-9,36,22,'#fff');ellipse(x+58,y,48,17,'#fff');}ctx.globalAlpha=1;
  }
  if(type==='sunset'){
@@ -69,9 +115,10 @@ if(live){
   for(let i=0;i<55;i++){let x=(i*173)%960,y=(i*97)%380;let a=.35+.65*(.5+.5*Math.sin(t/360*sp+i));ctx.globalAlpha=a;ellipse(x,y,1.5+(i%3),1.5+(i%3),'#fff7c9');}ctx.globalAlpha=1;
   ctx.strokeStyle='#b8a5ff';ctx.globalAlpha=.35;ctx.lineWidth=2;ctx.beginPath();ctx.arc(790,155,75+Math.sin(t/600*sp)*5,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
  }
- if(type==='room'){
+ if(['room','bedroom','living','kitchen','cafe','school'].includes(type)){
   ctx.globalAlpha=.12+.08*Math.sin(t/500*sp);ellipse(175,150,95,95,'#fff3b0');ctx.globalAlpha=1;
  }
+ if(type==='shopping'||type==='store'){ctx.globalAlpha=.2+.12*Math.sin(t/300*sp);for(let x=120;x<920;x+=300)ellipse(x,105,45,10,'#fff');ctx.globalAlpha=1;}
 }
 const fx=opt.weather||'none';
 if(fx!=='none'){
