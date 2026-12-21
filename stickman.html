@@ -6,30 +6,33 @@
 <title>Stickman Studio — MELDORYN</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0712;--panel:#171020;--line:#382744;--text:#f8f2fc;--muted:#b6a8c3;--pink:#ff477d;--purple:#9955ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#48205b,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Arial}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.1em}.brand small{display:block;color:#b9a6c9;font-size:9px;letter-spacing:.25em}.btn{border:1px solid #533b60;background:#21172b;color:#fff;border-radius:10px;padding:9px 13px;font-weight:750}.primary{border:0;background:linear-gradient(100deg,var(--pink),var(--purple))}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#1b1425,#110d19);border:1px solid var(--line);border-radius:16px;padding:16px}.preview{background:#090711;border:1px solid #40304b;border-radius:12px;overflow:hidden}.preview canvas{width:100%;display:block;aspect-ratio:9/16;max-height:640px;object-fit:contain;background:#14101b}.controls{display:grid;gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:#c6b8d1;font-weight:750}.field select,.field input[type=text],.field input[type=number]{width:100%;background:#100b18;border:1px solid #4b3855;border-radius:8px;padding:9px;color:#fff}.field input[type=color]{width:100%;height:38px;background:#100b18;border:1px solid #4b3855;border-radius:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.status{min-height:20px;color:#ffd0e2;font-size:11px;margin-top:10px}.tag{display:inline-block;border:1px solid #5b3a60;border-radius:99px;padding:4px 9px;color:#eac4dc;font-size:10px}.back{color:#f0b4d4;text-decoration:none;font-size:12px}.range{width:100%}h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:5px 0 8px}h2{font-size:15px;margin:0 0 12px}.title{margin-bottom:18px}.footer{color:#8e809a;text-align:center;font-size:10px;margin:20px 0}@media(max-width:780px){.layout{grid-template-columns:1fr}.wrap{padding:13px}.preview canvas{max-height:560px}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#48205b,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Arial}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.1em}.brand small{display:block;color:#b9a6c9;font-size:9px;letter-spacing:.25em}.btn{border:1px solid #533b60;background:#21172b;color:#fff;border-radius:10px;padding:9px 13px;font-weight:750}.primary{border:0;background:linear-gradient(100deg,var(--pink),var(--purple))}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#1b1425,#110d19);border:1px solid var(--line);border-radius:16px;padding:16px}.preview{background:#090711;border:1px solid #40304b;border-radius:12px;overflow:hidden}.preview canvas{width:100%;display:block;aspect-ratio:9/16;max-height:640px;object-fit:contain;background:#14101b}.controls{display:grid;gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:#c6b8d1;font-weight:750}.field select,.field input[type=text],.field input[type=number]{width:100%;background:#100b18;border:1px solid #4b3855;border-radius:8px;padding:9px;color:#fff}.field input[type=color]{width:100%;height:38px;background:#100b18;border:1px solid #4b3855;border-radius:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.status{min-height:20px;color:#ffd0e2;font-size:11px;margin-top:10px}.tag{display:inline-block;border:1px solid #5b3a60;border-radius:99px;padding:4px 9px;color:#eac4dc;font-size:10px}.back{color:#f0b4d4;text-decoration:none;font-size:12px}.range{width:100%}.field textarea{width:100%;min-height:62px;resize:vertical;background:#100b18;border:1px solid #4b3855;border-radius:8px;padding:9px;color:#fff;font:inherit}h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:5px 0 8px}h2{font-size:15px;margin:0 0 12px}.title{margin-bottom:18px}.footer{color:#8e809a;text-align:center;font-size:10px;margin:20px 0}@media(max-width:780px){.layout{grid-template-columns:1fr}.wrap{padding:13px}.preview canvas{max-height:560px}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="top"><div class="brand">MELDORYN<small>STICKMAN STUDIO · FREE CREATOR</small></div><a class="back" href="index.html">← Back to MELDORYN Studio</a></header>
-<section class="title"><span class="tag">NO AI CREDITS · RUNS IN YOUR BROWSER</span><h1>Make a little story move.</h1><div class="muted">Build a simple stickman scene, preview the animation, add your own audio and record a video locally.</div></section>
+<section class="title"><span class="tag">NO AI CREDITS · RUNS IN YOUR BROWSER</span><h1>Make a little story move.</h1><div class="muted">Create a short animated story with moving characters, dialogue bubbles, scene changes and your own audio.</div></section>
 <div class="layout">
 <section class="panel"><h2>Live animation preview · 9:16</h2><div class="preview"><canvas id="stage" width="360" height="640"></canvas></div>
 <div class="actions"><button class="btn" id="play">Ⅱ Pause</button><button class="btn" id="restart">↺ Restart</button><button class="btn primary" id="record">● Record video</button></div>
 <div class="status" id="status" aria-live="polite">Ready. Press Play to preview your scene.</div>
-<p class="muted">Recording exports a WebM video using your browser. This page does not call an AI service or use daily credits. Video export may take time on older computers.</p>
+<p class="muted">Exports WebM video (not MP4) using your browser. No AI service or daily credits. For best results, record short clips on older computers.</p>
 </section>
 <aside class="panel"><h2>Scene settings</h2><div class="controls">
 <div class="field"><label for="scene">Background</label><select id="scene"><option value="kitchen">Warm kitchen</option><option value="room">Living room</option><option value="park">Green park</option><option value="night">Night city</option><option value="plain">Plain studio</option></select></div>
+<div class="field"><label for="storyMode">Story mode</label><select id="storyMode"><option value="single">Single scene</option><option value="three">3-scene mini story</option></select></div>
 <div class="field"><label for="action">Character action</label><select id="action"><option value="walk">Walk</option><option value="run">Run</option><option value="dance">Dance</option><option value="talk">Talk / gesture</option><option value="idle">Stand and react</option></select></div>
 <div class="field"><label for="cast">Characters in scene</label><select id="cast"><option value="1">One character</option><option value="2">Two characters</option></select></div>
 <div class="field"><label for="color">Character colour</label><input id="color" type="color" value="#f5f2f7"></div>
+<div class="field"><label for="dialogue">Dialogue / speech bubble</label><textarea id="dialogue" maxlength="100" placeholder="Hey! Where did my snack go?"></textarea></div>
+<div class="field"><label for="speaker">Speaker</label><select id="speaker"><option value="1">Character 1</option><option value="2">Character 2</option></select></div>
 <div class="field"><label for="face">Face expression</label><select id="face"><option value="happy">Happy</option><option value="surprised">Surprised</option><option value="sad">Sad</option><option value="cool">Cool</option></select></div>
 <div class="field"><label for="duration">Clip length: <span id="durLabel">6</span> seconds</label><input class="range" id="duration" type="range" min="3" max="12" value="6"></div>
 <div class="field"><label for="caption">Story caption (optional)</label><input id="caption" type="text" maxlength="70" placeholder="Oops! Where is my breakfast?"></div>
 <div class="field"><label for="audio">Your voice / sound (optional)</label><input id="audio" type="file" accept="audio/*"></div>
 <div class="field"><label class="muted"><input id="withCaption" type="checkbox" checked> Show caption in video</label></div>
 </div><div class="actions"><button class="btn" id="downloadFrame">Save preview image</button></div>
-<p class="muted">Tip: start with a 3–6 second clip for smoother recording on a low-powered PC. Audio is played during recording if a file is selected.</p></aside>
+<p class="muted">3-scene mode automatically moves through kitchen → living room → park. Choose Talk / gesture and add dialogue to show a speech bubble with animated mouth movement. Add your own audio for narration.</p></aside>
 </div>
 <div class="footer">MELDORYN STUDIO · CREATE ORIGINAL STORIES</div>
 </main>
@@ -42,7 +45,9 @@ $('duration').addEventListener('input',()=> $('durLabel').textContent=$('duratio
 $('audio').addEventListener('change',()=>{if(audioObj)URL.revokeObjectURL(audioObj);audioObj=$('audio').files[0]?URL.createObjectURL($('audio').files[0]):null;});
 function line(x1,y1,x2,y2,w=7){ctx.lineWidth=w;ctx.lineCap='round';ctx.strokeStyle=$('color').value;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
 function draw(t){
- const bg=$('scene').value,phase=t/1000*5,a=$('action').value;
+ const phase=t/1000*5,a=$('action').value;
+ const story=$('storyMode').value,part=story==='three'?Math.min(2,Math.floor((t/Math.max(1,duration()))*3)):0;
+ const scenes=['kitchen','room','park'];const bg=story==='three'?scenes[part]:$('scene').value;
  const palettes={kitchen:['#f5d8ae','#d8a071','#8a5b43'],room:['#d4dfec','#91a3bd','#56627a'],park:['#c9ebd2','#79b98b','#3d7654'],night:['#25294e','#424a78','#1a203d'],plain:['#c9b8d6','#9582a5','#5b4b67']};
  const p=palettes[bg],g=ctx.createLinearGradient(0,0,0,640);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,360,640);
  // soft background details
@@ -88,21 +93,34 @@ function draw(t){
   // head
   ctx.fillStyle=$('color').value;ctx.beginPath();ctx.arc(0,-64,29,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#28222e';ctx.lineWidth=2;ctx.stroke();
   ctx.fillStyle='#29212d';if(face==='cool'){ctx.fillRect(-18,-72,14,6);ctx.fillRect(4,-72,14,6);}else{ctx.beginPath();ctx.arc(-10,-68,2.8,0,Math.PI*2);ctx.arc(10,-68,2.8,0,Math.PI*2);ctx.fill();}
-  ctx.strokeStyle='#382632';ctx.lineWidth=2.5;ctx.beginPath();if(face==='happy')ctx.arc(0,-57,9,.15,Math.PI-.15);else if(face==='sad')ctx.arc(0,-47,9,Math.PI+.2,Math.PI*2-.2);else if(face==='surprised')ctx.ellipse(0,-54,4,7,0,0,Math.PI*2);else ctx.moveTo(-7,-54),ctx.lineTo(7,-54);ctx.stroke();
+  ctx.strokeStyle='#382632';ctx.lineWidth=2.5;ctx.beginPath();if(talkActive && Number($('speaker').value)===(x<180?1:2)){ctx.ellipse(0,-55,5,3+Math.abs(Math.sin(phase*3))*4,0,0,Math.PI*2);}else if(face==='happy')ctx.arc(0,-57,9,.15,Math.PI-.15);else if(face==='sad')ctx.arc(0,-47,9,Math.PI+.2,Math.PI*2-.2);else if(face==='surprised')ctx.ellipse(0,-54,4,7,0,0,Math.PI*2);else ctx.moveTo(-7,-54),ctx.lineTo(7,-54);ctx.stroke();
   // cheek marks
   ctx.fillStyle='#e99b9b';ctx.globalAlpha=.55;ctx.beginPath();ctx.arc(-19,-57,4,0,Math.PI*2);ctx.arc(19,-57,4,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
   ctx.restore();
  }
  const face=$('face').value;
+ const talkActive=a==='talk' && Math.sin(phase*3)>-.45;
  if($('cast').value==='2'){stickman(116,365,0,'#e98c63',face);stickman(245,365,1.4,'#65a8bd',face==='happy'?'surprised':face);}
  else stickman(180,365,0,'#e98c63',face);
+ if($('dialogue').value.trim()&&a==='talk'){
+  const target=$('speaker').value==='2'&&$('cast').value==='2'?245:180;
+  const bx=Math.max(12,Math.min(190,target-75)),by=205;
+  ctx.fillStyle='#fffdf8';ctx.strokeStyle='#382744';ctx.lineWidth=2;
+  ctx.beginPath();ctx.roundRect(bx,by,158,68,12);ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(target,273);ctx.lineTo(target-8,286);ctx.lineTo(target+9,273);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#24172c';ctx.font='bold 12px system-ui';ctx.textAlign='center';
+  const words=$('dialogue').value.trim().split(' ');let lineText='',yy=230;
+  for(const word of words){const test=lineText?lineText+' '+word:word;if(ctx.measureText(test).width>138){ctx.fillText(lineText,bx+79,yy);yy+=17;lineText=word;}else lineText=test;}
+  if(lineText)ctx.fillText(lineText,bx+79,yy);
+ }
+ if(story==='three'){ctx.fillStyle='#21152b';ctx.globalAlpha=.75;ctx.fillRect(12,18,90,27);ctx.globalAlpha=1;ctx.fillStyle='#fff';ctx.font='bold 12px system-ui';ctx.textAlign='left';ctx.fillText('SCENE '+(part+1)+' / 3',22,36);}
  if($('withCaption').checked&&$('caption').value.trim()){ctx.font='bold 19px system-ui';ctx.textAlign='center';ctx.lineWidth=5;ctx.strokeStyle='#160f20';ctx.strokeText($('caption').value.trim(),180,570,320);ctx.fillStyle='#fff';ctx.fillText($('caption').value.trim(),180,570,320);}
 }function loop(now){if(running){elapsed=now-start;draw(elapsed);}raf=requestAnimationFrame(loop);}
 function play(){running=true;start=performance.now()-elapsed;$('play').textContent='Ⅱ Pause';}
 function pause(){running=false;$('play').textContent='▶ Play';}
 $('play').onclick=()=>running?pause():play();
 $('restart').onclick=()=>{elapsed=0;start=performance.now();draw(0);play();};
-['scene','action','cast','color','face','caption','withCaption'].forEach(id=>$(id).addEventListener('input',()=>draw(elapsed)));
+['scene','storyMode','action','cast','color','face','caption','dialogue','speaker','withCaption'].forEach(id=>$(id).addEventListener('input',()=>draw(elapsed)));
 $('downloadFrame').onclick=()=>{draw(elapsed);const a=document.createElement('a');a.download='meldoryn-stickman-preview.png';a.href=c.toDataURL('image/png');a.click();};
 $('record').onclick=async()=>{
  if(recording){recorder?.stop();return;}
