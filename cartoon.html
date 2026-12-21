@@ -197,29 +197,46 @@ function draw(t=0){
   ctx.restore();drawName(c.name);return;
  }
  if(c.kind==='cat'){
-  // Curved fluffy tail behind the character
-  ctx.save();ctx.lineCap='round';ctx.strokeStyle='#a95e2d';ctx.lineWidth=27;ctx.beginPath();ctx.moveTo(62,105);ctx.bezierCurveTo(133,142,164,83,130,38+Math.sin(phase)*7);ctx.stroke();ctx.strokeStyle='#e9a45e';ctx.lineWidth=17;ctx.beginPath();ctx.moveTo(62,101);ctx.bezierCurveTo(130,135,155,82,128,42);ctx.stroke();ctx.restore();
-  // Two sturdy back legs with rounded paws
-  for(const side of [-1,1]){ctx.save();ctx.translate(side*42,0);ctx.rotate(side*walk*.22);rr(ctx,-21,130,42,77,18);let lg=ctx.createLinearGradient(-20,130,20,207);lg.addColorStop(0,'#e7a15a');lg.addColorStop(1,'#b96c36');ctx.fillStyle=lg;ctx.fill();ellipse(0,207,27,17,'#e7a15a');ctx.strokeStyle='#a85d30';ctx.lineWidth=2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(k*10,205);ctx.lineTo(k*10,214);ctx.stroke()}ctx.restore()}
-  // Rounded body with a soft belly patch
-  let fur=ctx.createRadialGradient(-35,28,12,0,88,132);fur.addColorStop(0,'#ffd59a');fur.addColorStop(.65,'#e59a50');fur.addColorStop(1,'#ad5e30');ellipse(0,82,87,91,fur);ellipse(0,108,47,57,'#ffe5bd');
-  // Front legs and paws, kept outside the belly
-  for(const side of [-1,1]){ctx.save();ctx.translate(side*62,7);ctx.rotate(side*(playing?walk*.3:-.035));ctx.lineCap='round';ctx.strokeStyle='#b66a36';ctx.lineWidth=27;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(side*5,43,side*12,103);ctx.stroke();ctx.strokeStyle='#e7a15a';ctx.lineWidth=20;ctx.stroke();ellipse(side*12,111,18,16,'#f0b36e');ctx.strokeStyle='#a85d30';ctx.lineWidth=2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(side*12+k*7,109);ctx.lineTo(side*12+k*7,117);ctx.stroke()}ctx.restore()}
-  // Neck and large rounded head
-  rr(ctx,-27,-83,54,48,18);ctx.fillStyle='#d98743';ctx.fill();
-  let head=ctx.createRadialGradient(-32,-190,12,0,-145,118);head.addColorStop(0,'#ffd08f');head.addColorStop(.7,'#e59a50');head.addColorStop(1,'#b96935');ellipse(0,-151,91,87,head);
-  // Ears with dark outer edges and pink inner fur
-  ctx.fillStyle='#b96935';ctx.beginPath();ctx.moveTo(-65,-202);ctx.quadraticCurveTo(-91,-244,-99,-251);ctx.quadraticCurveTo(-105,-187,-53,-123);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(65,-202);ctx.quadraticCurveTo(91,-244,99,-251);ctx.quadraticCurveTo(105,-187,53,-123);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#f4b0a0';ctx.beginPath();ctx.moveTo(-67,-198);ctx.lineTo(-91,-236);ctx.lineTo(-61,-151);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(67,-198);ctx.lineTo(91,-236);ctx.lineTo(61,-151);ctx.closePath();ctx.fill();
-  // Soft cheeks, expressive eyes and eyebrows
-  ellipse(-42,-130,27,20,'#f7bd83');ellipse(42,-130,27,20,'#f7bd83');
-  for(const side of [-1,1]){ellipse(side*32,-166,13,18,'#fff8e9');ellipse(side*32+2,-164,7,12,'#4b382e');ellipse(side*34,-169,3.5,5,'#fff');ctx.strokeStyle='#8b4d2b';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(side*47,-190);ctx.quadraticCurveTo(side*32,-198,side*17,-190);ctx.stroke()}
-  // Muzzle, tiny nose, smile and whiskers
-  ellipse(-13,-126,19,15,'#fff0d9');ellipse(13,-126,19,15,'#fff0d9');ctx.fillStyle='#d96f83';ctx.beginPath();ctx.moveTo(-9,-137);ctx.quadraticCurveTo(0,-145,9,-137);ctx.quadraticCurveTo(7,-127,0,-128);ctx.quadraticCurveTo(-7,-127,-9,-137);ctx.fill();
-  ctx.strokeStyle='#75432f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-128);ctx.lineTo(0,-117);ctx.moveTo(0,-117);ctx.quadraticCurveTo(-12,-105,-20,-115);ctx.moveTo(0,-117);ctx.quadraticCurveTo(12,-105,20,-115);ctx.stroke();
-  ctx.strokeStyle='#fff4e2';ctx.lineWidth=2.5;for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*27,-126);ctx.lineTo(side*73,-139);ctx.moveTo(side*29,-119);ctx.lineTo(side*76,-119);ctx.moveTo(side*27,-112);ctx.lineTo(side*69,-99);ctx.stroke()}
-  // Small forehead stripes and toe details
-  ctx.strokeStyle='#a95e2d';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-15,-222);ctx.lineTo(-9,-208);ctx.moveTo(0,-227);ctx.lineTo(0,-211);ctx.moveTo(15,-222);ctx.lineTo(9,-208);ctx.stroke();
+  // Fluffy tail with a warm highlight and darker rings
+  ctx.save();ctx.lineCap='round';ctx.strokeStyle='#a95e2d';ctx.lineWidth=29;ctx.beginPath();ctx.moveTo(61,100);ctx.bezierCurveTo(126,148,170,91,132,35+Math.sin(phase)*7);ctx.stroke();ctx.strokeStyle='#efad68';ctx.lineWidth=19;ctx.beginPath();ctx.moveTo(61,97);ctx.bezierCurveTo(126,139,160,88,130,40);ctx.stroke();ctx.strokeStyle='#b96d3b';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(145,91);ctx.quadraticCurveTo(154,78,145,61);ctx.stroke();ctx.restore();
+  // Back legs, paws and toe grooves
+  for(const side of [-1,1]){ctx.save();ctx.translate(side*43,0);ctx.rotate(side*walk*.22);let leg=ctx.createLinearGradient(-20,130,20,211);leg.addColorStop(0,'#efb36f');leg.addColorStop(1,'#bd713b');rr(ctx,-22,125,44,83,19);ctx.fillStyle=leg;ctx.fill();ellipse(0,207,28,18,'#eaa35e');ctx.strokeStyle='#a95f32';ctx.lineWidth=2.5;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(k*10,204);ctx.quadraticCurveTo(k*11,211,k*10,216);ctx.stroke()}ctx.restore()}
+  // Main body with layered fur shading and chest/belly patches
+  let fur=ctx.createRadialGradient(-37,23,10,0,83,137);fur.addColorStop(0,'#ffd99e');fur.addColorStop(.55,'#e9a05a');fur.addColorStop(1,'#a95b30');ellipse(0,79,91,94,fur);
+  ellipse(0,106,51,59,'#ffe9ca');ellipse(0,72,42,31,'#f8d8ad');
+  // Fine fur strokes along shoulders and sides
+  ctx.strokeStyle='#b96b39';ctx.lineWidth=2;ctx.lineCap='round';for(let i=0;i<7;i++){let y=16+i*17;ctx.beginPath();ctx.moveTo(-76,y);ctx.quadraticCurveTo(-88,y+8,-80,y+17);ctx.moveTo(76,y);ctx.quadraticCurveTo(88,y+8,80,y+17);ctx.stroke()}
+  // Front legs with rounded paws and individual toes
+  for(const side of [-1,1]){ctx.save();ctx.translate(side*63,5);ctx.rotate(side*(playing?walk*.3:-.035));ctx.lineCap='round';ctx.strokeStyle='#ad6234';ctx.lineWidth=29;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(side*7,44,side*12,101);ctx.stroke();ctx.strokeStyle='#e9a15b';ctx.lineWidth=21;ctx.stroke();ellipse(side*12,109,20,17,'#f1b56f');ctx.strokeStyle='#a75c30';ctx.lineWidth=2;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(side*12+k*7,108);ctx.lineTo(side*12+k*7,117);ctx.stroke()}ctx.restore()}
+  // Neck ruff and head silhouette
+  ctx.fillStyle='#d88743';ctx.beginPath();ctx.moveTo(-48,-90);ctx.quadraticCurveTo(-65,-63,-40,-48);ctx.lineTo(-29,-67);ctx.lineTo(-12,-45);ctx.lineTo(0,-68);ctx.lineTo(15,-45);ctx.lineTo(32,-68);ctx.lineTo(47,-49);ctx.quadraticCurveTo(68,-78,43,-94);ctx.closePath();ctx.fill();
+  let head=ctx.createRadialGradient(-34,-190,10,0,-145,122);head.addColorStop(0,'#ffdda5');head.addColorStop(.62,'#e9a05a');head.addColorStop(1,'#a95b30');ellipse(0,-151,94,91,head);
+  // Ears with inner pink and soft inner-ear shading
+  ctx.fillStyle='#a95b30';ctx.beginPath();ctx.moveTo(-62,-202);ctx.quadraticCurveTo(-89,-247,-104,-254);ctx.quadraticCurveTo(-109,-185,-52,-119);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(62,-202);ctx.quadraticCurveTo(89,-247,104,-254);ctx.quadraticCurveTo(109,-185,52,-119);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#f4ad9e';ctx.beginPath();ctx.moveTo(-68,-198);ctx.quadraticCurveTo(-84,-226,-94,-238);ctx.quadraticCurveTo(-87,-188,-60,-151);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(68,-198);ctx.quadraticCurveTo(84,-226,94,-238);ctx.quadraticCurveTo(87,-188,60,-151);ctx.closePath();ctx.fill();
+  ctx.globalAlpha=.35;ellipse(-78,-191,8,24,'#ffd5c4');ellipse(78,-191,8,24,'#ffd5c4');ctx.globalAlpha=1;
+  // Forehead markings and cheek tufts
+  ctx.strokeStyle='#a95e2d';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-17,-224);ctx.quadraticCurveTo(-12,-213,-8,-207);ctx.moveTo(0,-230);ctx.lineTo(0,-211);ctx.moveTo(17,-224);ctx.quadraticCurveTo(12,-213,8,-207);ctx.stroke();
+  ctx.fillStyle='#eaa15e';for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*73,-137);ctx.lineTo(side*91,-145);ctx.lineTo(side*78,-125);ctx.closePath();ctx.fill()}
+  // Eye surrounds, amber irises, vertical pupils and bright catchlights
+  for(const side of [-1,1]){
+   ellipse(side*34,-164,20,25,'#b96c3a');ellipse(side*34,-165,16,21,'#fff8e9');
+   let iris=ctx.createRadialGradient(side*34,-164,2,side*34,-164,13);iris.addColorStop(0,'#38271f');iris.addColorStop(.45,'#8c542d');iris.addColorStop(1,'#e8b65e');ellipse(side*34,-164,11,16,iris);
+   rr(ctx,side*34-3,-178,6,27,3);ctx.fillStyle='#241a17';ctx.fill();ellipse(side*30,-173,4,5,'#fff');ellipse(side*39,-157,2.5,3,'#fff');
+   ctx.strokeStyle='#814526';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(side*52,-188);ctx.quadraticCurveTo(side*35,-198,side*17,-188);ctx.stroke();
+   ctx.strokeStyle='#a95e2d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(side*18,-143);ctx.quadraticCurveTo(side*34,-137,side*50,-145);ctx.stroke();
+  }
+  // Warm cheek blush and soft muzzle pads
+  ctx.globalAlpha=.48;ellipse(-57,-127,20,12,'#f28e87');ellipse(57,-127,20,12,'#f28e87');ctx.globalAlpha=1;
+  ellipse(-14,-125,22,18,'#fff0d9');ellipse(14,-125,22,18,'#fff0d9');
+  // Nose, mouth, tiny tongue and chin
+  ctx.fillStyle='#d96f83';ctx.beginPath();ctx.moveTo(-10,-139);ctx.quadraticCurveTo(0,-147,10,-139);ctx.quadraticCurveTo(8,-129,0,-129);ctx.quadraticCurveTo(-8,-129,-10,-139);ctx.fill();
+  ctx.strokeStyle='#75432f';ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-129);ctx.lineTo(0,-116);ctx.moveTo(0,-116);ctx.quadraticCurveTo(-12,-103,-22,-115);ctx.moveTo(0,-116);ctx.quadraticCurveTo(12,-103,22,-115);ctx.stroke();
+  ctx.fillStyle='#ed8294';ctx.beginPath();ctx.moveTo(-7,-105);ctx.quadraticCurveTo(0,-99,7,-105);ctx.lineTo(5,-97);ctx.quadraticCurveTo(0,-91,-5,-97);ctx.closePath();ctx.fill();
+  // Whisker freckles and whiskers
+  for(const side of [-1,1]){for(let i=0;i<3;i++)ellipse(side*(20+i*5),-123+(i%2)*7,1.8,1.8,'#9b6747');ctx.strokeStyle='#fff0df';ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(side*28,-125);ctx.quadraticCurveTo(side*52,-140,side*80,-142);ctx.moveTo(side*30,-118);ctx.lineTo(side*84,-119);ctx.moveTo(side*27,-111);ctx.quadraticCurveTo(side*54,-101,side*77,-96);ctx.stroke()}
+  // Small shoulder stripes and subtle paw-pad details
+  ctx.strokeStyle='#a95e2d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-76,5);ctx.lineTo(-64,18);ctx.moveTo(-80,21);ctx.lineTo(-67,32);ctx.moveTo(76,5);ctx.lineTo(64,18);ctx.moveTo(80,21);ctx.lineTo(67,32);ctx.stroke();
   ctx.restore();drawName(c.name);return;
  }
  if(c.kind==='robot'){
