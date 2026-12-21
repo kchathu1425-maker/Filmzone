@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0712">
+<title>Stickman Studio — MELDORYN</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0712;--panel:#171020;--line:#382744;--text:#f8f2fc;--muted:#b6a8c3;--pink:#ff477d;--purple:#9955ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#48205b,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Arial}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:20px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{font-weight:950;letter-spacing:.1em}.brand small{display:block;color:#b9a6c9;font-size:9px;letter-spacing:.25em}.btn{border:1px solid #533b60;background:#21172b;color:#fff;border-radius:10px;padding:9px 13px;font-weight:750}.primary{border:0;background:linear-gradient(100deg,var(--pink),var(--purple))}.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.8fr);gap:16px}.panel{background:linear-gradient(145deg,#1b1425,#110d19);border:1px solid var(--line);border-radius:16px;padding:16px}.preview{background:#090711;border:1px solid #40304b;border-radius:12px;overflow:hidden}.preview canvas{width:100%;display:block;aspect-ratio:9/16;max-height:640px;object-fit:contain;background:#14101b}.controls{display:grid;gap:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:#c6b8d1;font-weight:750}.field select,.field input[type=text],.field input[type=number]{width:100%;background:#100b18;border:1px solid #4b3855;border-radius:8px;padding:9px;color:#fff}.field input[type=color]{width:100%;height:38px;background:#100b18;border:1px solid #4b3855;border-radius:8px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.muted{color:var(--muted);font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}.status{min-height:20px;color:#ffd0e2;font-size:11px;margin-top:10px}.tag{display:inline-block;border:1px solid #5b3a60;border-radius:99px;padding:4px 9px;color:#eac4dc;font-size:10px}.back{color:#f0b4d4;text-decoration:none;font-size:12px}.range{width:100%}h1{font-size:clamp(24px,4vw,36px);line-height:1.1;margin:5px 0 8px}h2{font-size:15px;margin:0 0 12px}.title{margin-bottom:18px}.footer{color:#8e809a;text-align:center;font-size:10px;margin:20px 0}@media(max-width:780px){.layout{grid-template-columns:1fr}.wrap{padding:13px}.preview canvas{max-height:560px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">MELDORYN<small>STICKMAN STUDIO · FREE CREATOR</small></div><a class="back" href="index.html">← Back to MELDORYN Studio</a></header>
+<section class="title"><span class="tag">NO AI CREDITS · RUNS IN YOUR BROWSER</span><h1>Make a little story move.</h1><div class="muted">Build a simple stickman scene, preview the animation, add your own audio and record a video locally.</div></section>
+<div class="layout">
+<section class="panel"><h2>Live animation preview · 9:16</h2><div class="preview"><canvas id="stage" width="360" height="640"></canvas></div>
+<div class="actions"><button class="btn" id="play">Ⅱ Pause</button><button class="btn" id="restart">↺ Restart</button><button class="btn primary" id="record">● Record video</button></div>
+<div class="status" id="status" aria-live="polite">Ready. Press Play to preview your scene.</div>
+<p class="muted">Recording exports a WebM video using your browser. This page does not call an AI service or use daily credits. Video export may take time on older computers.</p>
+</section>
+<aside class="panel"><h2>Scene settings</h2><div class="controls">
+<div class="field"><label for="scene">Background</label><select id="scene"><option value="kitchen">Warm kitchen</option><option value="room">Living room</option><option value="park">Green park</option><option value="night">Night city</option><option value="plain">Plain studio</option></select></div>
+<div class="field"><label for="action">Character action</label><select id="action"><option value="walk">Walk</option><option value="run">Run</option><option value="dance">Dance</option><option value="talk">Talk / gesture</option><option value="idle">Stand and react</option></select></div>
+<div class="field"><label for="color">Character colour</label><input id="color" type="color" value="#f5f2f7"></div>
+<div class="field"><label for="face">Face expression</label><select id="face"><option value="happy">Happy</option><option value="surprised">Surprised</option><option value="sad">Sad</option><option value="cool">Cool</option></select></div>
+<div class="field"><label for="duration">Clip length: <span id="durLabel">6</span> seconds</label><input class="range" id="duration" type="range" min="3" max="12" value="6"></div>
+<div class="field"><label for="caption">Story caption (optional)</label><input id="caption" type="text" maxlength="70" placeholder="Oops! Where is my breakfast?"></div>
+<div class="field"><label for="audio">Your voice / sound (optional)</label><input id="audio" type="file" accept="audio/*"></div>
+<div class="field"><label class="muted"><input id="withCaption" type="checkbox" checked> Show caption in video</label></div>
+</div><div class="actions"><button class="btn" id="downloadFrame">Save preview image</button></div>
+<p class="muted">Tip: start with a 3–6 second clip for smoother recording on a low-powered PC. Audio is played during recording if a file is selected.</p></aside>
+</div>
+<div class="footer">MELDORYN STUDIO · CREATE ORIGINAL STORIES</div>
+</main>
+<script>
+(()=>{
+const c=document.getElementById('stage'),ctx=c.getContext('2d'),$=id=>document.getElementById(id);
+let running=true,start=performance.now(),elapsed=0,raf=0,recording=false,recorder=null,chunks=[],audioObj=null;
+const duration=()=>$('duration').value*1000;
+$('duration').addEventListener('input',()=> $('durLabel').textContent=$('duration').value);
+$('audio').addEventListener('change',()=>{if(audioObj)URL.revokeObjectURL(audioObj);audioObj=$('audio').files[0]?URL.createObjectURL($('audio').files[0]):null;});
+function line(x1,y1,x2,y2,w=7){ctx.lineWidth=w;ctx.lineCap='round';ctx.strokeStyle=$('color').value;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();}
+function draw(t){
+ const bg=$('scene').value;
+ const palettes={kitchen:['#f3c98f','#d38c58','#74503c'],room:['#b7c9db','#6c809d','#38435b'],park:['#b7e4cc','#65a979','#315d49'],night:['#1d2548','#38416e','#171b35'],plain:['#b9a9c9','#82718f','#4b3c58']};
+ const p=palettes[bg];let g=ctx.createLinearGradient(0,0,0,640);g.addColorStop(0,p[0]);g.addColorStop(1,p[1]);ctx.fillStyle=g;ctx.fillRect(0,0,360,640);
+ ctx.fillStyle=p[2];ctx.fillRect(0,465,360,175);
+ if(bg==='kitchen'){ctx.fillStyle='#fff0d4';ctx.fillRect(25,80,115,160);ctx.fillStyle='#8b5945';ctx.fillRect(20,250,320,18);ctx.fillRect(250,160,70,90);ctx.fillStyle='#f7e4c4';ctx.fillRect(258,168,54,74);ctx.fillStyle='#7e4b3a';ctx.fillRect(0,450,360,16);}
+ if(bg==='room'){ctx.fillStyle='#e6d8c9';ctx.fillRect(28,290,304,115);ctx.fillStyle='#9d6d62';ctx.fillRect(42,330,276,74);ctx.fillStyle='#e8d5b8';ctx.fillRect(45,295,270,36);}
+ if(bg==='park'){ctx.fillStyle='#4e8b5a';for(let i=0;i<5;i++){ctx.beginPath();ctx.arc(30+i*80,270+(i%2)*35,42,0,Math.PI*2);ctx.fill();ctx.fillStyle='#79573c';ctx.fillRect(25+i*80,300,10,150);ctx.fillStyle='#4e8b5a';}}
+ if(bg==='night'){ctx.fillStyle='#f8e6a0';ctx.beginPath();ctx.arc(285,90,28,0,Math.PI*2);ctx.fill();for(let i=0;i<6;i++){ctx.fillStyle='#252d52';ctx.fillRect(i*62,300-(i%3)*55,48,190);for(let j=0;j<3;j++){ctx.fillStyle='#ffdf92';ctx.fillRect(i*62+9,315-(i%3)*55+j*35,7,10);}}}
+ const a=$('action').value,phase=t/1000*5,walk=Math.sin(phase),bob=Math.abs(Math.sin(phase*2))*5;
+ let x=180+(a==='walk'||a==='run'?Math.sin(phase*.45)*35:0),y=365+bob;
+ if(a==='dance')x+=Math.sin(phase*1.5)*18;
+ ctx.save();ctx.translate(x,y);if(a==='dance')ctx.rotate(Math.sin(phase)*.12);
+ // shadow
+ ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(0,102,42,9,0,0,Math.PI*2);ctx.fill();
+ // legs
+ let swing=(a==='walk'?walk:a==='run'?walk*1.5:a==='dance'?Math.sin(phase*1.7):0);
+ line(-5,45,-18+swing*22,95,8);line(5,45,18-swing*22,95,8);
+ // body
+ line(0,-35,0,45,9);
+ // arms
+ let arm=(a==='talk'?Math.sin(phase*2)*.3:0);
+ if(a==='run'){line(-2,-20,-35+walk*20,-3,7);line(2,-20,35-walk*20,-3,7);}
+ else if(a==='dance'){line(-2,-20,-43, -58+Math.sin(phase)*12,7);line(2,-20,43,-58-Math.sin(phase)*12,7);}
+ else{line(-2,-20,-34+arm*30,18,7);line(2,-20,34-arm*30,18,7);}
+ // head
+ ctx.fillStyle=$('color').value;ctx.beginPath();ctx.arc(0,-63,29,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#25202b';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#27212c';
+ const face=$('face').value;
+ if(face==='cool'){ctx.fillRect(-17,-70,13,5);ctx.fillRect(4,-70,13,5);}
+ else{ctx.beginPath();ctx.arc(-10,-68,2.7,0,Math.PI*2);ctx.arc(10,-68,2.7,0,Math.PI*2);ctx.fill();}
+ ctx.strokeStyle='#332432';ctx.lineWidth=2.5;ctx.beginPath();
+ if(face==='happy'){ctx.arc(0,-57,9,.15,Math.PI-.15);}
+ else if(face==='sad'){ctx.arc(0,-47,9,Math.PI+0.2,Math.PI*2-.2);}
+ else if(face==='surprised'){ctx.ellipse(0,-54,4,7,0,0,Math.PI*2);}
+ else{ctx.moveTo(-7,-54);ctx.lineTo(7,-54);}
+ ctx.stroke();ctx.restore();
+ if($('withCaption').checked&&$('caption').value.trim()){ctx.font='bold 19px system-ui';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#160f20';ctx.strokeText($('caption').value.trim(),180,570,320);ctx.fillStyle='#fff';ctx.fillText($('caption').value.trim(),180,570,320);}
+}
+function loop(now){if(running){elapsed=now-start;draw(elapsed);}raf=requestAnimationFrame(loop);}
+function play(){running=true;start=performance.now()-elapsed;$('play').textContent='Ⅱ Pause';}
+function pause(){running=false;$('play').textContent='▶ Play';}
+$('play').onclick=()=>running?pause():play();
+$('restart').onclick=()=>{elapsed=0;start=performance.now();draw(0);play();};
+['scene','action','color','face','caption','withCaption'].forEach(id=>$(id).addEventListener('input',()=>draw(elapsed)));
+$('downloadFrame').onclick=()=>{draw(elapsed);const a=document.createElement('a');a.download='meldoryn-stickman-preview.png';a.href=c.toDataURL('image/png');a.click();};
+$('record').onclick=async()=>{
+ if(recording){recorder?.stop();return;}
+ if(!c.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try a recent Chrome or Edge browser.';return;}
+ try{
+  pause();elapsed=0;draw(0);
+  const stream=c.captureStream(24);
+  let audio=null;
+  if(audioObj){audio=new Audio(audioObj);audio.currentTime=0;audio.volume=1;const ac=new AudioContext(),src=ac.createMediaElementSource(audio),dest=ac.createMediaStreamDestination();src.connect(dest);src.connect(ac.destination);dest.stream.getAudioTracks().forEach(track=>stream.addTrack(track));await audio.play();}
+  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+  recorder=new MediaRecorder(stream,mime?{mimeType:mime}:{});chunks=[];recording=true;$('record').textContent='■ Stop recording';$('status').textContent='Recording your scene…';
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+  recorder.onstop=()=>{recording=false;$('record').textContent='● Record video';const blob=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='meldoryn-stickman-video.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);$('status').textContent='Finished! Your WebM video was downloaded.';stream.getTracks().forEach(t=>t.stop());if(audio){audio.pause();audio.currentTime=0;}play();};
+  recorder.start();const began=performance.now();
+  function recordFrame(now){if(!recording)return;const ms=now-began;draw(ms);if(ms>=duration()){recorder.stop();return;}requestAnimationFrame(recordFrame);}
+  requestAnimationFrame(recordFrame);
+ }catch(e){recording=false;$('record').textContent='● Record video';$('status').textContent='Recording could not start: '+e.message;}
+};
+draw(0);loop(performance.now());
+})();
+</script></body></html>
