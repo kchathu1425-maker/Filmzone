@@ -11,13 +11,13 @@
 <body>
 <header class="top"><div class="brand">MELDORYN <small>CARTOON STUDIO</small></div><a href="index.html">← Main Studio</a></header>
 <main class="wrap">
-<section class="hero"><h1>Build your own cartoon character</h1><p>Create original 2D characters, customize their look, choose a scene and make a short animated video — free in your browser.</p></section>
+<section class="hero"><h1>Build your own cartoon character</h1><p>Create two original 2D characters, customize their looks and make a short animated scene — free in your browser.</p></section>
 <div class="layout">
 <section class="panel">
-<div class="previewtitle"><strong>Character preview</strong><span class="pill">LIVE 2D PREVIEW</span></div>
+<div class="previewtitle"><strong>Two-character scene preview</strong><span class="pill">LIVE 2D PREVIEW</span></div>
 <div class="preview"><canvas id="stage" width="960" height="540"></canvas></div>
 <div class="actions"><button class="btn primary" id="play">▶ Play animation</button><button class="btn" id="reset">↻ Reset pose</button><button class="btn" id="save">＋ Save character</button><button class="btn" id="export">↓ Export 8-sec video</button></div>
-<div class="status" id="status" role="status">Ready. Change any setting to customize your character.</div>
+<div class="status" id="status" role="status">Ready. Customize both characters and create a scene together.</div>
 <p class="note">Video export uses your browser's recording support. It creates a WebM video, not MP4. No AI credits or paid service required.</p>
 <div class="saved" id="saved">No saved characters yet.</div>
 </section>
@@ -26,7 +26,7 @@
 <div class="field"><label for="kind">Character type</label><select id="kind"><option value="boy">Cartoon boy</option><option value="girl">Cartoon girl</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div>
 <div class="field"><label for="renderStyle">Character style</label><select id="renderStyle"><option value="classic">Classic cartoon</option><option value="realistic">Realistic cartoon</option></select><small>Realistic mode adds depth, softer shading and more natural details.</small></div>
 <div class="field"><label for="hair">Hair style</label><select id="hair"><option value="spiky">Spiky</option><option value="fringe">Side fringe</option><option value="long">Long</option><option value="curly">Curly</option><option value="none">No hair</option></select></div>
-<div class="field"><label for="outfit">Clothing</label><select id="outfit"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option></select></div>
+<div class="field"><label for="outfit">Clothing</label><select id="outfit"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div>
 <div class="field"><label for="expression">Expression</label><select id="expression"><option value="happy">Happy</option><option value="wow">Surprised</option><option value="cool">Cool</option><option value="sleepy">Sleepy</option></select></div>
 <div class="field"><label for="hairColor">Hair / head color</label><input id="hairColor" type="color" value="#3b241e"></div>
 <div class="field"><label for="skinColor">Skin color</label><input id="skinColor" type="color" value="#f2bd91"></div>
@@ -35,7 +35,7 @@
 <div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Simple room</option><option value="bedroom">Bedroom</option><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="shopping">Shopping mall</option><option value="store">Supermarket</option><option value="street">Town street</option><option value="cafe">Cafe</option><option value="school">Classroom</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
-<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div>
+<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div>
 </div></aside></div></main>
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -135,9 +135,9 @@ if(fx!=='none'){
  ctx.globalAlpha=1;
 }
 }
-function draw(t=0){
- const c=cfg(),phase=playing?t/260:0,bob=playing?Math.sin(t/260)*5:0,walk=playing?Math.sin(phase)*.42:0,scale=Number(c.size)/100;
- ctx.clearRect(0,0,960,540);background(c.background,t);ctx.save();ctx.translate(480,275+bob);ctx.scale(scale*.86,scale*.86);
+function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
+ const c=override||cfg(),phase=playing?t/260:0,bob=playing?Math.sin(t/260)*5:0,walk=playing?Math.sin(phase)*.42:0,scale=Number(c.size)/100;
+ if(!preserve){ctx.clearRect(0,0,960,540);background(c.background,t);}ctx.save();ctx.translate(x,275+bob);ctx.scale(scale*.86*extraScale,scale*.86*extraScale);
  if(c.renderStyle==='realistic'&&(c.kind==='boy'||c.kind==='girl')){
   const skin=c.skinColor,hair=c.hairColor,cloth=c.clothColor;
   const shade=(hex,amount)=>{let n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amount)),g=Math.max(0,Math.min(255,((n>>8)&255)+amount)),b=Math.max(0,Math.min(255,(n&255)+amount));return "rgb("+r+","+g+","+b+")"};
@@ -194,7 +194,7 @@ function draw(t=0){
   if(c.accessory==='cap'){ctx.fillStyle=cloth;ctx.beginPath();ctx.arc(0,-177,76,Math.PI,0);ctx.fill();rr(ctx,-82,-179,164,14,7);ctx.fill()}
   if(c.accessory==='star'){ctx.fillStyle='#ffe17a';ctx.font='40px sans-serif';ctx.fillText('★',68,-172)}
   if(c.accessory==='scarf'){ctx.fillStyle='#f06b86';rr(ctx,-39,-23,78,17,8);ctx.fill()}
-  ctx.restore();drawName(c.name);return;
+  ctx.restore();drawName(c.name,x);return;
  }
  if(c.kind==='cat'){
   // Fluffy tail with a warm highlight and darker rings
@@ -343,14 +343,15 @@ function draw(t=0){
  if(c.accessory==='scarf'){ctx.fillStyle='#ff6b86';rr(ctx,-44,-24,88,25,9);ctx.fill();ctx.beginPath();ctx.moveTo(30,-4);ctx.lineTo(52,70);ctx.lineTo(25,54);ctx.fill();}
  ctx.restore();drawName(c.name);
 }
-function drawName(name){ctx.fillStyle='#171226aa';rr(ctx,350,465,260,45,18);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.fillText((name||'My Character').slice(0,24),480,496);ctx.textAlign='start';}
+function draw(t=0){const a=cfg();drawOne(t,a,false,340,.68);const b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,size:String(Math.max(75,Number(a.size)-5))};drawOne(t,b,true,650,.68);}
+function drawName(name,x=480){ctx.fillStyle='#171226aa';rr(ctx,x-112,465,224,45,18);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText((name||'My Character').slice(0,24),x,496);ctx.textAlign='start';}
 function tick(ts){if(!playing)return;raf=requestAnimationFrame(tick)}
 function ambientLoop(ts){draw(ts);requestAnimationFrame(ambientLoop)}
-ids.forEach(id=>$(id).addEventListener('input',()=>draw()));ids.forEach(id=>$(id).addEventListener('change',()=>draw()));
+ids.forEach(id=>$(id).addEventListener('input',()=>draw()));ids.forEach(id=>$(id).addEventListener('change',()=>draw()));['kind2','outfit2','name2','clothColor2'].forEach(id=>$(id).addEventListener('input',()=>draw()));['kind2','outfit2','name2','clothColor2'].forEach(id=>$(id).addEventListener('change',()=>draw()));
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
-$('save').onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}arr.unshift(cfg());localStorage.setItem('meldorynCartoons',JSON.stringify(arr.slice(0,12)));renderSaved();$('status').textContent='Character saved in this browser.'};
+$('save').onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}arr.unshift({...cfg(),companion:{kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value,clothColor:$('clothColor2').value}});localStorage.setItem('meldorynCartoons',JSON.stringify(arr.slice(0,12)));renderSaved();$('status').textContent='Character saved in this browser.'};
 function renderSaved(){let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}$('saved').textContent=arr.length?'Saved characters: '+arr.map(x=>x.name||x.kind).join(' · '):'No saved characters yet.'}renderSaved();
 $('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your cartoon animation for 8 seconds…';playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Video ready! Your 8-second WebM file has been created.'};rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},8000)};
 draw();requestAnimationFrame(ambientLoop);
