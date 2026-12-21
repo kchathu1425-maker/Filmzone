@@ -31,14 +31,14 @@
 <div class="field"><label for="skinColor">Skin color</label><input id="skinColor" type="color" value="#f2bd91"></div>
 <div class="field"><label for="clothColor">Clothing color</label><input id="clothColor" type="color" value="#385bd8"></div>
 <div class="field"><label for="eyeColor">Eye color</label><input id="eyeColor" type="color" value="#573521"></div>
-<div class="field"><label for="background">Background</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Cozy room</option><option value="plain">Plain pastel</option></select></div>
+<div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Cozy room</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
 <div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div>
 </div></aside></div></main>
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const ids=['kind','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','accessory','name','size'];
+const ids=['kind','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
 let playing=false,raf=0,startTime=0,recording=false;
 const cfg=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
@@ -49,6 +49,43 @@ if(type==='park'){ctx.fillStyle='#4b9a61';ctx.fillRect(0,410,960,130);for(let i=
 if(type==='space'){for(let i=0;i<55;i++){let x=(i*173)%960,y=(i*97)%380;ellipse(x,y,2+(i%3),2+(i%3),'#fff3c4')}ellipse(790,155,55,55,'#b38de7')}
 if(type==='room'){ctx.fillStyle='#9a6f8c';ctx.fillRect(0,400,960,140);ctx.fillStyle='#f7d8b8';ctx.fillRect(80,70,190,170);ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.strokeRect(80,70,190,170)}
 if(type==='plain'){ctx.fillStyle='#ffffff22';ellipse(780,110,120,120,'#ffffff30')}
+const opt=cfg(),live=opt.sceneMotion!=='off',sp=Number(opt.motionSpeed||100)/100;
+if(live){
+ // Soft moving clouds across every outdoor scene
+ if(type!=='room'&&type!=='space'){
+  for(let i=0;i<4;i++){let x=((i*285+t*.018*sp)%1160)-100,y=75+(i%2)*72;ctx.globalAlpha=.22;ellipse(x,y,54,18,'#fff');ellipse(x+28,y-9,36,22,'#fff');ellipse(x+58,y,48,17,'#fff');}ctx.globalAlpha=1;
+ }
+ if(type==='sunset'){
+  ctx.globalAlpha=.16;for(let i=0;i<3;i++){let x=((i*390+t*.008*sp)%1200)-120;ellipse(x,270+i*24,85,13,'#fff1e8')}ctx.globalAlpha=1;
+  // distant birds
+  ctx.strokeStyle='#514b79';ctx.lineWidth=3;for(let i=0;i<3;i++){let x=((i*230+t*.035*sp)%1080)-50,y=190+(i%2)*32;ctx.beginPath();ctx.arc(x,y,9,Math.PI,Math.PI*1.8);ctx.arc(x+18,y,9,Math.PI*1.2,Math.PI*2);ctx.stroke();}
+ }
+ if(type==='park'){
+  // Swaying grass blades and tree leaves
+  for(let i=0;i<42;i++){let x=(i*47)%960,y=420+(i%4)*23;ctx.strokeStyle=i%2?'#b2e58b':'#d4ef9b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+Math.sin(t/420*sp+i)*9,y-13,x+Math.sin(t/420*sp+i)*14,y-27);ctx.stroke();}
+  for(let i=0;i<9;i++){let x=70+i*110,y=340-(i%3)*22;ctx.globalAlpha=.3;ellipse(x+Math.sin(t/700*sp+i)*5,y-22,15,9,'#c9ef9c');}ctx.globalAlpha=1;
+ }
+ if(type==='space'){
+  for(let i=0;i<55;i++){let x=(i*173)%960,y=(i*97)%380;let a=.35+.65*(.5+.5*Math.sin(t/360*sp+i));ctx.globalAlpha=a;ellipse(x,y,1.5+(i%3),1.5+(i%3),'#fff7c9');}ctx.globalAlpha=1;
+  ctx.strokeStyle='#b8a5ff';ctx.globalAlpha=.35;ctx.lineWidth=2;ctx.beginPath();ctx.arc(790,155,75+Math.sin(t/600*sp)*5,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+ }
+ if(type==='room'){
+  ctx.globalAlpha=.12+.08*Math.sin(t/500*sp);ellipse(175,150,95,95,'#fff3b0');ctx.globalAlpha=1;
+ }
+}
+const fx=opt.weather||'none';
+if(fx!=='none'){
+ for(let i=0;i<65;i++){
+  let x=(i*137+Math.sin(t/500+i)*22)%960;
+  let y=(i*83+t*(fx==='rain'?.42:fx==='snow'?.045:.075)*sp)%560;
+  if(fx==='rain'){ctx.strokeStyle='#d9efff99';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8,y+18);ctx.stroke();}
+  else if(fx==='snow'){ctx.globalAlpha=.45+(i%5)*.1;ellipse(x+Math.sin(t/700+i)*15,y,2+(i%3),2+(i%3),'#fff');}
+  else if(fx==='petals'){ctx.save();ctx.translate(x,y);ctx.rotate(t/500+i);ellipse(0,0,5,3,i%2?'#ff9fca':'#ffd1e4');ctx.restore();}
+  else if(fx==='fireflies'){ctx.globalAlpha=.25+.75*(.5+.5*Math.sin(t/220+i));ellipse(x,y,3+(i%2),3+(i%2),'#dfff91');}
+  else if(fx==='bubbles'){ctx.strokeStyle='#ffffff99';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,4+(i%5)*2,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=.6;ellipse(x-2,y-3,1.5,1.5,'#fff');}
+ }
+ ctx.globalAlpha=1;
+}
 }
 function draw(t=0){
  const c=cfg(),phase=playing?t/260:0,bob=playing?Math.sin(t/260)*5:0,walk=playing?Math.sin(phase)*.42:0,scale=Number(c.size)/100;
@@ -148,7 +185,8 @@ function draw(t=0){
  ctx.restore();drawName(c.name);
 }
 function drawName(name){ctx.fillStyle='#171226aa';rr(ctx,350,465,260,45,18);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 24px system-ui';ctx.textAlign='center';ctx.fillText((name||'My Character').slice(0,24),480,496);ctx.textAlign='start';}
-function tick(ts){if(!playing)return;draw(ts);raf=requestAnimationFrame(tick)}
+function tick(ts){if(!playing)return;raf=requestAnimationFrame(tick)}
+function ambientLoop(ts){draw(ts);requestAnimationFrame(ambientLoop)}
 ids.forEach(id=>$(id).addEventListener('input',()=>draw()));ids.forEach(id=>$(id).addEventListener('change',()=>draw()));
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
@@ -156,5 +194,5 @@ $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textCo
 $('save').onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}arr.unshift(cfg());localStorage.setItem('meldorynCartoons',JSON.stringify(arr.slice(0,12)));renderSaved();$('status').textContent='Character saved in this browser.'};
 function renderSaved(){let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}$('saved').textContent=arr.length?'Saved characters: '+arr.map(x=>x.name||x.kind).join(' · '):'No saved characters yet.'}renderSaved();
 $('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your cartoon animation for 8 seconds…';playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Video ready! Your 8-second WebM file has been created.'};rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},8000)};
-draw();
+draw();requestAnimationFrame(ambientLoop);
 </script></body></html>
