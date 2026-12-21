@@ -24,6 +24,7 @@
 <aside class="panel"><div class="previewtitle"><strong>Character creator</strong><span class="pill">CUSTOMIZE</span></div>
 <div class="groups">
 <div class="field"><label for="kind">Character type</label><select id="kind"><option value="boy">Cartoon boy</option><option value="girl">Cartoon girl</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div>
+<div class="field"><label for="renderStyle">Character style</label><select id="renderStyle"><option value="classic">Classic cartoon</option><option value="realistic">Realistic cartoon</option></select><small>Realistic mode adds depth, softer shading and more natural details.</small></div>
 <div class="field"><label for="hair">Hair style</label><select id="hair"><option value="spiky">Spiky</option><option value="fringe">Side fringe</option><option value="long">Long</option><option value="curly">Curly</option><option value="none">No hair</option></select></div>
 <div class="field"><label for="outfit">Clothing</label><select id="outfit"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option></select></div>
 <div class="field"><label for="expression">Expression</label><select id="expression"><option value="happy">Happy</option><option value="wow">Surprised</option><option value="cool">Cool</option><option value="sleepy">Sleepy</option></select></div>
@@ -38,7 +39,7 @@
 </div></aside></div></main>
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
-const ids=['kind','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
+const ids=['kind','renderStyle','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
 let playing=false,raf=0,startTime=0,recording=false;
 const cfg=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
@@ -137,6 +138,64 @@ if(fx!=='none'){
 function draw(t=0){
  const c=cfg(),phase=playing?t/260:0,bob=playing?Math.sin(t/260)*5:0,walk=playing?Math.sin(phase)*.42:0,scale=Number(c.size)/100;
  ctx.clearRect(0,0,960,540);background(c.background,t);ctx.save();ctx.translate(480,275+bob);ctx.scale(scale*.86,scale*.86);
+ if(c.renderStyle==='realistic'&&(c.kind==='boy'||c.kind==='girl')){
+  const skin=c.skinColor,hair=c.hairColor,cloth=c.clothColor;
+  const shade=(hex,amount)=>{let n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amount)),g=Math.max(0,Math.min(255,((n>>8)&255)+amount)),b=Math.max(0,Math.min(255,(n&255)+amount));return "rgb("+r+","+g+","+b+")"};
+  const grad=(x1,y1,x2,y2,a,b)=>{let z=ctx.createLinearGradient(x1,y1,x2,y2);z.addColorStop(0,a);z.addColorStop(.48,b);z.addColorStop(1,shade(b,-28));return z};
+  const limb=(x1,y1,x2,y2,w,color)=>{ctx.lineCap='round';ctx.strokeStyle='rgba(20,12,24,.24)';ctx.lineWidth=w+7;ctx.beginPath();ctx.moveTo(x1+3,y1+5);ctx.lineTo(x2+3,y2+5);ctx.stroke();ctx.strokeStyle=grad(x1,y1,x2,y2,shade(color,20),color);ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
+  // Soft contact shadow and legs
+  ctx.globalAlpha=.2;ellipse(0,244,112,17,'#20192b');ctx.globalAlpha=1;
+  limb(-39,115,-49,213,29,'#46516c');limb(39,115,49,213,29,'#46516c');
+  rr(ctx,-83,211,62,25,12);ctx.fillStyle=grad(-83,211,-83,236,'#69738a','#252b40');ctx.fill();
+  rr(ctx,21,211,62,25,12);ctx.fillStyle=grad(21,211,21,236,'#69738a','#252b40');ctx.fill();
+  // Neck and naturally shaded clothing silhouette
+  rr(ctx,-22,-48,44,65,13);ctx.fillStyle=grad(-22,-48,22,17,shade(skin,17),skin);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-48,-23);ctx.quadraticCurveTo(-94,-12,-105,29);ctx.lineTo(-92,142);ctx.quadraticCurveTo(0,166,92,142);ctx.lineTo(105,29);ctx.quadraticCurveTo(94,-12,48,-23);ctx.quadraticCurveTo(0,-5,-48,-23);ctx.closePath();
+  ctx.fillStyle=grad(-105,-20,105,155,shade(cloth,35),cloth);ctx.fill();ctx.strokeStyle='#ffffff65';ctx.lineWidth=3;ctx.stroke();
+  // Fabric folds and seam details
+  ctx.strokeStyle='#ffffff35';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-34,7);ctx.quadraticCurveTo(-20,45,-30,91);ctx.moveTo(34,7);ctx.quadraticCurveTo(20,45,30,91);ctx.stroke();
+  ctx.strokeStyle=shade(cloth,-32);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-60,115);ctx.quadraticCurveTo(0,133,60,115);ctx.stroke();
+  // Sleeves, forearms and softly modeled hands
+  for(const side of [-1,1]){
+   ctx.save();ctx.translate(side*83,0);ctx.rotate(side*(playing?walk*.28:-.06));
+   limb(0,0,side*12,57,24,cloth);limb(side*12,55,side*17,103,16,skin);
+   ellipse(side*18,111,12,15,grad(side*8,99,side*26,124,shade(skin,18),skin));
+   ctx.strokeStyle=shade(skin,-23);ctx.lineWidth=2;for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(side*(12+k*4),115);ctx.lineTo(side*(12+k*4),126);ctx.stroke()}
+   ctx.restore();
+  }
+  // Ears and face with layered skin shading
+  ellipse(-79,-111,15,22,shade(skin,-8));ellipse(79,-111,15,22,shade(skin,-8));
+  let face=ctx.createRadialGradient(-29,-151,10,0,-110,112);face.addColorStop(0,shade(skin,30));face.addColorStop(.58,skin);face.addColorStop(1,shade(skin,-26));
+  ctx.beginPath();ctx.ellipse(0,-111,76,94,0,0,Math.PI*2);ctx.fillStyle=face;ctx.fill();ctx.strokeStyle=shade(skin,-24);ctx.lineWidth=2;ctx.stroke();
+  // Hair mass, fringe and fine highlight strands
+  ctx.fillStyle=hair;
+  if(c.hair!=='none'){
+   if(c.hair==='long'){ellipse(-70,-90,24,87,hair);ellipse(70,-90,24,87,hair)}
+   if(c.hair==='curly'){for(let i=0;i<9;i++)ellipse(-72+i*18,-180-(i%2)*8,22,27,hair)}
+   else {ctx.beginPath();ctx.moveTo(-75,-145);ctx.quadraticCurveTo(-82,-205,-20,-202);ctx.quadraticCurveTo(38,-221,75,-165);ctx.quadraticCurveTo(48,-177,25,-151);ctx.quadraticCurveTo(-8,-129,-35,-151);ctx.quadraticCurveTo(-56,-132,-75,-145);ctx.fill();
+    if(c.hair==='spiky'){ctx.beginPath();ctx.moveTo(-65,-174);ctx.lineTo(-58,-214);ctx.lineTo(-27,-184);ctx.lineTo(-5,-225);ctx.lineTo(16,-185);ctx.lineTo(49,-207);ctx.lineTo(60,-166);ctx.fill();}
+   }
+   ctx.strokeStyle=shade(hair,28);ctx.lineWidth=3;ctx.lineCap='round';for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-48+i*20,-181);ctx.quadraticCurveTo(-38+i*18,-192,-26+i*20,-183);ctx.stroke()}
+  }
+  // Eye sockets, whites, irises, catchlights and eyebrows
+  for(const side of [-1,1]){
+   ellipse(side*29,-112,17,22,'#fffaf4');ellipse(side*29+3,-109,8,13,c.eyeColor);ellipse(side*29+5,-115,3.5,5,'#fff');
+   ctx.strokeStyle=shade(hair,-12);ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(side*48,-143);ctx.quadraticCurveTo(side*30,-151,side*14,-143);ctx.stroke();
+  }
+  // Nose bridge, nostrils, cheek warmth and mouth
+  ctx.strokeStyle=shade(skin,-23);ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(0,-105);ctx.quadraticCurveTo(-7,-82,1,-76);ctx.stroke();ellipse(-3,-75,3,2,shade(skin,-27));ellipse(3,-75,3,2,shade(skin,-27));
+  ctx.globalAlpha=.22;ellipse(-48,-70,13,7,'#d96f78');ellipse(48,-70,13,7,'#d96f78');ctx.globalAlpha=1;
+  if(c.expression==='wow'){ellipse(0,-51,10,14,'#813e4b')}
+  else if(c.expression==='sleepy'){ctx.strokeStyle=hair;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-45,-110);ctx.lineTo(-17,-110);ctx.moveTo(17,-110);ctx.lineTo(45,-110);ctx.stroke()}
+  else{ctx.strokeStyle='#984b56';ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,-58,17,.18,Math.PI-.18);ctx.stroke()}
+  // Small clothing collar and selectable accessory
+  ctx.strokeStyle='#ffffff88';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-28,-19);ctx.lineTo(0,4);ctx.lineTo(28,-19);ctx.stroke();
+  if(c.accessory==='glasses'){ctx.strokeStyle='#352b3c';ctx.lineWidth=4;ctx.strokeRect(-49,-130,39,34);ctx.strokeRect(10,-130,39,34);ctx.beginPath();ctx.moveTo(-10,-113);ctx.lineTo(10,-113);ctx.stroke()}
+  if(c.accessory==='cap'){ctx.fillStyle=cloth;ctx.beginPath();ctx.arc(0,-177,76,Math.PI,0);ctx.fill();rr(ctx,-82,-179,164,14,7);ctx.fill()}
+  if(c.accessory==='star'){ctx.fillStyle='#ffe17a';ctx.font='40px sans-serif';ctx.fillText('★',68,-172)}
+  if(c.accessory==='scarf'){ctx.fillStyle='#f06b86';rr(ctx,-39,-23,78,17,8);ctx.fill()}
+  ctx.restore();drawName(c.name);return;
+ }
  if(c.kind==='cat'){
   ellipse(0,82,91,100,'#f2a85c');ctx.fillStyle='#f2a85c';ctx.beginPath();ctx.moveTo(-65,20);ctx.lineTo(-92,-91);ctx.lineTo(-5,-38);ctx.fill();ctx.beginPath();ctx.moveTo(65,20);ctx.lineTo(92,-91);ctx.lineTo(5,-38);ctx.fill();
   ellipse(-34,70,8,12,'#30243b');ellipse(34,70,8,12,'#30243b');ellipse(0,105,12,9,'#e87991');ctx.strokeStyle='#51352d';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,108,23,.2,Math.PI-.2);ctx.stroke();ctx.restore();drawName(c.name);return;
