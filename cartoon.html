@@ -52,7 +52,7 @@ if(type==='plain'){ctx.fillStyle='#ffffff22';ellipse(780,110,120,120,'#ffffff30'
 }
 function draw(t=0){
  const c=cfg(),phase=playing?t/260:0,bob=playing?Math.sin(t/260)*5:0,walk=playing?Math.sin(phase)*.42:0,scale=Number(c.size)/100;
- ctx.clearRect(0,0,960,540);background(c.background,t);ctx.save();ctx.translate(480,310+bob);ctx.scale(scale,scale);
+ ctx.clearRect(0,0,960,540);background(c.background,t);ctx.save();ctx.translate(480,275+bob);ctx.scale(scale*.86,scale*.86);
  if(c.kind==='cat'){
   ellipse(0,82,91,100,'#f2a85c');ctx.fillStyle='#f2a85c';ctx.beginPath();ctx.moveTo(-65,20);ctx.lineTo(-92,-91);ctx.lineTo(-5,-38);ctx.fill();ctx.beginPath();ctx.moveTo(65,20);ctx.lineTo(92,-91);ctx.lineTo(5,-38);ctx.fill();
   ellipse(-34,70,8,12,'#30243b');ellipse(34,70,8,12,'#30243b');ellipse(0,105,12,9,'#e87991');ctx.strokeStyle='#51352d';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,108,23,.2,Math.PI-.2);ctx.stroke();ctx.restore();drawName(c.name);return;
