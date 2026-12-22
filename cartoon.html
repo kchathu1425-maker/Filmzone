@@ -24,8 +24,8 @@
 <aside class="panel"><div class="previewtitle"><strong>Character creator</strong><span class="pill">CUSTOMIZE</span></div>
 <div class="groups">
 <div class="field"><label for="kind">Character type</label><select id="kind"><option value="boy">Cartoon boy</option><option value="girl">Cartoon girl</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div>
-<div class="field"><label for="renderStyle">Character style</label><select id="renderStyle"><option value="classic">Classic cartoon</option><option value="realistic">Realistic cartoon</option></select><small>Realistic mode adds depth, softer shading and more natural details.</small></div>
-<div class="field"><label for="hair">Hair style</label><select id="hair"><option value="spiky">Spiky</option><option value="fringe">Side fringe</option><option value="long">Long</option><option value="curly">Curly</option><option value="none">No hair</option></select></div>
+<div class="field"><label for="renderStyle">Character style</label><select id="renderStyle"><option value="classic">Classic cartoon</option><option value="realistic">Realistic cartoon</option><option value="minimal">Minimal story 2D</option></select><small>Realistic mode adds depth, softer shading and more natural details.</small></div>
+<div class="field"><label for="sceneAction">Character action</label><select id="sceneAction"><option value="talk">Talking</option><option value="walk">Walking</option><option value="wave">Waving</option></select><small>Animated in Minimal story 2D mode.</small></div><div class="field"><label for="hair">Hair style</label><select id="hair"><option value="spiky">Spiky</option><option value="fringe">Side fringe</option><option value="long">Long</option><option value="curly">Curly</option><option value="none">No hair</option></select></div>
 <div class="field"><label for="outfit">Clothing</label><select id="outfit"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div>
 <div class="field"><label for="expression">Expression</label><select id="expression"><option value="happy">Happy</option><option value="wow">Surprised</option><option value="cool">Cool</option><option value="sleepy">Sleepy</option></select></div>
 <div class="field"><label for="hairColor">Hair / head color</label><input id="hairColor" type="color" value="#3b241e"></div>
@@ -399,9 +399,49 @@ function animateWordVisemes(utterance,which){
  };
 }
 function clearSpeechMouth(which){speaking[which]=false;speechViseme[which]='rest';if(visemeTimers[which])clearInterval(visemeTimers[which]);visemeTimers[which]=0;}
+
+function drawMinimalCharacter(c,x,base,t,i,action){
+ const s=Number(c.size||100)/100*.78,move=playing?Math.sin(t/260+i*2):0,skin=c.skinColor||'#f2bd91',hair=c.hairColor||'#302027',cloth=c.clothColor||'#eee';
+ ctx.save();ctx.translate(x,base);ctx.scale(s,s);
+ ctx.fillStyle='#21182b33';ctx.beginPath();ctx.ellipse(0,8,48,10,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#29232b';ctx.lineWidth=9;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(-13,-100);ctx.lineTo(-17+move*12,-45);ctx.lineTo(-23+move*15,0);ctx.moveTo(13,-100);ctx.lineTo(17-move*12,-45);ctx.lineTo(23-move*15,0);ctx.stroke();
+ ctx.fillStyle=cloth;ctx.strokeStyle='#29232b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-30,-205);ctx.lineTo(-35,-115);ctx.quadraticCurveTo(0,-98,35,-115);ctx.lineTo(30,-205);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.lineWidth=8;ctx.beginPath();
+ if(action==='wave'&&i===0){ctx.moveTo(-28,-190);ctx.lineTo(-52,-155);ctx.lineTo(-64,-225+Math.sin(t/200)*12);ctx.moveTo(28,-190);ctx.lineTo(48,-145);ctx.lineTo(52,-105)}
+ else {ctx.moveTo(-28,-190);ctx.lineTo(-48+move*8,-145);ctx.lineTo(-52+move*10,-105);ctx.moveTo(28,-190);ctx.lineTo(48-move*8,-145);ctx.lineTo(52-move*10,-105)}ctx.stroke();
+ ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-255,58,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#29232b';ctx.lineWidth=4;ctx.stroke();
+ ctx.fillStyle=hair;
+ if(c.kind==='girl'||c.hair==='long'){ctx.beginPath();ctx.arc(0,-270,61,Math.PI,Math.PI*2);ctx.lineTo(58,-190);ctx.lineTo(38,-210);ctx.lineTo(-40,-210);ctx.lineTo(-58,-190);ctx.closePath();ctx.fill()}
+ else if(c.hair!=='none'){ctx.beginPath();ctx.moveTo(-57,-280);ctx.lineTo(-50,-320);ctx.lineTo(-18,-307);ctx.lineTo(-4,-329);ctx.lineTo(18,-307);ctx.lineTo(52,-320);ctx.lineTo(57,-280);ctx.closePath();ctx.fill()}
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-21,-260,12,17,0,0,Math.PI*2);ctx.ellipse(21,-260,12,17,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=c.eyeColor||'#382b34';ctx.beginPath();ctx.arc(-18,-258,6,0,Math.PI*2);ctx.arc(24,-258,6,0,Math.PI*2);ctx.fill();
+ const talk=speaking[i]||(action==='talk'&&playing&&Math.sin(t/170+i)>-.15);
+ ctx.strokeStyle='#713c48';ctx.lineWidth=4;ctx.beginPath();if(talk){ctx.fillStyle='#713c48';ctx.ellipse(0,-225,8,10,0,0,Math.PI*2);ctx.fill()}else{ctx.moveTo(-11,-228);ctx.quadraticCurveTo(0,-215,11,-228);ctx.stroke()}
+ if(c.accessory==='glasses'){ctx.strokeStyle='#29232b';ctx.lineWidth=3;ctx.strokeRect(-38,-277,32,30);ctx.strokeRect(6,-277,32,30)}
+ ctx.restore();ctx.fillStyle='#21182bd9';rr(ctx,x-58,base+16,116,30,12);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.textAlign='center';ctx.fillText((c.name||'Character').slice(0,16),x,base+37);ctx.textAlign='start';
+}
+function drawMinimalScene(t,a,b){
+ const act=$('sceneAction').value||'talk',g=ctx.createLinearGradient(0,0,0,960);
+ g.addColorStop(0,a.background==='space'?'#172047':'#f2d8c3');g.addColorStop(1,a.background==='park'?'#62a86b':'#a77c70');ctx.fillStyle=g;ctx.fillRect(0,0,540,960);
+ if(['kitchen','room','bedroom','living','cafe','school'].includes(a.background)){
+  ctx.fillStyle='#d8b8a0';ctx.fillRect(0,0,540,560);ctx.fillStyle='#8e6b5d';ctx.fillRect(0,560,540,400);
+  ctx.fillStyle='#e8e2d9';ctx.fillRect(35,85,155,150);ctx.strokeStyle='#fff';ctx.lineWidth=8;ctx.strokeRect(35,85,155,150);
+  ctx.fillStyle='#a8785e';ctx.fillRect(0,405,540,22);ctx.fillStyle='#805d4d';ctx.fillRect(0,427,540,105);
+  for(let x=25;x<540;x+=175){ctx.fillStyle='#eee3d3';rr(ctx,x,438,145,78,8);ctx.fill()}
+  if(a.background==='kitchen'){ctx.fillStyle='#f1eee8';ctx.fillRect(300,385,210,16);ctx.fillStyle='#53515c';rr(ctx,365,342,72,43,12);ctx.fill();ctx.strokeStyle='#53515c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(365,353);ctx.lineTo(350,353);ctx.moveTo(437,353);ctx.lineTo(450,353);ctx.stroke()}
+ }else if(a.background==='park'){ctx.fillStyle='#66a96c';ctx.fillRect(0,570,540,390);for(let i=0;i<5;i++){ctx.fillStyle='#43875a';ctx.beginPath();ctx.arc(45+i*115,515,58,0,Math.PI*2);ctx.fill()}}
+ else if(a.background==='space'){ctx.fillStyle='#fff';for(let i=0;i<40;i++){ctx.beginPath();ctx.arc(i*79%540,i*137%650,2,0,Math.PI*2);ctx.fill()}}
+ if(a.weather==='rain'){ctx.strokeStyle='#d8efff88';for(let i=0;i<28;i++){let x=(i*67+t*.12)%540,y=(i*97+t*.35)%950;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-6,y+18);ctx.stroke()}}
+ drawMinimalCharacter(a,175,760,t,0,act);drawMinimalCharacter(b,365,760,t,1,act);
+ const caps=($('storyText').value||'').split(String.fromCharCode(10)).map(x=>x.trim()).filter(Boolean),sec=recording?Math.max(0,(performance.now()-storyStart)/1000):0,cap=caps[Math.min(3,Math.floor(sec/3.75))]||'';
+ ctx.fillStyle='#171226cc';rr(ctx,24,35,492,105,20);ctx.fill();ctx.fillStyle='#fff';ctx.font='900 22px system-ui';ctx.textAlign='center';ctx.fillText('MELDORYN MINI STORY',270,72);ctx.font='bold 18px system-ui';ctx.fillText(cap.slice(0,48),270,112);
+ ctx.fillStyle='#171226cc';rr(ctx,24,875,492,58,16);ctx.fill();ctx.font='bold 15px system-ui';ctx.fillText('A SHORT CARTOON STORY',270,911);ctx.textAlign='start';
+}
 function draw(t=0){
  const a=cfg(),b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,accessory:$('accessory2').value,size:String(Math.max(75,Number(a.size)-5))};
  try{
+  if(a.renderStyle==='minimal'){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,540,960);drawMinimalScene(t,a,b);return;}
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,540,960);let vg=ctx.createLinearGradient(0,0,0,960);vg.addColorStop(0,'#28213d');vg.addColorStop(.55,'#d6a995');vg.addColorStop(1,'#3d2d3b');ctx.fillStyle=vg;ctx.fillRect(0,0,540,960);ctx.setTransform(.85,0,0,.85,-55,200);background(a.background,t);
   drawOne(t,a,true,340,.68);drawOne(t,b,true,650,.68);
   if(speaking[0])drawTalkingMouth(a,340,t,.68,0);
