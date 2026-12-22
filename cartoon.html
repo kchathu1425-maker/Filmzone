@@ -35,7 +35,7 @@
 <div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Simple room</option><option value="bedroom">Bedroom</option><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="shopping">Shopping mall</option><option value="store">Supermarket</option><option value="street">Town street</option><option value="cafe">Cafe</option><option value="school">Classroom</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
-<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#ff668f"><strong>English dialogue / Voice</strong><small>Type what each character should say, then press its Speak button. Uses your browser's built-in English voice.</small></div>
+<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#ff668f"><strong>Character dialogue voices — PC</strong><small>Choose a voice installed in your PC browser for each character. Sinhala appears here only if Windows/browser already provides a Sinhala voice. Voice availability and male/female identity depend on the installed voice list.</small><label for="voice1" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Main character voice</label><select id="voice1" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:8px"><option value="">Loading installed voices…</option></select><label for="voice2" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Second character voice</label><select id="voice2" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:8px"><option value="">Loading installed voices…</option></select><small id="pcVoiceStatus" style="display:block;margin-top:7px">PC browser voice list is loading…</small></div>
 <div class="field full" style="border-color:#ffb86b"><strong>Short story captions</strong><small>Write up to four short scene captions. They appear one by one during the 15-second video.</small><textarea id="storyText" rows="4" maxlength="360" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px">A quiet day in the kitchen...&#10;He gets a funny idea...&#10;Oops! Something went wrong...&#10;They laugh together!</textarea></div><div class="field full" style="border-color:#74c8a0"><strong>Offline dialogue emotion + action engine</strong><small>Recognizes common English and selected Sinhala phrases for greetings, questions, invitations, agreement, refusal, cold, hunger, sadness, anger, surprise, dancing and movement. The listener also reacts. This is rule-based, so unfamiliar wording may not be understood correctly.</small></div><div class="field full"><label for="fullDialogue">Complete conversation (one box)</label><textarea id="fullDialogue" rows="7" maxlength="1800" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px;resize:vertical" placeholder="Rex: Hello Milo!&#10;Milo: Hi Rex!">Niko: Hello Milo! How are you today?
 Milo: Hi Niko! I'm doing great. What are you doing?
 Niko: I'm going to the park. Would you like to come?
@@ -195,6 +195,7 @@ function outfitDetails(c){
  if(o==='winter'){ctx.fillStyle='#e85f79';rr(ctx,-43,-25,86,28,12);ctx.fill();ctx.beginPath();ctx.moveTo(25,-2);ctx.lineTo(48,66);ctx.lineTo(25,58);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';for(let y=25;y<100;y+=28)ellipse(0,y,4,4,'#fff');}
  if(o==='party'){ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.moveTo(-10,-15);ctx.lineTo(-35,-30);ctx.lineTo(-34,0);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(10,-15);ctx.lineTo(35,-30);ctx.lineTo(34,0);ctx.closePath();ctx.fill();ellipse(0,-14,7,7,'#ff8eb5');}
 }
+function blinkScale(t,x){const mode=$("faceBlink")?$("faceBlink").value:"normal";if(mode==="off")return 1;const period=mode==="often"?1900:3900;const phase=(t+(x>480?570:0))%period;return phase>period-145?0.12:1;}
 function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
  const c=override||cfg(),phase=playing?t/260:0,bob=playing?Math.sin(t/260)*5:0,walk=playing?Math.sin(phase)*.42:0,scale=Number(c.size)/100;
  if(!preserve){ctx.clearRect(0,0,960,540);background(c.background,t);}ctx.save();ctx.translate(x,275+bob);ctx.scale(scale*.86*extraScale,scale*.86*extraScale);
@@ -238,8 +239,9 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
    ctx.strokeStyle=shade(hair,28);ctx.lineWidth=3;ctx.lineCap='round';for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(-48+i*20,-181);ctx.quadraticCurveTo(-38+i*18,-192,-26+i*20,-183);ctx.stroke()}
   }
   // Eye sockets, whites, irises, catchlights and eyebrows
+  const blink=blinkScale(t,x);
   for(const side of [-1,1]){
-   ellipse(side*29,-112,17,22,'#fffaf4');ellipse(side*29+3,-109,8,13,c.eyeColor);ellipse(side*29+5,-115,3.5,5,'#fff');
+   ellipse(side*29,-112,17,22*blink,'#fffaf4');ellipse(side*29+3,-109,8,13*blink,c.eyeColor);ellipse(side*29+5,-115,3.5,5*blink,'#fff');
    ctx.strokeStyle=shade(hair,-12);ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(side*48,-143);ctx.quadraticCurveTo(side*30,-151,side*14,-143);ctx.stroke();
   }
   // Nose bridge, nostrils, cheek warmth and mouth
@@ -345,7 +347,7 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
   ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-77,-145);ctx.quadraticCurveTo(-72,-208,0,-194);ctx.quadraticCurveTo(77,-200,78,-137);ctx.quadraticCurveTo(45,-161,17,-132);ctx.quadraticCurveTo(-12,-113,-39,-133);ctx.quadraticCurveTo(-61,-120,-77,-145);ctx.fill();
   if(c.hair==='curly'){for(let j=0;j<7;j++)ellipse(-62+j*20,-185-(j%2)*7,21,25,hair)}
   // eyes, eyebrows, nose and smile
-  ellipse(-30,-111,16,22,'#fff');ellipse(30,-111,16,22,'#fff');ellipse(-27,-108,8,13,c.eyeColor);ellipse(33,-108,8,13,c.eyeColor);ellipse(-24,-115,3,4,'#fff');ellipse(36,-115,3,4,'#fff');
+  const blink=blinkScale(t,x);ellipse(-30,-111,16,22*blink,'#fff');ellipse(30,-111,16,22*blink,'#fff');ellipse(-27,-108,8,13*blink,c.eyeColor);ellipse(33,-108,8,13*blink,c.eyeColor);ellipse(-24,-115,3,4*blink,'#fff');ellipse(36,-115,3,4*blink,'#fff');
   ctx.strokeStyle=shade(hair,-8);ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-46,-141);ctx.quadraticCurveTo(-31,-149,-17,-141);ctx.moveTo(17,-141);ctx.quadraticCurveTo(31,-149,46,-141);ctx.stroke();
   ellipse(0,-79,3,5,shade(skin,-22));
   if(c.expression==='wow'){ellipse(0,-55,11,15,'#9b4c55')}else if(c.expression==='sleepy'){ctx.strokeStyle=hair;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(-45,-108);ctx.lineTo(-17,-108);ctx.moveTo(17,-108);ctx.lineTo(45,-108);ctx.stroke()}else{ctx.strokeStyle='#a94f62';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-65,19,.12,Math.PI-.12);ctx.stroke()}
@@ -393,7 +395,7 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
  }
  if(c.kind==='girl'){ctx.fillStyle=hair;ctx.beginPath();ctx.moveTo(-91,-155);ctx.quadraticCurveTo(-30,-215,50,-178);ctx.quadraticCurveTo(70,-160,62,-127);ctx.quadraticCurveTo(15,-155,-18,-123);ctx.quadraticCurveTo(-58,-105,-91,-132);ctx.fill();for(const x of [-88,88]){ctx.fillStyle='#f28ab4';ellipse(x,-4,10,10,'#f28ab4');ctx.fillStyle='#ffd875';ctx.beginPath();ctx.moveTo(x,-4);ctx.lineTo(x-17,-18);ctx.lineTo(x-16,10);ctx.fill();}}
  // Eyes, brows, nose and mouth
- const eyeY=-111,eyeW=c.kind==='girl'?19:17;ellipse(-37,eyeY,eyeW,24,'#fff');ellipse(37,eyeY,eyeW,24,'#fff');ellipse(-34,eyeY+3,9,15,c.eyeColor);ellipse(40,eyeY+3,9,15,c.eyeColor);ellipse(-31,eyeY-4,3.5,5,'#fff');ellipse(43,eyeY-4,3.5,5,'#fff');
+ const eyeY=-111,eyeW=c.kind==='girl'?19:17,blink=blinkScale(t,x);ellipse(-37,eyeY,eyeW,24*blink,'#fff');ellipse(37,eyeY,eyeW,24*blink,'#fff');ellipse(-34,eyeY+3,9,15*blink,c.eyeColor);ellipse(40,eyeY+3,9,15*blink,c.eyeColor);ellipse(-31,eyeY-4,3.5,5*blink,'#fff');ellipse(43,eyeY-4,3.5,5*blink,'#fff');
  ctx.strokeStyle=shade(hair,-8);ctx.lineWidth=c.kind==='girl'?5:6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-56,-145);ctx.quadraticCurveTo(-39,-154,-22,-145);ctx.moveTo(22,-145);ctx.quadraticCurveTo(39,-154,56,-145);ctx.stroke();ellipse(0,-76,4,6,shade(skin,-25));
  if(c.expression==='sleepy'){ctx.strokeStyle=hair;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-54,-107);ctx.lineTo(-20,-107);ctx.moveTo(20,-107);ctx.lineTo(54,-107);ctx.stroke();}
  else if(c.expression==='wow'){ellipse(0,-49,13,18,'#8b4051');}
@@ -636,7 +638,20 @@ function drawName(name,x=480){ctx.fillStyle='#171226aa';rr(ctx,x-112,465,224,45,
 function tick(ts){if(!playing)return;raf=requestAnimationFrame(tick)}
 function ambientLoop(ts){draw(ts);requestAnimationFrame(ambientLoop)}
 ids.forEach(id=>$(id).addEventListener('input',()=>draw()));ids.forEach(id=>$(id).addEventListener('change',()=>draw()));['kind2','outfit2','name2','clothColor2','accessory2'].forEach(id=>$(id).addEventListener('input',()=>draw()));['kind2','outfit2','name2','clothColor2','accessory2'].forEach(id=>$(id).addEventListener('change',()=>draw()));
-// Browser English speech: no API key, credits or paid service required.
+// Populate per-character selectors from voices already installed in the PC browser.
+function refreshPCVoiceMenus(){
+ const menus=[$("voice1"),$("voice2")],voices=("speechSynthesis" in window)?speechSynthesis.getVoices():[];
+ menus.forEach((menu,index)=>{if(!menu)return;const previous=menu.value;menu.innerHTML="";
+  if(!voices.length){const opt=document.createElement("option");opt.value="";opt.textContent="No browser voices detected";menu.appendChild(opt);return;}
+  voices.forEach(v=>{const opt=document.createElement("option");opt.value=v.voiceURI;opt.textContent=(v.name||"Voice")+" — "+(v.lang||"unknown language")+(v.default?" (default)":"");menu.appendChild(opt);});
+  if(previous&&voices.some(v=>v.voiceURI===previous))menu.value=previous;
+  else {const preferred=voices.find(v=>/^en([-_]|$)/i.test(v.lang));menu.value=(preferred||voices[Math.min(index,voices.length-1)]).voiceURI;}
+ });
+ const si=voices.filter(v=>/^si([-_]|$)/i.test(v.lang)).length;
+ $("pcVoiceStatus").textContent=voices.length+" installed voice(s) found · "+(si?si+" Sinhala voice(s) available.":"No Sinhala voice listed yet. English/other installed voices can still be selected.");
+}
+if("speechSynthesis" in window){refreshPCVoiceMenus();speechSynthesis.onvoiceschanged=refreshPCVoiceMenus;}
+// Browser speech: uses only voices installed in the current browser/operating system.
 function speakCharacter(text,which,onend){
  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){
   $('status').textContent='Voice is not supported in this browser. Please open this studio in Chrome.';
@@ -647,12 +662,11 @@ function speakCharacter(text,which,onend){
  speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);
  const utterance=new SpeechSynthesisUtterance(words);
  const voices=speechSynthesis.getVoices();
- const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
- if(english.length){
-  // Prefer a different English voice for each character when available.
-  utterance.voice=english[(which+(english.length>1?0:0))%english.length];
- }
- utterance.lang='en-US';utterance.rate=0.92;utterance.pitch=which===0?1.08:0.92;animateWordVisemes(utterance,which);
+ const chosenId=$("voice"+(which+1)).value;
+ const chosen=voices.find(v=>v.voiceURI===chosenId);
+ if(chosen){utterance.voice=chosen;utterance.lang=chosen.lang||"en-US";}
+ else {const preferred=voices.filter(v=>/^en(-|_)/i.test(v.lang));if(preferred.length){utterance.voice=preferred[which%preferred.length];utterance.lang=utterance.voice.lang||"en-US";}else utterance.lang="en-US";}
+ utterance.rate=0.92;utterance.pitch=which===0?1.04:0.96;animateWordVisemes(utterance,which);
  utterance.onstart=()=>{speaking[which]=true;speechViseme[which]='open';$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
  utterance.onend=()=>{clearSpeechMouth(which);if(onend)onend();else $('status').textContent='English voice finished.';};
  utterance.onerror=()=>{clearSpeechMouth(which);$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
@@ -722,8 +736,12 @@ $('conversation').onclick=()=>{
   const effectiveAction=(turn.action==='agree'&&previousAction==='invite')?'walk':turn.action;previousAction=effectiveAction;
   const listenerReaction=({curious:'curious',invite:'curious',sad:'sad',angry:'surprise',surprise:'surprise',happy:'happy',agree:'happy',refuse:'curious',cold:'curious',hungry:'curious',dance:'happy',point:'curious',wave:'happy',walk:'happy'})[effectiveAction]||'talk';
   if(effectiveAction==='walk'){conversationWalking=true;conversationWalkStart=performance.now();activeActions[0]='walk';activeActions[1]='walk';}else{activeActions[who]=effectiveAction||'talk';activeActions[listener]=listenerReaction;}draw();
-  if(en.length>1)u.voice=en[who===0?0:en.length-1];
-  u.lang=(u.voice&&u.voice.lang)||'en-US';u.rate=.92;u.pitch=who===0?1.12:.86;animateWordVisemes(u,who);
+  const chosenVoiceId=$("voice"+(who+1)).value;
+  const chosenVoice=voices.find(v=>v.voiceURI===chosenVoiceId);
+  if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang||"en-US";}
+  else if(en.length){u.voice=en[who%en.length];u.lang=u.voice.lang||"en-US";}
+  else u.lang="en-US";
+  u.rate=.92;u.pitch=who===0?1.04:.96;animateWordVisemes(u,who);
   u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+') · action: '+(effectiveAction||'talk');};
   u.onend=()=>{clearSpeechMouth(who);if(effectiveAction==='walk'){activeActions[0]='walk';activeActions[1]='walk';$('status').textContent=($('name').value||'First character')+' and '+($('name2').value||'Second character')+' are walking together…';setTimeout(()=>{conversationWalking=false;activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='They finished walking together.';next();},3600);}else{activeActions[who]='talk';activeActions[listener]='talk';draw();setTimeout(next,180);}};
   u.onerror=e=>{clearSpeechMouth(who);if(e&&e.error==='canceled')return;$('status').textContent='Voice playback stopped or had a problem. Try Chrome again.';};
