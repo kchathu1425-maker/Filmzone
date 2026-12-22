@@ -507,7 +507,10 @@ function premiumCharacter(c,x,base,t,i,action){
  ctx.restore();
 }
 function drawCinematicScene(t,a,b){
- const kitchen=['kitchen','room','bedroom','living','cafe','school'].includes(a.background);
+ const indoor=['kitchen','room','bedroom','living','cafe','school'].includes(a.background);
+ const travel=conversationWalking?Math.min(1,(performance.now()-conversationWalkStart)/3500):0;
+ // During a walk, switch to a contrasting destination: indoor → park, outdoor → cozy room.
+ const kitchen=conversationWalking?(indoor?travel>=0.56:travel<0.56):indoor;
  const bg=ctx.createLinearGradient(0,0,0,960);bg.addColorStop(0,kitchen?'#f1d8c2':'#a8d9eb');bg.addColorStop(.62,kitchen?'#d6b49a':'#80b879');bg.addColorStop(1,'#8b665b');ctx.fillStyle=bg;ctx.fillRect(0,0,540,960);
  if(kitchen){
   // tiled wall, upper cabinets, window, counter and lower cupboards
@@ -538,7 +541,9 @@ function drawCinematicScene(t,a,b){
  // warm light and depth vignette
  const glow=ctx.createRadialGradient(270,250,20,270,250,520);glow.addColorStop(0,'#fff7d533');glow.addColorStop(1,'#251b2b33');ctx.fillStyle=glow;ctx.fillRect(0,0,540,960);
  const action=$('sceneAction').value||'talk';
- const travel=conversationWalking?Math.min(1,(performance.now()-conversationWalkStart)/3500):0;const offset=travel*76,depth=travel*92;
+ const offset=travel*76,depth=travel*92;
+ // Brief fade at the midpoint hides the environment swap and makes the new location feel like a scene change.
+ if(conversationWalking){const fade=Math.max(0,1-Math.abs(travel-0.56)/0.10);if(fade>0){ctx.fillStyle='rgba(22,16,28,'+(fade*0.72)+')';ctx.fillRect(0,0,540,960);}}
  // Both characters turn away, walk diagonally into the scene, then turn back.
  premiumCharacter(a,174+offset,790-depth,t,0,activeActions[0]||'talk');premiumCharacter(b,366+offset,790-depth,t,1,activeActions[1]||'talk');
  const caps=($('storyText').value||'').split(String.fromCharCode(10)).map(v=>v.trim()).filter(Boolean).slice(0,4);
