@@ -460,7 +460,7 @@ function premiumCharacter(c,x,base,t,i,action){
  ctx.fillStyle='#ffffff28';rr(ctx,-34,-155,68,9,5);ctx.fill();
  ctx.fillStyle='#29252c';ctx.beginPath();ctx.moveTo(-48,-91);ctx.lineTo(48,-91);ctx.lineTo(43,-75);ctx.lineTo(-43,-75);ctx.closePath();ctx.fill();
  // arms with action poses
- const stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh');
+ const stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh'),happy=(action==='happy');
  ctx.strokeStyle=cloth;ctx.lineWidth=24;ctx.beginPath();
  ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:52)-walkSwing*.35,-125);
  ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:52)+walkSwing*.35,-126);ctx.stroke();
@@ -489,7 +489,7 @@ function premiumCharacter(c,x,base,t,i,action){
  ctx.strokeStyle='#b87968';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-282);ctx.quadraticCurveTo(-5,-268,4,-267);ctx.stroke();
  ctx.fillStyle='#e88d83';ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(-48,-267,13,7,0,0,Math.PI*2);ctx.ellipse(48,-267,13,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  // expressive mouth
- ctx.fillStyle='#713746';ctx.beginPath();if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(laugh){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
+ ctx.fillStyle='#713746';ctx.beginPath();if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(laugh||happy){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
  if(talk){ctx.fillStyle='#fff';ctx.fillRect(-6,-255,12,4);}
  // optional accessories
  if(c.accessory==='glasses'){ctx.strokeStyle='#30272b';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-49,-312,43,35,10);ctx.roundRect(6,-312,43,35,10);ctx.moveTo(-6,-296);ctx.lineTo(6,-296);ctx.stroke();}
@@ -592,9 +592,10 @@ function normalizeSpeakerName(v){return (v||'').trim().replace(/\s+/g,' ').toLoc
 function inferDialogueAction(words){
  const s=(words||'').toLowerCase();
  // Story-aware phrase rules are checked before generic keywords.
- if(/\b(let'?s go|go together|come with me|follow me|going to the park|going to the)\b|යමු|එන්න/.test(s))return 'walk';
  if(/\b(would you like|come along|join me|want to come)\b/.test(s))return 'invite';
- if(/\b(hello|hi there|goodbye|bye|welcome|hey there)\b|ආයුබෝවන්|හෙලෝ/.test(s))return 'wave';
+ if(/\b(hello|hi there|hi [a-z]+|goodbye|bye|welcome|hey there)\b|ආයුබෝවන්|හෙලෝ/.test(s))return 'wave';
+ if(/\b(going to the park|going to the)\b/.test(s))return 'point';
+ if(/\b(let'?s go|go together|come with me|follow me|walk|run|hurry)\b|යමු|දුවමු|ඉක්මන්/.test(s))return 'walk';
  if(/\b(how are you|what are you doing|what'?s happening|how about you)\b/.test(s))return 'curious';
  if(/\b(of course|great|doing great|sounds good|sure)\b/.test(s))return 'happy';
  const rules=[
