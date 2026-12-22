@@ -661,11 +661,13 @@ function refreshPCVoiceMenus(){
  menus.forEach((menu,index)=>{if(!menu)return;const previous=menu.value;menu.innerHTML="";
   if(!voices.length){const opt=document.createElement("option");opt.value="";opt.textContent="No English voices detected on this PC";menu.appendChild(opt);return;}
   voices.forEach(v=>{const opt=document.createElement("option");opt.value=v.voiceURI;const g=voiceGender(v);opt.textContent=(v.name||"Voice")+" — "+(v.lang||"English")+(g!=="unknown"?" · "+g:"")+(v.default?" (default)":"");menu.appendChild(opt);});
-  if(previous&&voices.some(v=>v.voiceURI===previous))menu.value=previous;
+  const previousVoice=voices.find(v=>v.voiceURI===previous);
+  const needsMale=index===0&&characterVoiceGender(index)==="male";
+  if(previousVoice&&(!needsMale||voiceGender(previousVoice)==="male"))menu.value=previous;
   else {const preferred=chooseCharacterVoice(voices,index);menu.value=(preferred||voices[Math.min(index,voices.length-1)]).voiceURI;}
  });
  const male=voices.filter(v=>voiceGender(v)==="male").length,female=voices.filter(v=>voiceGender(v)==="female").length;
- $("pcVoiceStatus").textContent=voices.length+" English voice(s) found · "+male+" male-style / "+female+" female-style voice(s) identified by name. "+(male&&female?"Separate voice choices are available.":"Install another English voice in Windows for a more distinct male/female pair.");
+ $("pcVoiceStatus").textContent=voices.length+" English voice(s) found · "+male+" male-style / "+female+" female-style voice(s) identified by name. "+(male?"Niko's main voice is set to a male-style voice.": "No male-style English voice was detected: Niko will use the available fallback voice until a male English voice is installed.")+(female?" A female-style voice is also available.":"");
 }
 if("speechSynthesis" in window){refreshPCVoiceMenus();speechSynthesis.onvoiceschanged=refreshPCVoiceMenus;}
 $("kind").addEventListener("change",()=>{const v=chooseCharacterVoice(speechSynthesis.getVoices(),0);if(v)$("voice1").value=v.voiceURI;});
