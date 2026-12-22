@@ -25,7 +25,7 @@
 <div class="groups">
 <div class="field"><label for="kind">Character type</label><select id="kind"><option value="boy">Cartoon boy</option><option value="girl">Cartoon girl</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div>
 <div class="field"><label for="renderStyle">Character style</label><select id="renderStyle"><option value="classic">Classic cartoon</option><option value="realistic">Realistic cartoon</option><option value="minimal">Minimal story 2D</option><option value="cinematic">Cinematic detailed 2D</option></select><small>Realistic mode adds depth, softer shading and more natural details.</small></div>
-<div class="field"><label for="sceneAction">Character action</label><select id="sceneAction"><option value="talk">Talking</option><option value="walk">Walking</option><option value="wave">Waving</option><option value="stir">Stirring</option><option value="wipe">Wiping</option></select><small>Animated in Minimal story 2D mode.</small></div><div class="field"><label for="hair">Hair style</label><select id="hair"><option value="spiky">Spiky</option><option value="fringe">Side fringe</option><option value="long">Long</option><option value="curly">Curly</option><option value="none">No hair</option></select></div>
+<div class="field"><label for="sceneAction">Character action</label><select id="sceneAction"><option value="talk">Talking</option><option value="walk">Walking</option><option value="wave">Waving</option><option value="stir">Stirring</option><option value="wipe">Wiping</option></select><small>Animated in Cinematic detailed 2D mode.</small></div><div class="field"><label for="hair">Hair style</label><select id="hair"><option value="spiky">Spiky</option><option value="fringe">Side fringe</option><option value="long">Long</option><option value="curly">Curly</option><option value="none">No hair</option></select></div>
 <div class="field"><label for="outfit">Clothing</label><select id="outfit"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div>
 <div class="field"><label for="expression">Expression</label><select id="expression"><option value="happy">Happy</option><option value="wow">Surprised</option><option value="cool">Cool</option><option value="sleepy">Sleepy</option></select></div>
 <div class="field"><label for="hairColor">Hair / head color</label><input id="hairColor" type="color" value="#3b241e"></div>
@@ -36,7 +36,7 @@
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
 <div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#ff668f"><strong>English dialogue / Voice</strong><small>Type what each character should say, then press its Speak button. Uses your browser's built-in English voice.</small></div>
-<div class="field full" style="border-color:#ffb86b"><strong>Short story captions</strong><small>Write up to four short scene captions. They appear one by one during the 15-second video.</small><textarea id="storyText" rows="4" maxlength="360" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px">A quiet day in the kitchen...&#10;He gets a funny idea...&#10;Oops! Something went wrong...&#10;They laugh together!</textarea></div><div class="field full" style="border-color:#74c8a0"><strong>Automatic dialogue actions</strong><small>When you play the conversation, the studio looks for words such as “hello”, “let’s go”, “stir”, “clean”, “look”, “hmm” and “wow”, then chooses a matching character pose. This is an offline keyword-based helper, not full AI understanding.</small></div><div class="field full"><label for="fullDialogue">Complete conversation (one box)</label><textarea id="fullDialogue" rows="7" maxlength="1800" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px;resize:vertical" placeholder="Rex: Hello Milo!&#10;Milo: Hi Rex!">Niko: Hello Milo! How are you today?
+<div class="field full" style="border-color:#ffb86b"><strong>Short story captions</strong><small>Write up to four short scene captions. They appear one by one during the 15-second video.</small><textarea id="storyText" rows="4" maxlength="360" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px">A quiet day in the kitchen...&#10;He gets a funny idea...&#10;Oops! Something went wrong...&#10;They laugh together!</textarea></div><div class="field full" style="border-color:#74c8a0"><strong>Automatic dialogue actions</strong><small>When you play a conversation, characters wave at greetings, show curious faces for questions, gesture when inviting, and walk together for “let’s go”. Other actions use simple offline phrase matching.</small></div><div class="field full"><label for="fullDialogue">Complete conversation (one box)</label><textarea id="fullDialogue" rows="7" maxlength="1800" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px;resize:vertical" placeholder="Rex: Hello Milo!&#10;Milo: Hi Rex!">Niko: Hello Milo! How are you today?
 Milo: Hi Niko! I'm doing great. What are you doing?
 Niko: I'm going to the park. Would you like to come?
 Milo: Of course! Let's go together!</textarea><small>එක් එක් කතා වාරය චරිතයේ නමෙන් පටන් ගන්න: Niko: Hello! / Milo: Hi! ඊළඟ පේළිවලට එම කතා වාරයේ ඉතිරි වචන ලියන්නත් පුළුවන්. නම දෙක වෙනස් විය යුතුයි.</small><button class="btn primary" type="button" id="conversation" style="margin-top:8px">▶ Play full conversation</button> <button class="btn" type="button" id="stopSpeech">■ Stop voice</button></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
@@ -44,7 +44,7 @@ Milo: Of course! Let's go together!</textarea><small>එක් එක් කත�
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const ids=['kind','renderStyle','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
-let playing=false,raf=0,startTime=0,recording=false,storyStart=0;const speaking=[false,false],speechViseme=['rest','rest'],visemeTimers=[0,0],activeActions=['talk','talk'];let conversationStopper=null;
+let playing=false,raf=0,startTime=0,recording=false,storyStart=0,conversationWalking=false,conversationWalkStart=0;const speaking=[false,false],speechViseme=['rest','rest'],visemeTimers=[0,0],activeActions=['talk','talk'];let conversationStopper=null;
 const cfg=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
@@ -402,7 +402,7 @@ function clearSpeechMouth(which){speaking[which]=false;speechViseme[which]='rest
 
 function drawMinimalCharacter(c,x,base,t,i,action){
  const s=Number(c.size||100)/100*.78,move=playing?Math.sin(t/260+i*2):0,skin=c.skinColor||'#f2bd91',hair=c.hairColor||'#302027',cloth=c.clothColor||'#eee';
- ctx.save();ctx.translate(x,base);ctx.scale(s,s);
+ ctx.save();ctx.translate(x,base-bodyBob);ctx.scale(s,s);
  ctx.fillStyle='#21182b33';ctx.beginPath();ctx.ellipse(0,8,48,10,0,0,Math.PI*2);ctx.fill();
  ctx.strokeStyle='#29232b';ctx.lineWidth=9;ctx.lineCap='round';
  ctx.beginPath();ctx.moveTo(-13,-100);ctx.lineTo(-17+move*12,-45);ctx.lineTo(-23+move*15,0);ctx.moveTo(13,-100);ctx.lineTo(17-move*12,-45);ctx.lineTo(23-move*15,0);ctx.stroke();
@@ -440,7 +440,7 @@ function drawMinimalScene(t,a,b){
 }
 
 function premiumCharacter(c,x,base,t,i,action){
- const s=Number(c.size||100)/100*.82,step=playing?Math.sin(t/180+i*2)*(action==='walk'?1.8:1):0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
+ const walking=action==='walk',wave=action==='wave',invite=action==='invite',curious=action==='curious';const s=Number(c.size||100)/100*.82,step=(playing||conversationWalking)?Math.sin(t/180+i*2)*(walking?2.8:1):0,walkSwing=walking?Math.sin(t/115+i*Math.PI)*18:0,bodyBob=walking?Math.abs(Math.sin(t/115+i*Math.PI))*5:0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
  const female=c.kind==='girl'||c.hair==='long',talk=speaking[i]||(action==='talk'&&playing&&Math.sin(t/145+i*1.8)>.05);
  ctx.save();ctx.translate(x,base);ctx.scale(s,s);
  // grounded shadow and legs
@@ -460,16 +460,16 @@ function premiumCharacter(c,x,base,t,i,action){
  ctx.fillStyle='#ffffff28';rr(ctx,-34,-155,68,9,5);ctx.fill();
  ctx.fillStyle='#29252c';ctx.beginPath();ctx.moveTo(-48,-91);ctx.lineTo(48,-91);ctx.lineTo(43,-75);ctx.lineTo(-43,-75);ctx.closePath();ctx.fill();
  // arms with action poses
- const wave=(action==='wave'),stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh');
+ const stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh');
  ctx.strokeStyle=cloth;ctx.lineWidth=24;ctx.beginPath();
- ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:52),-125);
- ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:52),-126);ctx.stroke();
+ ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:52)-walkSwing*.35,-125);
+ ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:52)+walkSwing*.35,-126);ctx.stroke();
  ctx.strokeStyle=skin;ctx.lineWidth=17;ctx.beginPath();
- ctx.moveTo(-(wave?72:stir?78:think?45:52),-125);ctx.lineTo(-(wave?78:stir?93:think?22:54),wave?-174:stir?-155:think?-175:-96);
- ctx.moveTo((wave?75:wipe?82:point?85:think?45:52),-126);ctx.lineTo((wave?81:wipe?106:point?132:think?22:54),wave?-103:wipe?-165:point?-140:think?-175:-96);ctx.stroke();
+ ctx.moveTo(-(wave?72:stir?78:think?45:52),-125);ctx.lineTo(-(wave?78:stir?93:think?22:invite?112:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:-96);
+ ctx.moveTo((wave?75:wipe?82:point?85:think?45:52),-126);ctx.lineTo((wave?81:wipe?106:point?132:think?22:invite?112:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:-96);ctx.stroke();
  // hands and fingers
  const hand=(hx,hy,raised)=>{ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx,hy,13,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=skin;ctx.lineWidth=5;for(let k=0;k<4;k++){let fx=hx-8+k*5,fy=hy+(raised?-1:3);ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+(raised?-2:0),fy+(raised?-17:10));ctx.stroke();}};
- hand(-(wave?78:stir?93:think?22:54),wave?-174:stir?-155:think?-175:-96,wave||think);hand((wave?81:wipe?106:point?132:think?22:54),wave?-103:wipe?-165:point?-140:think?-175:-96,wipe||point||think);
+ hand(-(wave?78:stir?93:think?22:invite?112:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:-96,wave||think||invite);hand((wave?81:wipe?106:point?132:think?22:invite?112:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:-96,wipe||point||think||invite);
  // ears and face
  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-67,-291,15,23,-.1,0,Math.PI*2);ctx.ellipse(67,-291,15,23,.1,0,Math.PI*2);ctx.fill();
  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(0,-294,72,86,0,0,Math.PI*2);ctx.fill();
@@ -482,9 +482,9 @@ function premiumCharacter(c,x,base,t,i,action){
  // fringe highlight strands
  ctx.strokeStyle='#ffffff24';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-45,-354);ctx.quadraticCurveTo(-14,-375,15,-360);ctx.stroke();
  // brows
- ctx.strokeStyle='#49312d';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-43,-322);ctx.quadraticCurveTo(-25,-333,-9,-321);ctx.moveTo(10,-321);ctx.quadraticCurveTo(29,-333,45,-320);ctx.stroke();
+ ctx.strokeStyle='#49312d';ctx.lineWidth=5;ctx.beginPath();if(curious){ctx.moveTo(-43,-326);ctx.quadraticCurveTo(-25,-343,-9,-326);ctx.moveTo(10,-326);ctx.quadraticCurveTo(29,-343,45,-326);}else{ctx.moveTo(-43,-322);ctx.quadraticCurveTo(-25,-333,-9,-321);ctx.moveTo(10,-321);ctx.quadraticCurveTo(29,-333,45,-320);}ctx.stroke();
  // eyes with irises and highlights
- for(const ex of [-27,27]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,surprise?27:22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();}
+ for(const ex of [-27,27]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,(surprise||curious)?25:22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();}
  // nose and cheeks
  ctx.strokeStyle='#b87968';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-282);ctx.quadraticCurveTo(-5,-268,4,-267);ctx.stroke();
  ctx.fillStyle='#e88d83';ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(-48,-267,13,7,0,0,Math.PI*2);ctx.ellipse(48,-267,13,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
@@ -530,7 +530,8 @@ function drawCinematicScene(t,a,b){
  // warm light and depth vignette
  const glow=ctx.createRadialGradient(270,250,20,270,250,520);glow.addColorStop(0,'#fff7d533');glow.addColorStop(1,'#251b2b33');ctx.fillStyle=glow;ctx.fillRect(0,0,540,960);
  const action=$('sceneAction').value||'talk';
- premiumCharacter(a,174,790,t,0,activeActions[0]||'talk');premiumCharacter(b,366,790,t,1,activeActions[1]||'talk');
+ const travel=conversationWalking?Math.min(1,(performance.now()-conversationWalkStart)/3500):0;const offset=travel*88;
+ premiumCharacter(a,174+offset,790,t,0,activeActions[0]||'talk');premiumCharacter(b,366+offset,790,t,1,activeActions[1]||'talk');
  const caps=($('storyText').value||'').split(String.fromCharCode(10)).map(v=>v.trim()).filter(Boolean).slice(0,4);
  const elapsed=recording?Math.max(0,(performance.now()-storyStart)/1000):0,cap=caps[Math.min(3,Math.floor(elapsed/3.75))]||'';
  ctx.fillStyle='#211a20d9';rr(ctx,22,30,496,100,18);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 21px system-ui';ctx.fillText('MELDORYN MINI STORY',270,66);ctx.font='bold 17px system-ui';ctx.fillText(cap.slice(0,48),270,105);ctx.textAlign='start';
@@ -590,14 +591,18 @@ function speakCharacter(text,which,onend){
 function normalizeSpeakerName(v){return (v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();}
 function inferDialogueAction(words){
  const s=(words||'').toLowerCase();
+ // Story-aware phrase rules are checked before generic keywords.
+ if(/\b(let'?s go|go together|come with me|follow me|going to the park|going to the)\b|යමු|එන්න/.test(s))return 'walk';
+ if(/\b(would you like|come along|join me|want to come)\b/.test(s))return 'invite';
+ if(/\b(hello|hi there|goodbye|bye|welcome|hey there)\b|ආයුබෝවන්|හෙලෝ/.test(s))return 'wave';
+ if(/\b(how are you|what are you doing|what'?s happening|how about you)\b/.test(s))return 'curious';
+ if(/\b(of course|great|doing great|sounds good|sure)\b/.test(s))return 'happy';
  const rules=[
   ['stir',/\b(stir|mix|whisk|cook|boil|soup|pot|pan|spoon|recipe)\b|කලවම්|උය|හැඳිගා/],
   ['wipe',/\b(wipe|clean|wash|scrub|dust|polish|mop|sweep)\b|පිරිසිදු|පිහදා|සෝද/],
-  ['wave',/\b(hello|hi there|goodbye|bye|welcome|hey there|wave)\b|ආයුබෝවන්|හෙලෝ/],
   ['point',/\b(look|see that|over there|there it is|this way|that one|point)\b|අර බල|මේ බල|එතන/],
-  ['walk',/\b(let'?s go|come with me|follow me|walk|run|hurry|go outside|leave now)\b|යමු|එන්න|දුවමු|ඉක්මන්/],
   ['think',/\b(think|wonder|maybe|hmm|idea|remember|let me see)\b|හිතන්න|අදහස|මතක්/],
-  ['surprise',/\b(what|really|oh no|oops|wow|unbelievable|surprised)\b|අයියෝ|ඇත්තට|මොකක්/],
+  ['surprise',/\b(really|oh no|oops|wow|unbelievable|surprised)\b|අයියෝ|ඇත්තට|මොකක්/],
   ['laugh',/\b(haha|lol|funny|laugh|joke|that'?s hilarious)\b|හිනා|විහිළු/]
  ];
  for(const [action,re] of rules)if(re.test(s))return action;
@@ -633,17 +638,17 @@ $('conversation').onclick=()=>{
  const next=()=>{
   if(stopped)return;
   if(turnIndex>=turns.length){clearSpeechMouth(0);clearSpeechMouth(1);$('status').textContent='Full conversation finished!';return;}
-  const turn=turns[turnIndex++],who=turn.which,u=new SpeechSynthesisUtterance(turn.words);activeActions[who]=turn.action||'talk';activeActions[1-who]='talk';draw();
+  const turn=turns[turnIndex++],who=turn.which,u=new SpeechSynthesisUtterance(turn.words);if(turn.action==='walk'){conversationWalking=true;conversationWalkStart=performance.now();activeActions[0]='walk';activeActions[1]='walk';}else{activeActions[who]=turn.action||'talk';activeActions[1-who]='talk';}draw();
   if(en.length>1)u.voice=en[who===0?0:en.length-1];
   u.lang=(u.voice&&u.voice.lang)||'en-US';u.rate=.92;u.pitch=who===0?1.12:.86;animateWordVisemes(u,who);
   u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+') · action: '+(turn.action||'talk');};
-  u.onend=()=>{clearSpeechMouth(who);activeActions[who]='talk';draw();setTimeout(next,180);};
+  u.onend=()=>{clearSpeechMouth(who);if(turn.action==='walk'){activeActions[0]='walk';activeActions[1]='walk';$('status').textContent='Niko and Milo are walking to the park together…';setTimeout(()=>{conversationWalking=false;activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='They are on their way to the park!';},3600);}else{activeActions[who]='talk';draw();setTimeout(next,180);}};
   u.onerror=e=>{clearSpeechMouth(who);if(e&&e.error==='canceled')return;$('status').textContent='Voice playback stopped or had a problem. Try Chrome again.';};
   speechSynthesis.speak(u);
  };
  next();
 };
-$('stopSpeech').onclick=()=>{if(conversationStopper)conversationStopper();conversationStopper=null;if('speechSynthesis' in window)speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='Voice stopped.';};
+$('stopSpeech').onclick=()=>{if(conversationStopper)conversationStopper();conversationStopper=null;conversationWalking=false;if('speechSynthesis' in window)speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='Voice stopped.';};
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
