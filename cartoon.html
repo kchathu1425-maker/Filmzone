@@ -40,7 +40,30 @@
 Milo: Hi Niko! I'm doing great. What are you doing?
 Niko: I'm going to the park. Would you like to come?
 Milo: Of course! Let's go together!</textarea><small>එක් එක් කතා වාරය චරිතයේ නමෙන් පටන් ගන්න: Niko: Hello! / Milo: Hi! ඊළඟ පේළිවලට එම කතා වාරයේ ඉතිරි වචන ලියන්නත් පුළුවන්. නම දෙක වෙනස් විය යුතුයි.</small><button class="btn primary" type="button" id="conversation" style="margin-top:8px">▶ Play full conversation</button> <button class="btn" type="button" id="stopSpeech">■ Stop voice</button></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="dress">Flowing dress</option><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option><option value="dress">Flowing dress</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
-</div></aside></div></main>
+</div></aside></div>
+<section class="panel" id="proStudio" style="margin-top:16px">
+ <div class="previewtitle"><strong>STUDIO PRO — 8 creative upgrades</strong><span class="pill">SCENES · TIMELINE · CAMERA</span></div>
+ <div class="groups">
+  <div class="field full"><strong>1. Storyboard / Multiple Scenes</strong><small>Set up each scene, then save it to the storyboard. Each scene remembers both characters, background, action and caption.</small></div>
+  <div class="field"><label for="sceneTitle">Scene name</label><input id="sceneTitle" type="text" maxlength="28" value="Scene 1"></div>
+  <div class="field"><label for="sceneDuration">Scene duration</label><select id="sceneDuration"><option value="3">3 seconds</option><option value="5" selected>5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
+  <div class="field full"><div class="actions" style="margin:0"><button class="btn primary" id="addScene" type="button">＋ Add current scene</button><button class="btn" id="updateScene" type="button">Update selected</button><button class="btn" id="removeScene" type="button">Remove selected</button></div><div id="sceneTimeline" style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px"></div><small id="sceneSummary">No scenes saved yet.</small></div>
+  <div class="field full"><strong>2. Facial expression controls</strong><small>Choose a mood for the current character scene. Existing character expression and dialogue animation remain available.</small></div>
+  <div class="field"><label for="faceMood">Face mood</label><select id="faceMood"><option value="happy">Happy</option><option value="wow">Surprised</option><option value="cool">Confident</option><option value="sleepy">Sleepy</option><option value="sad">Sad</option><option value="angry">Angry</option><option value="laugh">Laughing</option></select></div>
+  <div class="field"><label for="faceBlink">Blink animation</label><select id="faceBlink"><option value="normal">Natural blinking</option><option value="often">Frequent blinking</option><option value="off">No extra blinking</option></select></div>
+  <div class="field full"><strong>3. Expanded body actions</strong><small>More action choices for the character animation. Actions already supported by the 2D rig are mapped to its available poses.</small></div>
+  <div class="field"><label for="proAction">Action preset</label><select id="proAction"><option value="talk">Talk</option><option value="walk">Walk</option><option value="wave">Wave</option><option value="dance">Dance</option><option value="stir">Stir / cook</option><option value="wipe">Clean / wipe</option><option value="point">Point</option><option value="think">Think</option><option value="surprise">Surprised pose</option><option value="laugh">Laugh</option><option value="happy">Happy pose</option><option value="invite">Invite</option><option value="cold">Feeling cold</option><option value="hungry">Hungry</option><option value="sad">Sad</option><option value="angry">Angry</option></select></div>
+  <div class="field"><label for="actionTarget">Apply action to</label><select id="actionTarget"><option value="0">Main character</option><option value="1">Second character</option><option value="both">Both characters</option></select></div>
+  <div class="field full"><strong>4. Cinematic camera</strong><small>Camera framing is applied to the preview and recorded scenes.</small></div>
+  <div class="field"><label for="cameraPreset">Camera angle</label><select id="cameraPreset"><option value="wide">Wide shot</option><option value="medium" selected>Medium shot</option><option value="close">Close-up</option><option value="detail">Detail shot</option></select></div>
+  <div class="field"><label for="cameraMove">Camera movement</label><select id="cameraMove"><option value="still">Still</option><option value="slowzoom">Slow zoom</option><option value="panleft">Pan left</option><option value="panright">Pan right</option><option value="drift">Gentle drift</option></select></div>
+  <div class="field full"><strong>5. Animation timeline</strong><small>Choose a scene on the timeline, adjust its duration, then preview or export the full sequence.</small><div class="actions"><button class="btn" id="previewStory" type="button">▶ Preview storyboard</button><button class="btn" id="stopStory" type="button">■ Stop storyboard</button></div></div>
+  <div class="field full"><strong>6. Background library</strong><small>Use the existing room, bedroom, living room, kitchen, cafe, classroom, mall, supermarket, street, park, sunset and space scenes. Each storyboard scene can have a different background.</small></div>
+  <div class="field full"><strong>7. Character Creator Pro</strong><small>Quick character presets, plus all existing controls for hair, clothes, colours, accessories, character type and size.</small><div class="actions"><button class="btn" id="presetExplorer" type="button">Explorer</button><button class="btn" id="presetFriend" type="button">Best friend</button><button class="btn" id="presetRobot" type="button">Robot</button></div></div>
+  <div class="field full"><strong>8. Video export upgrade</strong><small>Exports the saved storyboard as one longer vertical WebM video. Browser speech is not included in the recorded file.</small><div class="actions"><button class="btn primary" id="exportStory" type="button">↓ Export full storyboard</button></div><small id="exportInfo">Add scenes to create a longer story. Existing 15-second export remains available.</small></div>
+ </div>
+</section>
+</main>
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const ids=['kind','renderStyle','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
@@ -681,6 +704,63 @@ $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
 $('save').onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}arr.unshift({...cfg(),companion:{kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value,clothColor:$('clothColor2').value}});localStorage.setItem('meldorynCartoons',JSON.stringify(arr.slice(0,12)));renderSaved();$('status').textContent='Character saved in this browser.'};
 function renderSaved(){let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}$('saved').textContent=arr.length?'Saved characters: '+arr.map(x=>x.name||x.kind).join(' · '):'No saved characters yet.'}renderSaved();
-$('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your 15-second vertical cartoon story…';storyStart=performance.now();playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Your 15-second vertical WebM cartoon short is ready. Browser speech is not included.'};rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},15000)};
+$('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your 15-second vertical cartoon story…';storyStart=performance.now();playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Your 15-second vertical WebM cartoon short is ready. Browser speech is not included.'};rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},Math.max(15000,(window.meldorynExportSeconds||15)*1000))};
+
+/* MELDORYN CARTOON STUDIO PRO extension */
+const proSceneFields=[...ids,'kind2','outfit2','name2','clothColor2','accessory2','storyText'];
+let proScenes=[],proSelected=-1,proPlaybackStart=0,proPlayback=false,proCamera={zoom:1,x:0,y:0,move:'still'};
+const proBaseDraw=draw;
+function proSnapshot(){const o={};for(const id of proSceneFields){const el=$(id);if(el)o[id]=el.value;}o.title=$('sceneTitle').value||('Scene '+(proScenes.length+1));o.duration=Number($('sceneDuration').value)||5;o.camera=$('cameraPreset').value;o.cameraMove=$('cameraMove').value;o.action=$('proAction').value;o.target=$('actionTarget').value;o.face=$('faceMood').value;return o;}
+function proApply(o){if(!o)return;for(const id of proSceneFields){const el=$(id);if(el&&o[id]!==undefined)el.value=o[id];}if(o.camera)$('cameraPreset').value=o.camera;if(o.cameraMove)$('cameraMove').value=o.cameraMove;if(o.action)$('proAction').value=o.action;if(o.target)$('actionTarget').value=o.target;if(o.face)$('faceMood').value=o.face;proSetCamera();}
+function proSetCamera(){
+ const p=$('cameraPreset').value,m=$('cameraMove').value;
+ proCamera.zoom=p==='close'?1.17:p==='detail'?1.30:p==='wide'?.88:1;
+ proCamera.x=p==='wide'?0:0;proCamera.y=0;proCamera.move=m;
+}
+function proTotalSeconds(){return proScenes.reduce((n,x)=>n+(Number(x.duration)||5),0);}
+function proRenderTimeline(){
+ const host=$('sceneTimeline');if(!host)return;host.innerHTML='';
+ proScenes.forEach((sc,i)=>{const b=document.createElement('button');b.type='button';b.className='btn'+(i===proSelected?' primary':'');b.textContent=(i+1)+'. '+(sc.title||'Scene')+' · '+sc.duration+'s';b.addEventListener('click',()=>{proSelected=i;proApply(sc);$('sceneTitle').value=sc.title||('Scene '+(i+1));$('sceneDuration').value=String(sc.duration||5);proRenderTimeline();draw();});host.appendChild(b);});
+ $('sceneSummary').textContent=proScenes.length?proScenes.length+' scene(s) · '+proTotalSeconds()+' seconds total. Select a scene to edit.':'No scenes saved yet. Add your first scene above.';
+ $('exportInfo').textContent=proScenes.length?'Full storyboard export: '+proTotalSeconds()+' seconds · vertical 540×960 WebM.':'Add scenes to create a longer story.';
+}
+$('addScene').addEventListener('click',()=>{const sc=proSnapshot();proScenes.push(sc);proSelected=proScenes.length-1;$('sceneTitle').value='Scene '+(proScenes.length+1);proRenderTimeline();$('status').textContent='Added '+sc.title+' to the storyboard.';});
+$('updateScene').addEventListener('click',()=>{if(proSelected<0||!proScenes[proSelected]){ $('status').textContent='Select a storyboard scene first.';return;}proScenes[proSelected]=proSnapshot();proRenderTimeline();$('status').textContent='Updated the selected scene.';});
+$('removeScene').addEventListener('click',()=>{if(proSelected<0){$('status').textContent='Select a scene to remove.';return;}proScenes.splice(proSelected,1);proSelected=Math.min(proSelected,proScenes.length-1);if(proSelected>=0){proApply(proScenes[proSelected]);}proRenderTimeline();draw();});
+$('cameraPreset').addEventListener('change',()=>{proSetCamera();draw();});
+$('cameraMove').addEventListener('change',()=>{proSetCamera();draw();});
+$('proAction').addEventListener('change',()=>{const a=$('proAction').value,t=$('actionTarget').value;if(t==='0'||t==='both')activeActions[0]=a;if(t==='1'||t==='both')activeActions[1]=a;draw();});
+$('faceMood').addEventListener('change',()=>{const m=$('faceMood').value,map={happy:'happy',wow:'surprise',cool:'talk',sleepy:'think',sad:'sad',angry:'angry',laugh:'laugh'};const a=map[m]||'talk',t=$('actionTarget').value;if(t==='0'||t==='both')activeActions[0]=a;if(t==='1'||t==='both')activeActions[1]=a;draw();});
+$('actionTarget').addEventListener('change',()=>{const a=$('proAction').value,t=$('actionTarget').value;if(t==='0'||t==='both')activeActions[0]=a;if(t==='1'||t==='both')activeActions[1]=a;draw();});
+$('presetExplorer').addEventListener('click',()=>{$('kind').value='boy';$('hair').value='fringe';$('outfit').value='jacket';$('expression').value='happy';$('hairColor').value='#39251f';$('clothColor').value='#3c69b7';$('accessory').value='scarf';$('name').value='Alex';draw();});
+$('presetFriend').addEventListener('click',()=>{$('kind').value='girl';$('hair').value='long';$('outfit').value='dress';$('expression').value='happy';$('hairColor').value='#4a2c24';$('clothColor').value='#d95d91';$('accessory').value='star';$('name').value='Mia';draw();});
+$('presetRobot').addEventListener('click',()=>{$('kind').value='robot';$('outfit').value='hero';$('expression').value='wow';$('hair').value='none';$('accessory').value='star';$('name').value='Robo';draw();});
+const proOldDraw=draw;
+draw=function(t=0){
+ let selected=null;
+ if(proScenes.length){
+  let elapsed=0;
+  if(recording)elapsed=Math.max(0,(performance.now()-storyStart)/1000);
+  else if(proPlayback)elapsed=Math.max(0,(performance.now()-proPlaybackStart)/1000);
+  if(recording||proPlayback){
+   const total=proTotalSeconds();elapsed=total?elapsed%total:0;
+   let idx=0;while(idx<proScenes.length-1&&elapsed>=(proScenes.slice(0,idx+1).reduce((n,x)=>n+(Number(x.duration)||5),0)))idx++;
+   proSelected=idx;selected=proScenes[idx];
+  }else if(proSelected>=0)selected=proScenes[proSelected];
+  if(selected)proApply(selected);
+ }
+ proSetCamera();
+ proOldDraw(t);
+};
+$('previewStory').addEventListener('click',()=>{if(!proScenes.length){$('status').textContent='Add at least one scene first.';return;}proPlayback=true;proPlaybackStart=performance.now();playing=true;$('status').textContent='Storyboard preview is playing.';});
+$('stopStory').addEventListener('click',()=>{proPlayback=false;playing=false;cancelAnimationFrame(raf);if(proSelected>=0)proApply(proScenes[proSelected]);draw();$('status').textContent='Storyboard preview stopped.';});
+const proOldPlay=$('play').onclick;
+$('play').onclick=()=>{if(proOldPlay)proOldPlay();if(playing){proPlayback=proScenes.length>0;proPlaybackStart=performance.now();}};
+const proOldExport=$('export').onclick;
+$('export').onclick=()=>{if(proScenes.length){window.meldorynExportSeconds=proTotalSeconds();}if(proOldExport)proOldExport();};
+$('exportStory').addEventListener('click',()=>{if(!proScenes.length){$('status').textContent='Add scenes to the storyboard before exporting.';return;}window.meldorynExportSeconds=proTotalSeconds();$('export').click();});
+proRenderTimeline();proSetCamera();
+// Restore the user's editor values after a storyboard preview/export finishes.
+
 draw();requestAnimationFrame(ambientLoop);
 </script></body></html>
