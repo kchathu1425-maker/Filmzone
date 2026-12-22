@@ -39,7 +39,7 @@
 <div class="field full"><label for="fullDialogue">Complete conversation (one box)</label><textarea id="fullDialogue" rows="7" maxlength="1800" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px;resize:vertical" placeholder="Rex: Hello Milo!&#10;Milo: Hi Rex!">Niko: Hello Milo! How are you today?
 Milo: Hi Niko! I'm doing great. What are you doing?
 Niko: I'm going to the park. Would you like to come?
-Milo: Of course! Let's go together!</textarea><small>එක් එක් පේළියට චරිතයේ නම ලියා colon (:) එකක් දාලා දෙබස ලියන්න. උදා: Rex: Hello!</small><button class="btn primary" type="button" id="conversation" style="margin-top:8px">▶ Play full conversation</button> <button class="btn" type="button" id="stopSpeech">■ Stop voice</button></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
+Milo: Of course! Let's go together!</textarea><small>එක් එක් කතා වාරය චරිතයේ නමෙන් පටන් ගන්න: Niko: Hello! / Milo: Hi! ඊළඟ පේළිවලට එම කතා වාරයේ ඉතිරි වචන ලියන්නත් පුළුවන්. නම දෙක වෙනස් විය යුතුයි.</small><button class="btn primary" type="button" id="conversation" style="margin-top:8px">▶ Play full conversation</button> <button class="btn" type="button" id="stopSpeech">■ Stop voice</button></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
 </div></aside></div></main>
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -440,16 +440,23 @@ function speakCharacter(text,which,onend){
  utterance.onerror=()=>{clearSpeechMouth(which);$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
  speechSynthesis.speak(utterance);return true;
 }
+function normalizeSpeakerName(v){return (v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();}
 function parseConversation(raw){
- const lines=(raw||'').split(/\n+/).map(x=>x.trim()).filter(Boolean),out=[];
- const n1=($('name').value||'Niko').trim().toLowerCase(),n2=($('name2').value||'Milo').trim().toLowerCase();
- for(const line of lines){
-  const m=line.match(/^([^:]{1,32}):\s*(.+)$/);
-  if(!m)throw new Error('Each line needs a character name followed by a colon. Example: '+($('name').value||'Niko')+': Hello!');
-  const speaker=m[1].trim().toLowerCase(),words=m[2].trim();
-  let which;
-  if(speaker===n1)which=0;else if(speaker===n2)which=1;else throw new Error('Unknown speaker "'+m[1]+'". Use only "'+($('name').value||'Niko')+'" or "'+($('name2').value||'Milo')+'".');
-  if(words)out.push({words,which});
+ const n1=($('name').value||'Niko').trim(),n2=($('name2').value||'Milo').trim();
+ const key1=normalizeSpeakerName(n1),key2=normalizeSpeakerName(n2);
+ if(!key1||!key2||key1===key2)throw new Error('Please give the two characters different names first.');
+ const lines=(raw||'').split(/\r?\n/),out=[];let current=null;
+ for(const rawLine of lines){
+  const line=rawLine.trim();if(!line)continue;
+  const m=line.match(/^\[([^\]]+)\]\s*(.*)$/)||line.match(/^([^:：]{1,32})\s*[:：]\s*(.*)$/)||line.match(/^([-–—]?[^\-–—]{1,32})\s+[-–—]\s+(.*)$/);
+  if(m){
+   const label=normalizeSpeakerName(m[1].replace(/^[-–—]\s*/,'')); 
+   if(label===key1)current=0;else if(label===key2)current=1;else throw new Error('Speaker "'+m[1]+'" not recognized. Use only '+n1+' or '+n2+'.');
+   if(m[2].trim())out.push({words:m[2].trim(),which:current});
+  }else{
+   if(current===null)throw new Error('Start each new speaker turn with a name. Example: '+n1+': Hello!');
+   out.push({words:line,which:current});
+  }
  }
  return out;
 }
@@ -459,17 +466,20 @@ $('conversation').onclick=()=>{
  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){$('status').textContent='Voice is not supported here. Please try Chrome.';return;}
  speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);
  const voices=speechSynthesis.getVoices(),en=voices.filter(v=>/^en(-|_)/i.test(v.lang));
- const next=i=>{
-  if(i>=turns.length){clearSpeechMouth(0);clearSpeechMouth(1);$('status').textContent='Full conversation finished!';return;}
-  const turn=turns[i],u=new SpeechSynthesisUtterance(turn.words),who=turn.which;
-  if(en.length)u.voice=en[Math.min(who,en.length-1)];
-  u.lang='en-US';u.rate=.92;u.pitch=who===0?1.08:.92;animateWordVisemes(u,who);
-  u.onstart=()=>{speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
-  u.onend=()=>{clearSpeechMouth(who);next(i+1);};
-  u.onerror=()=>{clearSpeechMouth(who);$('status').textContent='Voice playback had a problem. Try again in Chrome.';};
+ let turnIndex=0,stopped=false;
+ $('status').textContent='Recognized '+turns.length+' dialogue turns. Starting…';
+ const next=()=>{
+  if(stopped)return;
+  if(turnIndex>=turns.length){clearSpeechMouth(0);clearSpeechMouth(1);$('status').textContent='Full conversation finished!';return;}
+  const turn=turns[turnIndex++],who=turn.which,u=new SpeechSynthesisUtterance(turn.words);
+  if(en.length>1)u.voice=en[who===0?0:en.length-1];
+  u.lang=(u.voice&&u.voice.lang)||'en-US';u.rate=.92;u.pitch=who===0?1.12:.86;animateWordVisemes(u,who);
+  u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+')';};
+  u.onend=()=>{clearSpeechMouth(who);setTimeout(next,180);};
+  u.onerror=e=>{clearSpeechMouth(who);if(e&&e.error==='canceled')return;$('status').textContent='Voice playback stopped or had a problem. Try Chrome again.';};
   speechSynthesis.speak(u);
  };
- next(0);
+ next();
 };
 $('stopSpeech').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);draw();$('status').textContent='Voice stopped.';};
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
