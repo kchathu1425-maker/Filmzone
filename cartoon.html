@@ -530,6 +530,13 @@ function premiumCharacter(c,x,base,t,i,action){
  ctx.restore();
 }
 function drawCinematicScene(t,a,b){
+ const ct=t/1000,cm=proCamera||{zoom:1,x:0,y:0,move:'still'};
+ let camX=cm.x||0,camY=cm.y||0,camZoom=cm.zoom||1;
+ if(cm.move==='slowzoom')camZoom*=1+.035*(.5+.5*Math.sin(ct*.55));
+ if(cm.move==='panleft')camX+=-18*Math.sin(ct*.45);
+ if(cm.move==='panright')camX+=18*Math.sin(ct*.45);
+ if(cm.move==='drift'){camX+=10*Math.sin(ct*.38);camY+=7*Math.cos(ct*.31);}
+ ctx.save();ctx.translate(270+camX,480+camY);ctx.scale(camZoom,camZoom);ctx.translate(-270,-480);
  const indoor=['kitchen','room','bedroom','living','cafe','school'].includes(a.background);
  const travel=conversationWalking?Math.min(1,(performance.now()-conversationWalkStart)/3500):0;
  // During a walk, switch to a contrasting destination: indoor → park, outdoor → cozy room.
@@ -573,6 +580,7 @@ function drawCinematicScene(t,a,b){
  const elapsed=recording?Math.max(0,(performance.now()-storyStart)/1000):0,cap=caps[Math.min(3,Math.floor(elapsed/3.75))]||'';
  ctx.fillStyle='#211a20d9';rr(ctx,22,30,496,100,18);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='900 21px system-ui';ctx.fillText('MELDORYN MINI STORY',270,66);ctx.font='bold 17px system-ui';ctx.fillText(cap.slice(0,48),270,105);ctx.textAlign='start';
  ctx.fillStyle='#211a20c9';rr(ctx,22,890,496,45,13);ctx.fill();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 14px system-ui';ctx.fillText('A SHORT CARTOON STORY',270,919);ctx.textAlign='start';
+ ctx.restore();
 }
 function actionNeedsProp(action){return action==='stir'||action==='wipe';}
 
@@ -704,7 +712,7 @@ $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
 $('save').onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}arr.unshift({...cfg(),companion:{kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value,clothColor:$('clothColor2').value}});localStorage.setItem('meldorynCartoons',JSON.stringify(arr.slice(0,12)));renderSaved();$('status').textContent='Character saved in this browser.'};
 function renderSaved(){let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}$('saved').textContent=arr.length?'Saved characters: '+arr.map(x=>x.name||x.kind).join(' · '):'No saved characters yet.'}renderSaved();
-$('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your 15-second vertical cartoon story…';storyStart=performance.now();playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Your 15-second vertical WebM cartoon short is ready. Browser speech is not included.'};rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},Math.max(15000,(window.meldorynExportSeconds||15)*1000))};
+$('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your 15-second vertical cartoon story…';storyStart=performance.now();playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Your 15-second vertical WebM cartoon short is ready. Browser speech is not included.'};rec.start();setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},Math.max(1000,(window.meldorynExportSeconds||15)*1000))};
 
 /* MELDORYN CARTOON STUDIO PRO extension */
 const proSceneFields=[...ids,'kind2','outfit2','name2','clothColor2','accessory2','storyText'];
