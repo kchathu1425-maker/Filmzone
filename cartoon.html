@@ -513,14 +513,14 @@ function premiumCharacter(c,x,base,t,i,action){
  // arms with action poses
  const stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh'),happy=(action==='happy');
  ctx.strokeStyle=cloth;ctx.lineWidth=24;ctx.beginPath();
- ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:52)-walkSwing*.35,-125);
- ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:52)+walkSwing*.35,-126);ctx.stroke();
+ ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:laugh?38:52)-walkSwing*.35,-125);
+ ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:laugh?38:52)+walkSwing*.35,-126);ctx.stroke();
  ctx.strokeStyle=skin;ctx.lineWidth=17;ctx.beginPath();
  ctx.moveTo(-(wave?72:stir?78:think?45:52),-125);ctx.lineTo(-(wave?78:stir?93:think?22:cold?58:hungry?24:invite?112:dance?100:agree?82:refuse?94:54)-walkSwing,wave?-174:stir?-155:think?-175:cold?-110:hungry?-80:invite?-145:dance?-180:agree?-150:refuse?-130:-96);
  ctx.moveTo((wave?75:wipe?82:point?85:think?45:52),-126);ctx.lineTo((wave?81:wipe?106:point?132:think?22:cold?58:hungry?24:invite?112:dance?100:agree?82:refuse?94:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:cold?-110:hungry?-80:invite?-145:dance?-180:agree?-150:refuse?-130:-96);ctx.stroke();
  // hands and fingers
  const hand=(hx,hy,raised)=>{ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx,hy,13,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=skin;ctx.lineWidth=5;for(let k=0;k<4;k++){let fx=hx-8+k*5,fy=hy+(raised?-1:3);ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+(raised?-2:0),fy+(raised?-17:10));ctx.stroke();}};
- hand(-(wave?78:stir?93:think?22:invite?112:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:-96,wave||think||invite);hand((wave?81:wipe?106:point?132:think?22:invite?112:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:-96,wipe||point||think||invite);
+ hand(-(wave?78:stir?93:think?22:invite?112:laugh?32:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:laugh?-112:-96,wave||think||invite);hand((wave?81:wipe?106:point?132:think?22:invite?112:laugh?32:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:laugh?-112:-96,wipe||point||think||invite);
  // ears and face
  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-67,-291,15,23,-.1,0,Math.PI*2);ctx.ellipse(67,-291,15,23,.1,0,Math.PI*2);ctx.fill();
  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(0,-294,72,86,0,0,Math.PI*2);ctx.fill();
