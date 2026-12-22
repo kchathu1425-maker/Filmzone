@@ -43,7 +43,7 @@
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const ids=['kind','renderStyle','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
-let playing=false,raf=0,startTime=0,recording=false;
+let playing=false,raf=0,startTime=0,recording=false;const speaking=[false,false];
 const cfg=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
@@ -373,11 +373,24 @@ function drawFallbackCharacter(x,bodyColor,skinColor,hairColor,name,kind){
  if(kind!=='robot'){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-25,-66,13,17,0,0,Math.PI*2);ctx.ellipse(25,-66,13,17,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#382b34';ctx.beginPath();ctx.arc(-23,-64,6,0,Math.PI*2);ctx.arc(27,-64,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#784653';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-35,17,.15,Math.PI-.15);ctx.stroke();}
  ctx.restore();drawName(name,x);
 }
+function drawTalkingMouth(c,x,t,extraScale,which){
+ const scale=Number(c.size||100)/100*.86*extraScale;
+ const bob=playing?Math.sin(t/260)*5:0;
+ const open=2+Math.abs(Math.sin(t/82+which*.9))*13;
+ ctx.save();ctx.translate(x,275+bob);ctx.scale(scale,scale);
+ // Cover the resting smile, then draw a mouth that opens and closes while speaking.
+ ctx.fillStyle=c.skinColor||'#f2bd91';ctx.beginPath();ctx.ellipse(0,-62,24,14,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#642d3d';ctx.beginPath();ctx.ellipse(0,-61,10,open/2,0,0,Math.PI*2);ctx.fill();
+ if(open>7){ctx.fillStyle='#f08b9b';ctx.beginPath();ctx.ellipse(0,-57,5,3,0,0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+}
 function draw(t=0){
  const a=cfg(),b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,accessory:$('accessory2').value,size:String(Math.max(75,Number(a.size)-5))};
  try{
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,960,540);background(a.background,t);
   drawOne(t,a,true,340,.68);drawOne(t,b,true,650,.68);
+  if(speaking[0])drawTalkingMouth(a,340,t,.68,0);
+  if(speaking[1])drawTalkingMouth(b,650,t,.68,1);
  }catch(err){
   ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,960,540);
   try{background(a.background,t)}catch(_){ctx.fillStyle='#d8c7e8';ctx.fillRect(0,0,960,540)}
@@ -398,7 +411,7 @@ function speakCharacter(text,which,onend){
  }
  const words=(text||'').trim();
  if(!words){$('status').textContent='Please type a short English sentence first.';return false;}
- speechSynthesis.cancel();
+ speechSynthesis.cancel();speaking[0]=false;speaking[1]=false;
  const utterance=new SpeechSynthesisUtterance(words);
  const voices=speechSynthesis.getVoices();
  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
@@ -407,9 +420,9 @@ function speakCharacter(text,which,onend){
   utterance.voice=english[(which+(english.length>1?0:0))%english.length];
  }
  utterance.lang='en-US';utterance.rate=0.92;utterance.pitch=which===0?1.08:0.92;
- utterance.onstart=()=>{$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
- utterance.onend=()=>{if(onend)onend();else $('status').textContent='English voice finished.';};
- utterance.onerror=()=>{$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
+ utterance.onstart=()=>{speaking[which]=true;$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
+ utterance.onend=()=>{speaking[which]=false;if(onend)onend();else $('status').textContent='English voice finished.';};
+ utterance.onerror=()=>{speaking[which]=false;$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
  speechSynthesis.speak(utterance);return true;
 }
 $('speak1').onclick=()=>speakCharacter($('dialogue1').value,0);
@@ -418,18 +431,18 @@ $('conversation').onclick=()=>{
  const first=$('dialogue1').value.trim(),second=$('dialogue2').value.trim();
  if(!first||!second){$('status').textContent='Please enter dialogue for both characters.';return;}
  if(!('speechSynthesis' in window)){speakCharacter(first,0);return;}
- speechSynthesis.cancel();
+ speechSynthesis.cancel();speaking[0]=false;speaking[1]=false;
  const say=(words,which,done)=>{
   const u=new SpeechSynthesisUtterance(words),voices=speechSynthesis.getVoices(),en=voices.filter(v=>/^en(-|_)/i.test(v.lang));
   if(en.length)u.voice=en[Math.min(which,en.length-1)];
   u.lang='en-US';u.rate=.92;u.pitch=which===0?1.08:.92;
-  u.onstart=()=>{$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
-  u.onend=done;u.onerror=()=>{$('status').textContent='Voice playback had a problem. Try again in Chrome.';};
+  u.onstart=()=>{speaking[which]=true;$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
+  u.onend=()=>{speaking[which]=false;if(done)done();};u.onerror=()=>{speaking[which]=false;$('status').textContent='Voice playback had a problem. Try again in Chrome.';};
   speechSynthesis.speak(u);
  };
  say(first,0,()=>say(second,1,()=>$('status').textContent='Conversation finished!'));
 };
-$('stopSpeech').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();$('status').textContent='Voice stopped.';};
+$('stopSpeech').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();speaking[0]=false;speaking[1]=false;draw();$('status').textContent='Voice stopped.';};
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
