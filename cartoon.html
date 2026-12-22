@@ -246,7 +246,7 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
   for(const side of [-1,1]){for(let i=0;i<3;i++)ellipse(side*(20+i*5),-123+(i%2)*7,1.8,1.8,'#9b6747');ctx.strokeStyle='#fff0df';ctx.lineWidth=2.3;ctx.beginPath();ctx.moveTo(side*28,-125);ctx.quadraticCurveTo(side*52,-140,side*80,-142);ctx.moveTo(side*30,-118);ctx.lineTo(side*84,-119);ctx.moveTo(side*27,-111);ctx.quadraticCurveTo(side*54,-101,side*77,-96);ctx.stroke()}
   // Small shoulder stripes and subtle paw-pad details
   ctx.strokeStyle='#a95e2d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-76,5);ctx.lineTo(-64,18);ctx.moveTo(-80,21);ctx.lineTo(-67,32);ctx.moveTo(76,5);ctx.lineTo(64,18);ctx.moveTo(80,21);ctx.lineTo(67,32);ctx.stroke();
-  ctx.restore();drawName(c.name);return;
+  ctx.restore();drawName(c.name,x);return;
  }
  if(c.kind==='robot'){
   // Antenna and distinct head unit
