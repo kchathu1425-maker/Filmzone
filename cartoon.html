@@ -263,7 +263,7 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
   rr(ctx,-42,48,84,48,9);ctx.fillStyle='#7396b8';ctx.fill();for(let i=0;i<3;i++){ellipse(-23+i*23,72,6,6,['#ff729f','#ffd36d','#7de0bd'][i])}
   // Separate articulated arms, elbows and gripper hands
   for(const side of [-1,1]){ctx.save();ctx.translate(side*77,-42);ctx.rotate(side*(playing?walk*.32:-.05));ctx.strokeStyle='#557b9e';ctx.lineWidth=23;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(side*13,53);ctx.stroke();ellipse(side*13,55,14,14,'#d8e8f4');ctx.strokeStyle='#7898b6';ctx.lineWidth=18;ctx.beginPath();ctx.moveTo(side*13,55);ctx.lineTo(side*18,103);ctx.stroke();ellipse(side*18,111,15,13,'#b7d5e8');ctx.strokeStyle='#4b6e9a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(side*10,111);ctx.lineTo(side*4,128);ctx.moveTo(side*19,111);ctx.lineTo(side*24,128);ctx.stroke();ctx.restore()}
-  ctx.restore();drawName(c.name);return;
+  ctx.restore();drawName(c.name,x);return;
  }
  if(c.kind==='girl'){
   const skin=c.skinColor,hair=c.hairColor,cloth=c.clothColor;
@@ -280,7 +280,8 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
   // dress waist and hem details
   ctx.strokeStyle='#ffe2a2';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-66,53);ctx.quadraticCurveTo(0,66,66,53);ctx.stroke();
   ctx.strokeStyle='#ffffff80';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-88,120);ctx.quadraticCurveTo(0,143,88,120);ctx.stroke();
-  if(['school','hero','doctor','police','winter','party'].includes(c.outfit))outfitDetails(c);\n  // arms are separate articulated shapes outside the dress
+  if(['school','hero','doctor','police','winter','party'].includes(c.outfit))outfitDetails(c);
+  // arms are separate articulated shapes outside the dress
   const girlArm=(side)=>{ctx.save();ctx.translate(side*70,4);ctx.rotate(side*(playing?walk*.48:-.08));limb(0,0,side*9,57,22,shade(cloth,-8));limb(side*9,57,side*14,105,15,skin);ellipse(side*14,112,12,14,skin);ctx.strokeStyle=shade(skin,-18);ctx.lineWidth=2.5;for(let j=0;j<4;j++){ctx.beginPath();ctx.moveTo(side*7+j*4,116);ctx.lineTo(side*7+j*4,127);ctx.stroke()}ctx.restore()};
   girlArm(-1);girlArm(1);
   // long hair behind head, styled independently from the boy
@@ -304,12 +305,13 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
   if(c.accessory==='star'){ctx.fillStyle='#ffe17a';ctx.font='42px sans-serif';ctx.fillText('★',65,-174)}
   if(c.accessory==='scarf'){ctx.fillStyle='#ff6b86';rr(ctx,-37,-23,74,18,8);ctx.fill()}
   if(c.accessory==='cap'){ctx.fillStyle=cloth;ctx.beginPath();ctx.arc(0,-181,75,Math.PI,0);ctx.fill();rr(ctx,-82,-181,164,15,8);ctx.fill()}
-  ctx.restore();drawName(c.name);return;
+  ctx.restore();drawName(c.name,x);return;
  }
  const skin=c.skinColor,hair=c.hairColor,cloth=c.clothColor;
  const shade=(hex,amount)=>{let n=parseInt(hex.slice(1),16),r=Math.max(0,Math.min(255,(n>>16)+amount)),g=Math.max(0,Math.min(255,((n>>8)&255)+amount)),b=Math.max(0,Math.min(255,(n&255)+amount));return "rgb("+r+","+g+","+b+")"};
  const limb=(x1,y1,x2,y2,width,color)=>{ctx.strokeStyle='rgba(20,15,30,.18)';ctx.lineWidth=width+5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x1+3,y1+4);ctx.lineTo(x2+3,y2+4);ctx.stroke();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()};
- if(['school','hero','doctor','police','winter','party'].includes(c.outfit))outfitDetails(c);\n // Legs and shoes
+ if(['school','hero','doctor','police','winter','party'].includes(c.outfit))outfitDetails(c);
+ // Legs and shoes
  ctx.save();ctx.rotate(-walk*.18);limb(-42,130,-52,225,35,'#35415d');ellipse(-53,225,18,18,'#d99c77');rr(ctx,-91,231,69,25,12);ctx.fillStyle='#29243a';ctx.fill();ctx.restore();
  ctx.save();ctx.rotate(walk*.18);limb(42,130,53,225,35,'#35415d');ellipse(53,225,18,18,'#d99c77');rr(ctx,22,231,69,25,12);ctx.fillStyle='#29243a';ctx.fill();ctx.restore();
  // Neck
@@ -317,7 +319,8 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
  // Body / clothing silhouette
  let cg=ctx.createLinearGradient(-105,-20,105,180);cg.addColorStop(0,shade(cloth,28));cg.addColorStop(.55,cloth);cg.addColorStop(1,shade(cloth,-28));
  ctx.beginPath();ctx.moveTo(-57,-23);ctx.quadraticCurveTo(-102,-12,-112,30);ctx.lineTo(-95,145);ctx.quadraticCurveTo(0,175,95,145);ctx.lineTo(112,30);ctx.quadraticCurveTo(102,-12,57,-23);ctx.quadraticCurveTo(0,-4,-57,-23);ctx.closePath();ctx.fillStyle=c.outfit==='royal'?'#49315e':cg;ctx.fill();ctx.strokeStyle='#ffffff55';ctx.lineWidth=4;ctx.stroke();
- if(['school','hero','doctor','police','winter','party'].includes(c.outfit))outfitDetails(c);\n // Clearly visible arms, elbows and hands
+ if(['school','hero','doctor','police','winter','party'].includes(c.outfit))outfitDetails(c);
+ // Clearly visible arms, elbows and hands
  const arm=(side)=>{ctx.save();ctx.translate(side*91,2);ctx.rotate(side*(playing?walk*.45:-.12));ctx.fillStyle=c.outfit==='royal'?'#49315e':cg;ctx.beginPath();ctx.moveTo(-17,-15);ctx.quadraticCurveTo(-37,-9,-35,20);ctx.lineTo(-27,72);ctx.quadraticCurveTo(-22,88,-8,82);ctx.lineTo(9,76);ctx.lineTo(3,12);ctx.quadraticCurveTo(3,-8,-17,-15);ctx.fill();ctx.strokeStyle=shade(cloth,-25);ctx.lineWidth=2;ctx.stroke();limb(-18,69,-20,112,19,skin);ellipse(-20,119,13,16,shade(skin,-5));ctx.strokeStyle=shade(skin,-17);ctx.lineWidth=3;ctx.lineCap='round';for(let k=0;k<4;k++){ctx.beginPath();ctx.moveTo(-29+k*6,124);ctx.lineTo(-30+k*6,137-(k%2)*3);ctx.stroke()}ctx.restore()};
  arm(-1);arm(1);
  // Clothing details
@@ -350,7 +353,7 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
  if(c.accessory==='glasses'){ctx.strokeStyle='#33243b';ctx.lineWidth=6;ctx.strokeRect(-62,-132,49,42);ctx.strokeRect(13,-132,49,42);ctx.beginPath();ctx.moveTo(-13,-112);ctx.lineTo(13,-112);ctx.stroke();}
  if(c.accessory==='star'){ctx.fillStyle='#ffe17a';ctx.font='48px sans-serif';ctx.fillText('★',82,-176);}
  if(c.accessory==='scarf'){ctx.fillStyle='#ff6b86';rr(ctx,-44,-24,88,25,9);ctx.fill();ctx.beginPath();ctx.moveTo(30,-4);ctx.lineTo(52,70);ctx.lineTo(25,54);ctx.fill();}
- ctx.restore();drawName(c.name);
+ ctx.restore();drawName(c.name,x);
 }
 function draw(t=0){const a=cfg();drawOne(t,a,false,340,.68);const b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,size:String(Math.max(75,Number(a.size)-5))};drawOne(t,b,true,650,.68);}
 function drawName(name,x=480){ctx.fillStyle='#171226aa';rr(ctx,x-112,465,224,45,18);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText((name||'My Character').slice(0,24),x,496);ctx.textAlign='start';}
