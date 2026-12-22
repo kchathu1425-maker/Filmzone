@@ -355,7 +355,34 @@ function drawOne(t=0,override=null,preserve=false,x=480,extraScale=1){
  if(c.accessory==='scarf'){ctx.fillStyle='#ff6b86';rr(ctx,-44,-24,88,25,9);ctx.fill();ctx.beginPath();ctx.moveTo(30,-4);ctx.lineTo(52,70);ctx.lineTo(25,54);ctx.fill();}
  ctx.restore();drawName(c.name,x);
 }
-function draw(t=0){const a=cfg();drawOne(t,a,false,340,.68);const b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,size:String(Math.max(75,Number(a.size)-5))};drawOne(t,b,true,650,.68);}
+function drawFallbackCharacter(x,bodyColor,skinColor,hairColor,name,kind){
+ ctx.save();ctx.translate(x,275);ctx.scale(.78,.78);
+ // A simple, dependable character is drawn first if the detailed renderer fails.
+ ctx.fillStyle='#241a2c55';ctx.beginPath();ctx.ellipse(0,235,86,13,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=bodyColor;ctx.beginPath();ctx.roundRect(-58,25,116,150,28);ctx.fill();
+ ctx.strokeStyle=skinColor;ctx.lineWidth=23;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-53,48);ctx.lineTo(-83,125);ctx.moveTo(53,48);ctx.lineTo(83,125);ctx.stroke();
+ ctx.fillStyle=bodyColor;ctx.beginPath();ctx.roundRect(-53,168,42,65,15);ctx.roundRect(11,168,42,65,15);ctx.fill();
+ ctx.fillStyle=skinColor;ctx.beginPath();ctx.ellipse(0,-65,72,82,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=hairColor;
+ if(kind==='cat'){ctx.beginPath();ctx.moveTo(-57,-105);ctx.lineTo(-72,-172);ctx.lineTo(-17,-132);ctx.lineTo(0,-142);ctx.lineTo(17,-132);ctx.lineTo(72,-172);ctx.lineTo(57,-105);ctx.closePath();ctx.fill();}
+ else if(kind==='robot'){ctx.beginPath();ctx.roundRect(-65,-140,130,110,20);ctx.fillStyle='#a9c6dc';ctx.fill();ctx.fillStyle='#243b58';ctx.fillRect(-48,-116,96,55);ctx.fillStyle='#7fe8f5';ctx.beginPath();ctx.arc(-24,-91,8,0,Math.PI*2);ctx.arc(24,-91,8,0,Math.PI*2);ctx.fill();}
+ else {ctx.beginPath();ctx.arc(0,-94,72,Math.PI,0);ctx.fill();ctx.fillRect(-70,-97,140,24);}
+ if(kind!=='robot'){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-25,-66,13,17,0,0,Math.PI*2);ctx.ellipse(25,-66,13,17,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#382b34';ctx.beginPath();ctx.arc(-23,-64,6,0,Math.PI*2);ctx.arc(27,-64,6,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#784653';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,-35,17,.15,Math.PI-.15);ctx.stroke();}
+ ctx.restore();drawName(name,x);
+}
+function draw(t=0){
+ const a=cfg(),b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,size:String(Math.max(75,Number(a.size)-5))};
+ try{
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,960,540);background(a.background,t);
+  drawOne(t,a,true,340,.68);drawOne(t,b,true,650,.68);
+ }catch(err){
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,960,540);
+  try{background(a.background,t)}catch(_){ctx.fillStyle='#d8c7e8';ctx.fillRect(0,0,960,540)}
+  drawFallbackCharacter(340,a.clothColor,a.skinColor,a.hairColor,a.name,a.kind);
+  drawFallbackCharacter(650,b.clothColor,a.skinColor,a.hairColor,b.name,b.kind);
+  $('status').textContent='A drawing feature had a problem, so the basic two-character preview is being shown. '+(err&&err.message?err.message:'');
+ }
+}
 function drawName(name,x=480){ctx.fillStyle='#171226aa';rr(ctx,x-112,465,224,45,18);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 21px system-ui';ctx.textAlign='center';ctx.fillText((name||'My Character').slice(0,24),x,496);ctx.textAlign='start';}
 function tick(ts){if(!playing)return;raf=requestAnimationFrame(tick)}
 function ambientLoop(ts){draw(ts);requestAnimationFrame(ambientLoop)}
