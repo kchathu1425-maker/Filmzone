@@ -702,7 +702,7 @@ function normalizeSpeakerName(v){return (v||'').trim().replace(/\s+/g,' ').toLoc
 function inferDialogueAction(words){
  const s=(words||'').toLowerCase();
  if(/\b(not cold|not feeling cold|i am not hungry|i'm not hungry|not hungry|not sad|i'm not sad|i am not angry|i'm not angry)\b/.test(s))return 'talk';
- if(/\b(inside your stomach|protecting it inside|that's where the cake went|chocolate on your face)\b/.test(s))return 'laugh';
+ if(/\b(inside your stomach|protecting it inside|that's where the cake went)\b/.test(s))return 'laugh';
  if(/\b(who ate my cake|why is there chocolate on your face)\b/.test(s))return 'angry';
  if(/\b(maybe the cat|i was protecting it)\b/.test(s))return 'think';
  if(/\b(i am cold|i'm cold|so cold|freezing|it's chilly|shivering)\b|මට සීතල|සීතලයි/.test(s))return 'cold';
