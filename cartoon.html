@@ -43,7 +43,7 @@
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
 const ids=['kind','renderStyle','hair','outfit','expression','hairColor','skinColor','clothColor','eyeColor','background','sceneMotion','weather','motionSpeed','accessory','name','size'];
-let playing=false,raf=0,startTime=0,recording=false;const speaking=[false,false];
+let playing=false,raf=0,startTime=0,recording=false;const speaking=[false,false],speechViseme=['rest','rest'],visemeTimers=[0,0];
 const cfg=()=>Object.fromEntries(ids.map(id=>[id,$(id).value]));
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function ellipse(x,y,rx,ry,color){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();}
@@ -374,16 +374,30 @@ function drawFallbackCharacter(x,bodyColor,skinColor,hairColor,name,kind){
  ctx.restore();drawName(name,x);
 }
 function drawTalkingMouth(c,x,t,extraScale,which){
- const scale=Number(c.size||100)/100*.86*extraScale;
- const bob=playing?Math.sin(t/260)*5:0;
- const open=2+Math.abs(Math.sin(t/82+which*.9))*13;
+ const scale=Number(c.size||100)/100*.86*extraScale,bob=playing?Math.sin(t/260)*5:0,v=speechViseme[which]||'open';
  ctx.save();ctx.translate(x,275+bob);ctx.scale(scale,scale);
- // Cover the resting smile, then draw a mouth that opens and closes while speaking.
- ctx.fillStyle=c.skinColor||'#f2bd91';ctx.beginPath();ctx.ellipse(0,-62,24,14,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#642d3d';ctx.beginPath();ctx.ellipse(0,-61,10,open/2,0,0,Math.PI*2);ctx.fill();
- if(open>7){ctx.fillStyle='#f08b9b';ctx.beginPath();ctx.ellipse(0,-57,5,3,0,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle=c.skinColor||'#f2bd91';ctx.beginPath();ctx.ellipse(0,-62,25,15,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#642d3d';
+ if(v==='closed'){ctx.strokeStyle='#8f4554';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-11,-61);ctx.quadraticCurveTo(0,-57,11,-61);ctx.stroke();}
+ else if(v==='wide'){ctx.beginPath();ctx.ellipse(0,-61,13,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff0e8';ctx.fillRect(-8,-65,16,3);}
+ else if(v==='round'){ctx.beginPath();ctx.ellipse(0,-61,7,12,0,0,Math.PI*2);ctx.fill();}
+ else if(v==='teeth'){ctx.beginPath();ctx.ellipse(0,-61,11,8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff0e8';ctx.beginPath();ctx.ellipse(0,-65,7,3,0,0,Math.PI*2);ctx.fill();}
+ else{ctx.beginPath();ctx.ellipse(0,-61,10,10,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f08b9b';ctx.beginPath();ctx.ellipse(0,-56,5,3,0,0,Math.PI*2);ctx.fill();}
  ctx.restore();
 }
+function visemeForChar(ch){ch=(ch||'').toLowerCase();if(/[mbp]/.test(ch))return 'closed';if(/[ouqw]/.test(ch))return 'round';if(/[fv]/.test(ch))return 'teeth';if(/[aeiy]/.test(ch))return 'wide';return 'open';}
+function animateWordVisemes(utterance,which){
+ if(visemeTimers[which])clearInterval(visemeTimers[which]);
+ const raw=utterance.text||'';
+ utterance.onboundary=e=>{
+  if(typeof e.charIndex!=='number')return;
+  const tail=raw.slice(e.charIndex),word=(tail.match(/^[a-z']+/i)||[''])[0];if(!word)return;
+  if(visemeTimers[which])clearInterval(visemeTimers[which]);let i=0;
+  const step=()=>{speechViseme[which]=visemeForChar(word[Math.min(i,word.length-1)]);i++;if(i>=word.length){clearInterval(visemeTimers[which]);visemeTimers[which]=0;}};
+  step();visemeTimers[which]=setInterval(step,Math.max(65,105/Math.max(.7,utterance.rate||1)));
+ };
+}
+function clearSpeechMouth(which){speaking[which]=false;speechViseme[which]='rest';if(visemeTimers[which])clearInterval(visemeTimers[which]);visemeTimers[which]=0;}
 function draw(t=0){
  const a=cfg(),b={...a,kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value||'Milo',clothColor:$('clothColor2').value,accessory:$('accessory2').value,size:String(Math.max(75,Number(a.size)-5))};
  try{
@@ -411,7 +425,7 @@ function speakCharacter(text,which,onend){
  }
  const words=(text||'').trim();
  if(!words){$('status').textContent='Please type a short English sentence first.';return false;}
- speechSynthesis.cancel();speaking[0]=false;speaking[1]=false;
+ speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);
  const utterance=new SpeechSynthesisUtterance(words);
  const voices=speechSynthesis.getVoices();
  const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
@@ -419,10 +433,10 @@ function speakCharacter(text,which,onend){
   // Prefer a different English voice for each character when available.
   utterance.voice=english[(which+(english.length>1?0:0))%english.length];
  }
- utterance.lang='en-US';utterance.rate=0.92;utterance.pitch=which===0?1.08:0.92;
- utterance.onstart=()=>{speaking[which]=true;$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
- utterance.onend=()=>{speaking[which]=false;if(onend)onend();else $('status').textContent='English voice finished.';};
- utterance.onerror=()=>{speaking[which]=false;$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
+ utterance.lang='en-US';utterance.rate=0.92;utterance.pitch=which===0?1.08:0.92;animateWordVisemes(utterance,which);
+ utterance.onstart=()=>{speaking[which]=true;speechViseme[which]='open';$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
+ utterance.onend=()=>{clearSpeechMouth(which);if(onend)onend();else $('status').textContent='English voice finished.';};
+ utterance.onerror=()=>{clearSpeechMouth(which);$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
  speechSynthesis.speak(utterance);return true;
 }
 $('speak1').onclick=()=>speakCharacter($('dialogue1').value,0);
@@ -431,18 +445,18 @@ $('conversation').onclick=()=>{
  const first=$('dialogue1').value.trim(),second=$('dialogue2').value.trim();
  if(!first||!second){$('status').textContent='Please enter dialogue for both characters.';return;}
  if(!('speechSynthesis' in window)){speakCharacter(first,0);return;}
- speechSynthesis.cancel();speaking[0]=false;speaking[1]=false;
+ speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);
  const say=(words,which,done)=>{
   const u=new SpeechSynthesisUtterance(words),voices=speechSynthesis.getVoices(),en=voices.filter(v=>/^en(-|_)/i.test(v.lang));
   if(en.length)u.voice=en[Math.min(which,en.length-1)];
-  u.lang='en-US';u.rate=.92;u.pitch=which===0?1.08:.92;
-  u.onstart=()=>{speaking[which]=true;$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
-  u.onend=()=>{speaking[which]=false;if(done)done();};u.onerror=()=>{speaking[which]=false;$('status').textContent='Voice playback had a problem. Try again in Chrome.';};
+  u.lang='en-US';u.rate=.92;u.pitch=which===0?1.08:.92;animateWordVisemes(u,which);
+  u.onstart=()=>{speaking[which]=true;speechViseme[which]='open';$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
+  u.onend=()=>{clearSpeechMouth(which);if(done)done();};u.onerror=()=>{clearSpeechMouth(which);$('status').textContent='Voice playback had a problem. Try again in Chrome.';};
   speechSynthesis.speak(u);
  };
  say(first,0,()=>say(second,1,()=>$('status').textContent='Conversation finished!'));
 };
-$('stopSpeech').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();speaking[0]=false;speaking[1]=false;draw();$('status').textContent='Voice stopped.';};
+$('stopSpeech').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);draw();$('status').textContent='Voice stopped.';};
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
