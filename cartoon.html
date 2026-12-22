@@ -35,7 +35,7 @@
 <div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Simple room</option><option value="bedroom">Bedroom</option><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="shopping">Shopping mall</option><option value="store">Supermarket</option><option value="street">Town street</option><option value="cafe">Cafe</option><option value="school">Classroom</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
-<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#ff668f"><strong>Character dialogue voices — PC</strong><small>Choose a voice installed in your PC browser for each character. Sinhala appears here only if Windows/browser already provides a Sinhala voice. Voice availability and male/female identity depend on the installed voice list.</small><label for="voice1" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Main character voice</label><select id="voice1" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:8px"><option value="">Loading installed voices…</option></select><label for="voice2" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Second character voice</label><select id="voice2" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:8px"><option value="">Loading installed voices…</option></select><small id="pcVoiceStatus" style="display:block;margin-top:7px">PC browser voice list is loading…</small></div>
+<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#ff668f"><strong>Character dialogue voices — PC</strong><small>English dialogue uses separate male/female voices matched to Boy/Girl characters when your PC has suitable voices installed. Voice quality and gender labels depend on Windows/browser voice availability.</small><label for="voice1" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Main character voice</label><select id="voice1" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:8px"><option value="">Loading installed voices…</option></select><label for="voice2" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Second character voice</label><select id="voice2" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:8px"><option value="">Loading installed voices…</option></select><small id="pcVoiceStatus" style="display:block;margin-top:7px">PC browser voice list is loading…</small></div>
 <div class="field full" style="border-color:#ffb86b"><strong>Short story captions</strong><small>Write up to four short scene captions. They appear one by one during the 15-second video.</small><textarea id="storyText" rows="4" maxlength="360" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px">A quiet day in the kitchen...&#10;He gets a funny idea...&#10;Oops! Something went wrong...&#10;They laugh together!</textarea></div><div class="field full" style="border-color:#74c8a0"><strong>Offline dialogue emotion + action engine</strong><small>Recognizes common English and selected Sinhala phrases for greetings, questions, invitations, agreement, refusal, cold, hunger, sadness, anger, surprise, dancing and movement. The listener also reacts. This is rule-based, so unfamiliar wording may not be understood correctly.</small></div><div class="field full"><label for="fullDialogue">Complete conversation (one box)</label><textarea id="fullDialogue" rows="7" maxlength="1800" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px;resize:vertical" placeholder="Rex: Hello Milo!&#10;Milo: Hi Rex!">Niko: Hello Milo! How are you today?
 Milo: Hi Niko! I'm doing great. What are you doing?
 Niko: I'm going to the park. Would you like to come?
@@ -638,19 +638,38 @@ function drawName(name,x=480){ctx.fillStyle='#171226aa';rr(ctx,x-112,465,224,45,
 function tick(ts){if(!playing)return;raf=requestAnimationFrame(tick)}
 function ambientLoop(ts){draw(ts);requestAnimationFrame(ambientLoop)}
 ids.forEach(id=>$(id).addEventListener('input',()=>draw()));ids.forEach(id=>$(id).addEventListener('change',()=>draw()));['kind2','outfit2','name2','clothColor2','accessory2'].forEach(id=>$(id).addEventListener('input',()=>draw()));['kind2','outfit2','name2','clothColor2','accessory2'].forEach(id=>$(id).addEventListener('change',()=>draw()));
-// Populate per-character selectors from voices already installed in the PC browser.
+// Match distinct English voices to the selected character types when possible.
+function voiceGender(v){
+ const n=((v&&v.name)||"").toLowerCase();
+ if(/female|woman|zira|aria|jenny|susan|hazel|samantha|victoria|karen|moira|tessa|ava|emma|sonia|natasha/.test(n))return "female";
+ if(/male|man|david|guy|mark|ryan|george|james|daniel|alex|fred|tom|matthew|andrew|brian|aaron/.test(n))return "male";
+ return "unknown";
+}
+function characterVoiceGender(index){
+ const kind=$(index===0?"kind":"kind2").value;
+ return kind==="girl"?"female":kind==="boy"?"male":"unknown";
+}
+function chooseCharacterVoice(voices,index){
+ const target=characterVoiceGender(index),english=voices.filter(v=>/^en([-_]|$)/i.test(v.lang));
+ if(!english.length)return null;
+ const match=target==="unknown"?null:english.find(v=>voiceGender(v)===target);
+ return match||english[Math.min(index,english.length-1)];
+}
 function refreshPCVoiceMenus(){
- const menus=[$("voice1"),$("voice2")],voices=("speechSynthesis" in window)?speechSynthesis.getVoices():[];
+ const menus=[$("voice1"),$("voice2")],all=("speechSynthesis" in window)?speechSynthesis.getVoices():[];
+ const voices=all.filter(v=>/^en([-_]|$)/i.test(v.lang));
  menus.forEach((menu,index)=>{if(!menu)return;const previous=menu.value;menu.innerHTML="";
-  if(!voices.length){const opt=document.createElement("option");opt.value="";opt.textContent="No browser voices detected";menu.appendChild(opt);return;}
-  voices.forEach(v=>{const opt=document.createElement("option");opt.value=v.voiceURI;opt.textContent=(v.name||"Voice")+" — "+(v.lang||"unknown language")+(v.default?" (default)":"");menu.appendChild(opt);});
+  if(!voices.length){const opt=document.createElement("option");opt.value="";opt.textContent="No English voices detected on this PC";menu.appendChild(opt);return;}
+  voices.forEach(v=>{const opt=document.createElement("option");opt.value=v.voiceURI;const g=voiceGender(v);opt.textContent=(v.name||"Voice")+" — "+(v.lang||"English")+(g!=="unknown"?" · "+g:"")+(v.default?" (default)":"");menu.appendChild(opt);});
   if(previous&&voices.some(v=>v.voiceURI===previous))menu.value=previous;
-  else {const preferred=voices.find(v=>/^en([-_]|$)/i.test(v.lang));menu.value=(preferred||voices[Math.min(index,voices.length-1)]).voiceURI;}
+  else {const preferred=chooseCharacterVoice(voices,index);menu.value=(preferred||voices[Math.min(index,voices.length-1)]).voiceURI;}
  });
- const si=voices.filter(v=>/^si([-_]|$)/i.test(v.lang)).length;
- $("pcVoiceStatus").textContent=voices.length+" installed voice(s) found · "+(si?si+" Sinhala voice(s) available.":"No Sinhala voice listed yet. English/other installed voices can still be selected.");
+ const male=voices.filter(v=>voiceGender(v)==="male").length,female=voices.filter(v=>voiceGender(v)==="female").length;
+ $("pcVoiceStatus").textContent=voices.length+" English voice(s) found · "+male+" male-style / "+female+" female-style voice(s) identified by name. "+(male&&female?"Separate voice choices are available.":"Install another English voice in Windows for a more distinct male/female pair.");
 }
 if("speechSynthesis" in window){refreshPCVoiceMenus();speechSynthesis.onvoiceschanged=refreshPCVoiceMenus;}
+$("kind").addEventListener("change",()=>{const v=chooseCharacterVoice(speechSynthesis.getVoices(),0);if(v)$("voice1").value=v.voiceURI;});
+$("kind2").addEventListener("change",()=>{const v=chooseCharacterVoice(speechSynthesis.getVoices(),1);if(v)$("voice2").value=v.voiceURI;});
 // Browser speech: uses only voices installed in the current browser/operating system.
 function speakCharacter(text,which,onend){
  if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){
@@ -666,7 +685,7 @@ function speakCharacter(text,which,onend){
  const chosen=voices.find(v=>v.voiceURI===chosenId);
  if(chosen){utterance.voice=chosen;utterance.lang=chosen.lang||"en-US";}
  else {const preferred=voices.filter(v=>/^en(-|_)/i.test(v.lang));if(preferred.length){utterance.voice=preferred[which%preferred.length];utterance.lang=utterance.voice.lang||"en-US";}else utterance.lang="en-US";}
- utterance.rate=0.92;utterance.pitch=which===0?1.04:0.96;animateWordVisemes(utterance,which);
+ utterance.rate=0.94;utterance.pitch=1;animateWordVisemes(utterance,which);
  utterance.onstart=()=>{speaking[which]=true;speechViseme[which]='open';$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
  utterance.onend=()=>{clearSpeechMouth(which);if(onend)onend();else $('status').textContent='English voice finished.';};
  utterance.onerror=()=>{clearSpeechMouth(which);$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
@@ -741,7 +760,7 @@ $('conversation').onclick=()=>{
   if(chosenVoice){u.voice=chosenVoice;u.lang=chosenVoice.lang||"en-US";}
   else if(en.length){u.voice=en[who%en.length];u.lang=u.voice.lang||"en-US";}
   else u.lang="en-US";
-  u.rate=.92;u.pitch=who===0?1.04:.96;animateWordVisemes(u,who);
+  u.rate=.94;u.pitch=1;animateWordVisemes(u,who);
   u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+') · action: '+(effectiveAction||'talk');};
   u.onend=()=>{clearSpeechMouth(who);if(effectiveAction==='walk'){activeActions[0]='walk';activeActions[1]='walk';$('status').textContent=($('name').value||'First character')+' and '+($('name2').value||'Second character')+' are walking together…';setTimeout(()=>{conversationWalking=false;activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='They finished walking together.';next();},3600);}else{activeActions[who]='talk';activeActions[listener]='talk';draw();setTimeout(next,180);}};
   u.onerror=e=>{clearSpeechMouth(who);if(e&&e.error==='canceled')return;$('status').textContent='Voice playback stopped or had a problem. Try Chrome again.';};
