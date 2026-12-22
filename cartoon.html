@@ -35,7 +35,10 @@
 <div class="field"><label for="background">Background scene</label><select id="background"><option value="sunset">Dreamy sunset</option><option value="park">Green park</option><option value="space">Outer space</option><option value="room">Simple room</option><option value="bedroom">Bedroom</option><option value="living">Living room</option><option value="kitchen">Kitchen</option><option value="shopping">Shopping mall</option><option value="store">Supermarket</option><option value="street">Town street</option><option value="cafe">Cafe</option><option value="school">Classroom</option><option value="plain">Plain pastel</option></select></div><div class="field"><label for="sceneMotion">Live background</label><select id="sceneMotion"><option value="on">Animated</option><option value="off">Still background</option></select></div><div class="field"><label for="weather">Weather / effects</label><select id="weather"><option value="none">No extra effects</option><option value="rain">Rain</option><option value="snow">Snow</option><option value="petals">Falling petals</option><option value="fireflies">Fireflies</option><option value="bubbles">Floating bubbles</option></select></div><div class="field full"><label for="motionSpeed">Background motion speed</label><input id="motionSpeed" type="range" min="25" max="200" value="100"><small>Slow or speed up the moving background.</small></div>
 <div class="field"><label for="accessory">Accessory</label><select id="accessory"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select></div>
 <div class="field full"><label for="name">Character name</label><input id="name" type="text" maxlength="24" value="Niko" placeholder="Give your character a name"></div>
-<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
+<div class="field full"><label for="size">Character size</label><input id="size" type="range" min="75" max="115" value="100"><small>Move the slider to resize your character.</small></div><div class="field full" style="border-color:#ff668f"><strong>English dialogue / Voice</strong><small>Type what each character should say, then press its Speak button. Uses your browser's built-in English voice.</small></div>
+<div class="field full"><label for="dialogue1">First character dialogue</label><input id="dialogue1" type="text" maxlength="240" value="Hello! My name is Niko. How are you today?"><button class="btn primary" type="button" id="speak1" style="margin-top:8px">🔊 Speak as first character</button></div>
+<div class="field full"><label for="dialogue2">Second character dialogue</label><input id="dialogue2" type="text" maxlength="240" value="Hi Niko! I am Milo. I am happy to see you!"><button class="btn primary" type="button" id="speak2" style="margin-top:8px">🔊 Speak as second character</button></div>
+<div class="field full"><button class="btn" type="button" id="conversation">▶ Play conversation (both characters)</button> <button class="btn" type="button" id="stopSpeech">■ Stop voice</button></div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
 </div></aside></div></main>
 <script>
 const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id);
@@ -387,6 +390,46 @@ function drawName(name,x=480){ctx.fillStyle='#171226aa';rr(ctx,x-112,465,224,45,
 function tick(ts){if(!playing)return;raf=requestAnimationFrame(tick)}
 function ambientLoop(ts){draw(ts);requestAnimationFrame(ambientLoop)}
 ids.forEach(id=>$(id).addEventListener('input',()=>draw()));ids.forEach(id=>$(id).addEventListener('change',()=>draw()));['kind2','outfit2','name2','clothColor2','accessory2'].forEach(id=>$(id).addEventListener('input',()=>draw()));['kind2','outfit2','name2','clothColor2','accessory2'].forEach(id=>$(id).addEventListener('change',()=>draw()));
+// Browser English speech: no API key, credits or paid service required.
+function speakCharacter(text,which,onend){
+ if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){
+  $('status').textContent='Voice is not supported in this browser. Please open this studio in Chrome.';
+  return false;
+ }
+ const words=(text||'').trim();
+ if(!words){$('status').textContent='Please type a short English sentence first.';return false;}
+ speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(words);
+ const voices=speechSynthesis.getVoices();
+ const english=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+ if(english.length){
+  // Prefer a different English voice for each character when available.
+  utterance.voice=english[(which+(english.length>1?0:0))%english.length];
+ }
+ utterance.lang='en-US';utterance.rate=0.92;utterance.pitch=which===0?1.08:0.92;
+ utterance.onstart=()=>{$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
+ utterance.onend=()=>{if(onend)onend();else $('status').textContent='English voice finished.';};
+ utterance.onerror=()=>{$('status').textContent='Could not play the voice. Check your device sound and try Chrome.';};
+ speechSynthesis.speak(utterance);return true;
+}
+$('speak1').onclick=()=>speakCharacter($('dialogue1').value,0);
+$('speak2').onclick=()=>speakCharacter($('dialogue2').value,1);
+$('conversation').onclick=()=>{
+ const first=$('dialogue1').value.trim(),second=$('dialogue2').value.trim();
+ if(!first||!second){$('status').textContent='Please enter dialogue for both characters.';return;}
+ if(!('speechSynthesis' in window)){speakCharacter(first,0);return;}
+ speechSynthesis.cancel();
+ const say=(words,which,done)=>{
+  const u=new SpeechSynthesisUtterance(words),voices=speechSynthesis.getVoices(),en=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+  if(en.length)u.voice=en[Math.min(which,en.length-1)];
+  u.lang='en-US';u.rate=.92;u.pitch=which===0?1.08:.92;
+  u.onstart=()=>{$('status').textContent=(which===0?($('name').value||'First character'):($('name2').value||'Second character'))+' is speaking…';};
+  u.onend=done;u.onerror=()=>{$('status').textContent='Voice playback had a problem. Try again in Chrome.';};
+  speechSynthesis.speak(u);
+ };
+ say(first,0,()=>say(second,1,()=>$('status').textContent='Conversation finished!'));
+};
+$('stopSpeech').onclick=()=>{if('speechSynthesis' in window)speechSynthesis.cancel();$('status').textContent='Voice stopped.';};
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
