@@ -440,7 +440,7 @@ function drawMinimalScene(t,a,b){
 }
 
 function premiumCharacter(c,x,base,t,i,action){
- const s=Number(c.size||100)/100*.82,step=playing?Math.sin(t/180+i*2):0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
+ const s=Number(c.size||100)/100*.82,step=playing?Math.sin(t/180+i*2)*(action==='walk'?1.8:1):0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
  const female=c.kind==='girl'||c.hair==='long',talk=speaking[i]||(action==='talk'&&playing&&Math.sin(t/145+i*1.8)>.05);
  ctx.save();ctx.translate(x,base);ctx.scale(s,s);
  // grounded shadow and legs
@@ -460,7 +460,7 @@ function premiumCharacter(c,x,base,t,i,action){
  ctx.fillStyle='#ffffff28';rr(ctx,-34,-155,68,9,5);ctx.fill();
  ctx.fillStyle='#29252c';ctx.beginPath();ctx.moveTo(-48,-91);ctx.lineTo(48,-91);ctx.lineTo(43,-75);ctx.lineTo(-43,-75);ctx.closePath();ctx.fill();
  // arms with action poses
- const wave=(action==='wave'),stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think');
+ const wave=(action==='wave'),stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh');
  ctx.strokeStyle=cloth;ctx.lineWidth=24;ctx.beginPath();
  ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:52),-125);
  ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:52),-126);ctx.stroke();
@@ -484,12 +484,12 @@ function premiumCharacter(c,x,base,t,i,action){
  // brows
  ctx.strokeStyle='#49312d';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-43,-322);ctx.quadraticCurveTo(-25,-333,-9,-321);ctx.moveTo(10,-321);ctx.quadraticCurveTo(29,-333,45,-320);ctx.stroke();
  // eyes with irises and highlights
- for(const ex of [-27,27]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();}
+ for(const ex of [-27,27]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,surprise?27:22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();}
  // nose and cheeks
  ctx.strokeStyle='#b87968';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-282);ctx.quadraticCurveTo(-5,-268,4,-267);ctx.stroke();
  ctx.fillStyle='#e88d83';ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(-48,-267,13,7,0,0,Math.PI*2);ctx.ellipse(48,-267,13,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  // expressive mouth
- ctx.fillStyle='#713746';ctx.beginPath();if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
+ ctx.fillStyle='#713746';ctx.beginPath();if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(laugh){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
  if(talk){ctx.fillStyle='#fff';ctx.fillRect(-6,-255,12,4);}
  // optional accessories
  if(c.accessory==='glasses'){ctx.strokeStyle='#30272b';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-49,-312,43,35,10);ctx.roundRect(6,-312,43,35,10);ctx.moveTo(-6,-296);ctx.lineTo(6,-296);ctx.stroke();}
@@ -636,7 +636,7 @@ $('conversation').onclick=()=>{
   const turn=turns[turnIndex++],who=turn.which,u=new SpeechSynthesisUtterance(turn.words);activeActions[who]=turn.action||'talk';activeActions[1-who]='talk';draw();
   if(en.length>1)u.voice=en[who===0?0:en.length-1];
   u.lang=(u.voice&&u.voice.lang)||'en-US';u.rate=.92;u.pitch=who===0?1.12:.86;animateWordVisemes(u,who);
-  u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+')';};
+  u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+') · action: '+(turn.action||'talk');};
   u.onend=()=>{clearSpeechMouth(who);activeActions[who]='talk';draw();setTimeout(next,180);};
   u.onerror=e=>{clearSpeechMouth(who);if(e&&e.error==='canceled')return;$('status').textContent='Voice playback stopped or had a problem. Try Chrome again.';};
   speechSynthesis.speak(u);
