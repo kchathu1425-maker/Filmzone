@@ -41,13 +41,17 @@ Milo: Hi Niko! I'm doing great. What are you doing?
 Niko: I'm going to the park. Would you like to come?
 Milo: Of course! Let's go together!</textarea><small>එක් එක් කතා වාරය චරිතයේ නමෙන් පටන් ගන්න: Niko: Hello! / Milo: Hi! ඊළඟ පේළිවලට එම කතා වාරයේ ඉතිරි වචන ලියන්නත් පුළුවන්. නම දෙක වෙනස් විය යුතුයි.</small><button class="btn primary" type="button" id="conversation" style="margin-top:8px">▶ Play full conversation</button> <button class="btn" type="button" id="stopSpeech">■ Stop voice</button></div>
 <div class="field full" style="border-color:#7fc7e8;margin-top:10px">
-<strong>සිංහල ස්වයංක්‍රීය හඬ + වීඩියෝ Export</strong>
-<small>සිංහල දෙබස් MP3 එකක් ලෙස සාදාගෙන මෙහි එක් කළාම, චරිත animation එකත් සමඟ හඬ වීඩියෝවට ඇතුළත් වේ. දෙබස් වෙන්වීමට Speaker names දෙකම එලෙසම භාවිතා කරන්න.</small>
-<a class="btn" href="https://wevolabs.com/multi-tts?lang=sinhala" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px">සිංහල දෙබස් හඬ සාදන්න ↗</a>
-<label for="voiceAudioFile" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">Generated Sinhala MP3 / WAV file</label>
+<strong>සිංහල හඬ පරීක්ෂාව — Phone Voice</strong>
+<small>මෙය ඔබගේ Android දුරකථනයේ දැනට ස්ථාපිත සිංහල Text-to-Speech හඬ භාවිතා කර පරීක්ෂා කරයි. සිංහල හඬක් නොමැති නම් දුරකථනයේ Text-to-speech settings තුළ Sinhala voice එකක් තිබේද බලන්න.</small>
+<label for="sinhalaTestText" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">සිංහල පරීක්ෂණ වාක්‍යය</label>
+<textarea id="sinhalaTestText" rows="2" maxlength="300" style="width:100%;background:#21182b;color:#fff;border:1px solid #51405d;border-radius:7px;padding:10px">ආයුබෝවන්. මම මෙල්ඩොරින් කාටූන් ස්ටුඩියෝ එකයි.</textarea>
+<button class="btn primary" type="button" id="testSinhalaVoice" style="margin-top:8px">▶ සිංහල හඬ පරීක්ෂා කරන්න</button>
+<small id="sinhalaVoiceStatus" style="display:block;margin-top:8px">තවම පරීක්ෂා කර නැහැ.</small>
+<small style="display:block;margin-top:8px">සටහන: Phone එකේ හඬ පරීක්ෂාව සාර්ථක වුණත්, මේ browser හඬ WebM Export එකට සෘජුව ඇතුළත් කළ නොහැක. ඒ සඳහා වෙනම audio-generation සම්බන්ධතාවයක් අවශ්‍යයි.</small>
+<label for="voiceAudioFile" style="display:block;color:#d9c9e4;font-size:11px;font-weight:750;margin:10px 0 6px">වෙනම සාදාගත් MP3 / WAV ගොනුවක් (විකල්ප)</label>
 <input id="voiceAudioFile" type="file" accept="audio/*" style="width:100%;color:#fff">
 <audio id="voiceAudio" preload="metadata" controls style="display:none;width:100%;margin-top:8px"></audio>
-<small id="voiceAudioStatus">තවම හඬ ගොනුවක් එක් කර නැහැ. MP3/WAV ගොනුව තෝරන්න.</small>
+<small id="voiceAudioStatus">තවම හඬ ගොනුවක් එක් කර නැහැ.</small>
 </div><div class="field full" style="border-color:#a66bff"><strong>Second character / Companion</strong><small>Choose a different character to appear beside the first one.</small></div><div class="field"><label for="kind2">Second character type</label><select id="kind2"><option value="girl">Cartoon girl</option><option value="boy">Cartoon boy</option><option value="cat">Cute cat</option><option value="robot">Little robot</option></select></div><div class="field"><label for="outfit2">Second character clothing</label><select id="outfit2"><option value="dress">Flowing dress</option><option value="hoodie">Hoodie</option><option value="jacket">Adventure jacket</option><option value="royal">Royal coat</option><option value="tee">T-shirt</option><option value="school">School uniform</option><option value="hero">Superhero suit</option><option value="doctor">Doctor coat</option><option value="police">Police uniform</option><option value="winter">Winter outfit</option><option value="party">Party outfit</option><option value="dress">Flowing dress</option></select></div><div class="field"><label for="name2">Second character name</label><input id="name2" type="text" maxlength="24" value="Milo"></div><div class="field"><label for="clothColor2">Second character clothing color</label><input id="clothColor2" type="color" value="#e85d75"></div><div class="field"><label for="accessory2">Second character accessory</label><select id="accessory2"><option value="none">None</option><option value="cap">Cap</option><option value="glasses">Glasses</option><option value="star">Magic star</option><option value="scarf">Scarf</option></select><small>This accessory applies only to the second character.</small></div>
 </div></aside></div>
 <section class="panel" id="proStudio" style="margin-top:16px">
@@ -728,6 +732,30 @@ $('conversation').onclick=()=>{
  next();
 };
 $('stopSpeech').onclick=()=>{if(conversationStopper)conversationStopper();conversationStopper=null;conversationWalking=false;if('speechSynthesis' in window)speechSynthesis.cancel();clearSpeechMouth(0);clearSpeechMouth(1);activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='Voice stopped.';};
+
+// Android device Sinhala voice check. This uses the phone's installed speech engine.
+$('testSinhalaVoice').addEventListener('click',()=>{
+ const text=($('sinhalaTestText').value||'').trim();
+ const out=$('sinhalaVoiceStatus');
+ if(!text){out.textContent='කරුණාකර සිංහල වාක්‍යයක් ලියන්න.';return;}
+ if(!('speechSynthesis' in window)||!window.SpeechSynthesisUtterance){
+  out.textContent='මෙම browser එකේ Text-to-Speech පහසුකම නැහැ. Chrome භාවිතා කර බලන්න.';return;
+ }
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text);
+ u.lang='si-LK';u.rate=.9;u.pitch=1;
+ const voices=speechSynthesis.getVoices();
+ const siVoice=voices.find(v=>/^si([-_]|$)/i.test(v.lang));
+ if(siVoice)u.voice=siVoice;
+ let started=false;
+ u.onstart=()=>{started=true;out.textContent='දුරකථනයේ සිංහල හඬ ක්‍රියාත්මකයි.';};
+ u.onend=()=>{out.textContent=started?'සිංහල හඬ පරීක්ෂාව අවසන්.':'සිංහල හඬ ආරම්භ වුණේ නැහැ.';};
+ u.onerror=(e)=>{out.textContent='සිංහල හඬ ක්‍රියාත්මක වුණේ නැහැ ('+(e&&e.error?e.error:'voice error')+'). දුරකථනයේ TTS language settings පරීක්ෂා කරන්න.';};
+ out.textContent=siVoice?'සිංහල හඬ හමු වුණා. කතා කරමින්…':'සිංහල voice එක ලැයිස්තුවේ නොපෙනේ. දුරකථනයෙන් si-LK හඬ ඉල්ලමින් පරීක්ෂා කරනවා…';
+ speechSynthesis.speak(u);
+ setTimeout(()=>{if(!started&&speechSynthesis.speaking===false&&speechSynthesis.pending===false){out.textContent='සිංහල හඬක් ආරම්භ වුණේ නැහැ. Android Text-to-speech settings තුළ Sinhala voice එක තිබේද බලන්න.';}},5000);
+});
+
 $('kind').addEventListener('change',()=>{if($('kind').value==='girl')$('hair').value='long';else if($('kind').value==='boy')$('hair').value='spiky';draw()});
 $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause animation':'▶ Play animation';if(playing){raf=requestAnimationFrame(tick)}else{cancelAnimationFrame(raf);draw()}};
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
