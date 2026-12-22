@@ -440,7 +440,7 @@ function drawMinimalScene(t,a,b){
 }
 
 function premiumCharacter(c,x,base,t,i,action){
- const walking=action==='walk',wave=action==='wave',invite=action==='invite',curious=action==='curious';const s=Number(c.size||100)/100*.82,step=(playing||conversationWalking)?Math.sin(t/180+i*2)*(walking?2.8:1):0,walkSwing=walking?Math.sin(t/115+i*Math.PI)*18:0,bodyBob=walking?Math.abs(Math.sin(t/115+i*Math.PI))*5:0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
+ const walking=action==='walk',wave=action==='wave',invite=action==='invite',curious=action==='curious',cold=action==='cold',hungry=action==='hungry',dance=action==='dance',sad=action==='sad',angry=action==='angry',agree=action==='agree',refuse=action==='refuse';const s=Number(c.size||100)/100*.82,step=(playing||conversationWalking)?Math.sin(t/180+i*2)*(walking?2.8:1):0,walkSwing=walking?Math.sin(t/115+i*Math.PI)*18:0,bodyBob=walking?Math.abs(Math.sin(t/115+i*Math.PI))*5:0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
  const female=c.kind==='girl'||c.hair==='long',talk=speaking[i]||(action==='talk'&&playing&&Math.sin(t/145+i*1.8)>.05);
  ctx.save();ctx.translate(x,base);ctx.scale(s,s);
  // grounded shadow and legs
@@ -462,11 +462,11 @@ function premiumCharacter(c,x,base,t,i,action){
  // arms with action poses
  const stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh'),happy=(action==='happy');
  ctx.strokeStyle=cloth;ctx.lineWidth=24;ctx.beginPath();
- ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:52)-walkSwing*.35,-125);
- ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:52)+walkSwing*.35,-126);ctx.stroke();
+ ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:52)-walkSwing*.35,-125);
+ ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:52)+walkSwing*.35,-126);ctx.stroke();
  ctx.strokeStyle=skin;ctx.lineWidth=17;ctx.beginPath();
- ctx.moveTo(-(wave?72:stir?78:think?45:52),-125);ctx.lineTo(-(wave?78:stir?93:think?22:invite?112:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:-96);
- ctx.moveTo((wave?75:wipe?82:point?85:think?45:52),-126);ctx.lineTo((wave?81:wipe?106:point?132:think?22:invite?112:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:-96);ctx.stroke();
+ ctx.moveTo(-(wave?72:stir?78:think?45:52),-125);ctx.lineTo(-(wave?78:stir?93:think?22:cold?58:hungry?24:invite?112:dance?100:agree?82:refuse?94:54)-walkSwing,wave?-174:stir?-155:think?-175:cold?-110:hungry?-80:invite?-145:dance?-180:agree?-150:refuse?-130:-96);
+ ctx.moveTo((wave?75:wipe?82:point?85:think?45:52),-126);ctx.lineTo((wave?81:wipe?106:point?132:think?22:cold?58:hungry?24:invite?112:dance?100:agree?82:refuse?94:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:cold?-110:hungry?-80:invite?-145:dance?-180:agree?-150:refuse?-130:-96);ctx.stroke();
  // hands and fingers
  const hand=(hx,hy,raised)=>{ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx,hy,13,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=skin;ctx.lineWidth=5;for(let k=0;k<4;k++){let fx=hx-8+k*5,fy=hy+(raised?-1:3);ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+(raised?-2:0),fy+(raised?-17:10));ctx.stroke();}};
  hand(-(wave?78:stir?93:think?22:invite?112:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:-96,wave||think||invite);hand((wave?81:wipe?106:point?132:think?22:invite?112:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:-96,wipe||point||think||invite);
@@ -482,14 +482,14 @@ function premiumCharacter(c,x,base,t,i,action){
  // fringe highlight strands
  ctx.strokeStyle='#ffffff24';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-45,-354);ctx.quadraticCurveTo(-14,-375,15,-360);ctx.stroke();
  // brows
- ctx.strokeStyle='#49312d';ctx.lineWidth=5;ctx.beginPath();if(curious){ctx.moveTo(-43,-326);ctx.quadraticCurveTo(-25,-343,-9,-326);ctx.moveTo(10,-326);ctx.quadraticCurveTo(29,-343,45,-326);}else{ctx.moveTo(-43,-322);ctx.quadraticCurveTo(-25,-333,-9,-321);ctx.moveTo(10,-321);ctx.quadraticCurveTo(29,-333,45,-320);}ctx.stroke();
+ ctx.strokeStyle='#49312d';ctx.lineWidth=5;ctx.beginPath();if(curious||surprise){ctx.moveTo(-43,-326);ctx.quadraticCurveTo(-25,-343,-9,-326);ctx.moveTo(10,-326);ctx.quadraticCurveTo(29,-343,45,-326);}else if(sad){ctx.moveTo(-43,-330);ctx.quadraticCurveTo(-25,-316,-9,-328);ctx.moveTo(10,-328);ctx.quadraticCurveTo(29,-316,45,-330);}else if(angry){ctx.moveTo(-43,-338);ctx.lineTo(-8,-324);ctx.moveTo(10,-324);ctx.lineTo(45,-338);}else{ctx.moveTo(-43,-322);ctx.quadraticCurveTo(-25,-333,-9,-321);ctx.moveTo(10,-321);ctx.quadraticCurveTo(29,-333,45,-320);}ctx.stroke();
  // eyes with irises and highlights
  for(const ex of [-27,27]){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,(surprise||curious)?25:22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();}
  // nose and cheeks
  ctx.strokeStyle='#b87968';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-282);ctx.quadraticCurveTo(-5,-268,4,-267);ctx.stroke();
  ctx.fillStyle='#e88d83';ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(-48,-267,13,7,0,0,Math.PI*2);ctx.ellipse(48,-267,13,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  // expressive mouth
- ctx.fillStyle='#713746';ctx.beginPath();if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(laugh||happy){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
+ ctx.fillStyle='#713746';ctx.beginPath();if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(laugh||happy||agree||dance){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else if(sad||angry||refuse){ctx.moveTo(-16,-238);ctx.quadraticCurveTo(0,-257,16,-238);ctx.quadraticCurveTo(0,-249,-16,-238);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
  if(talk){ctx.fillStyle='#fff';ctx.fillRect(-6,-255,12,4);}
  // optional accessories
  if(c.accessory==='glasses'){ctx.strokeStyle='#30272b';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(-49,-312,43,35,10);ctx.roundRect(6,-312,43,35,10);ctx.moveTo(-6,-296);ctx.lineTo(6,-296);ctx.stroke();}
@@ -591,20 +591,26 @@ function speakCharacter(text,which,onend){
 function normalizeSpeakerName(v){return (v||'').trim().replace(/\s+/g,' ').toLocaleLowerCase();}
 function inferDialogueAction(words){
  const s=(words||'').toLowerCase();
- // Story-aware phrase rules are checked before generic keywords.
- if(/\b(would you like|come along|join me|want to come)\b/.test(s))return 'invite';
- if(/\b(hello|hi there|hi [a-z]+|goodbye|bye|welcome|hey there)\b|ආයුබෝවන්|හෙලෝ/.test(s))return 'wave';
- if(/\b(going to the park|going to the)\b/.test(s))return 'point';
- if(/\b(let'?s go|go together|come with me|follow me|walk|run|hurry)\b|යමු|දුවමු|ඉක්මන්/.test(s))return 'walk';
- if(/\b(how are you|what are you doing|what'?s happening|how about you)\b/.test(s))return 'curious';
- if(/\b(of course|great|doing great|sounds good|sure)\b/.test(s))return 'happy';
+ if(/\b(i am cold|i'm cold|so cold|freezing|it's chilly|shivering)\b|මට සීතල|සීතලයි/.test(s))return 'cold';
+ if(/\b(i am hungry|i'm hungry|so hungry|starving|need something to eat)\b|බඩගිනි|කන්න ඕන/.test(s))return 'hungry';
+ if(/\b(let'?s dance|dance with me|dancing|play some music)\b|නටමු|නටන්න/.test(s))return 'dance';
+ if(/\b(i am sorry|i'm sorry|forgive me|i feel sad|i am sad|i'm sad|feeling down|miss you)\b|මට දුකයි|සමාවෙන්න/.test(s))return 'sad';
+ if(/\b(i am angry|i'm angry|so angry|leave me alone|stop that)\b|මට තරහයි/.test(s))return 'angry';
+ if(/\b(no way|i disagree|don't want to|do not want to|never|not interested)\b|එපා|බෑ/.test(s))return 'refuse';
+ if(/\b(yes|absolutely|i agree|you are right|you're right|of course|sounds good|sure|great|doing great)\b|හරි|එකඟයි/.test(s))return 'agree';
+ if(/\b(would you like|come along|join me|want to come|come with us)\b/.test(s))return 'invite';
+ if(/\b(hello|hi there|hi [a-z]+|goodbye|bye|welcome|hey there|good morning|good evening)\b|ආයුබෝවන්|හෙලෝ/.test(s))return 'wave';
+ if(/\b(look at|look over there|see that|there is a|there's a|bird|beautiful|what is that)\b|අර බල|මේ බල/.test(s))return 'point';
+ if(/\b(let'?s go|go together|come with me|follow me|walk|run|hurry|let us leave)\b|යමු|දුවමු|ඉක්මන්/.test(s))return 'walk';
+ if(/\b(how are you|what are you doing|what'?s happening|how about you|are you okay|what happened|why)\b/.test(s))return 'curious';
+ if(/\b(wow|oh no|oops|really|unbelievable|i can't believe|what\?!|amazing)\b|අයියෝ|ඇත්තට|මොකක්/.test(s))return 'surprise';
  const rules=[
   ['stir',/\b(stir|mix|whisk|cook|boil|soup|pot|pan|spoon|recipe)\b|කලවම්|උය|හැඳිගා/],
   ['wipe',/\b(wipe|clean|wash|scrub|dust|polish|mop|sweep)\b|පිරිසිදු|පිහදා|සෝද/],
   ['point',/\b(look|see that|over there|there it is|this way|that one|point)\b|අර බල|මේ බල|එතන/],
   ['think',/\b(think|wonder|maybe|hmm|idea|remember|let me see)\b|හිතන්න|අදහස|මතක්/],
   ['surprise',/\b(really|oh no|oops|wow|unbelievable|surprised)\b|අයියෝ|ඇත්තට|මොකක්/],
-  ['laugh',/\b(haha|lol|funny|laugh|joke|that'?s hilarious)\b|හිනා|විහිළු/]
+  ['laugh',/\b(haha|lol|funny|laugh|joke|that's hilarious)\b|හිනා|විහිළු/]
  ];
  for(const [action,re] of rules)if(re.test(s))return action;
  return 'talk';
@@ -639,11 +645,13 @@ $('conversation').onclick=()=>{
  const next=()=>{
   if(stopped)return;
   if(turnIndex>=turns.length){clearSpeechMouth(0);clearSpeechMouth(1);$('status').textContent='Full conversation finished!';return;}
-  const turn=turns[turnIndex++],who=turn.which,u=new SpeechSynthesisUtterance(turn.words);if(turn.action==='walk'){conversationWalking=true;conversationWalkStart=performance.now();activeActions[0]='walk';activeActions[1]='walk';}else{activeActions[who]=turn.action||'talk';activeActions[1-who]='talk';}draw();
+  const turn=turns[turnIndex++],who=turn.which,u=new SpeechSynthesisUtterance(turn.words),listener=1-who;
+  const listenerReaction=({curious:'curious',invite:'curious',sad:'sad',angry:'surprise',surprise:'surprise',happy:'happy',agree:'happy',refuse:'curious',cold:'curious',hungry:'curious',dance:'happy',point:'curious',wave:'happy'})[turn.action]||'talk';
+  if(turn.action==='walk'){conversationWalking=true;conversationWalkStart=performance.now();activeActions[0]='walk';activeActions[1]='walk';}else{activeActions[who]=turn.action||'talk';activeActions[listener]=listenerReaction;}draw();
   if(en.length>1)u.voice=en[who===0?0:en.length-1];
   u.lang=(u.voice&&u.voice.lang)||'en-US';u.rate=.92;u.pitch=who===0?1.12:.86;animateWordVisemes(u,who);
   u.onstart=()=>{speaking[0]=false;speaking[1]=false;speechViseme[0]='rest';speechViseme[1]='rest';speaking[who]=true;speechViseme[who]='open';$('status').textContent=(who===0?n1:n2)+' is speaking ('+turnIndex+'/'+turns.length+') · action: '+(turn.action||'talk');};
-  u.onend=()=>{clearSpeechMouth(who);if(turn.action==='walk'){activeActions[0]='walk';activeActions[1]='walk';$('status').textContent='Niko and Milo are walking to the park together…';setTimeout(()=>{conversationWalking=false;activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='They are on their way to the park!';},3600);}else{activeActions[who]='talk';draw();setTimeout(next,180);}};
+  u.onend=()=>{clearSpeechMouth(who);if(turn.action==='walk'){activeActions[0]='walk';activeActions[1]='walk';$('status').textContent='Niko and Milo are walking to the park together…';setTimeout(()=>{conversationWalking=false;activeActions[0]='talk';activeActions[1]='talk';draw();$('status').textContent='They are on their way to the park!';},3600);}else{activeActions[who]='talk';activeActions[listener]='talk';draw();setTimeout(next,180);}};
   u.onerror=e=>{clearSpeechMouth(who);if(e&&e.error==='canceled')return;$('status').textContent='Voice playback stopped or had a problem. Try Chrome again.';};
   speechSynthesis.speak(u);
  };
