@@ -18,7 +18,7 @@
 <div class="preview"><canvas id="stage" width="540" height="960"></canvas></div>
 <div class="actions"><button class="btn primary" id="play">▶ Play animation</button><button class="btn" id="reset">↻ Reset pose</button><button class="btn" id="save">＋ Save character</button><button class="btn" id="export">↓ Export 15-sec vertical video</button></div>
 <div class="status" id="status" role="status">Ready. Customize both characters and create a scene together.</div>
-<p class="note">Export a 15-second 9:16 WebM short with story captions. Free browser recording; speech audio is not included.</p>
+<p class="note">Export a vertical WebM short with story captions. Browser character speech is preview-only; to include sound, upload an MP3/WAV voice track below before exporting.</p>
 <div class="saved" id="saved">No saved characters yet.</div>
 </section>
 <aside class="panel"><div class="previewtitle"><strong>Character creator</strong><span class="pill">CUSTOMIZE</span></div>
@@ -803,12 +803,65 @@ $('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Ⅱ Pause
 $('reset').onclick=()=>{playing=false;cancelAnimationFrame(raf);$('play').textContent='▶ Play animation';draw()};
 $('save').onclick=()=>{let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}arr.unshift({...cfg(),companion:{kind:$('kind2').value,outfit:$('outfit2').value,name:$('name2').value,clothColor:$('clothColor2').value}});localStorage.setItem('meldorynCartoons',JSON.stringify(arr.slice(0,12)));renderSaved();$('status').textContent='Character saved in this browser.'};
 function renderSaved(){let arr=[];try{arr=JSON.parse(localStorage.getItem('meldorynCartoons')||'[]')}catch{}$('saved').textContent=arr.length?'Saved characters: '+arr.map(x=>x.name||x.kind).join(' · '):'No saved characters yet.'}renderSaved();
-$('export').onclick=async()=>{if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome or Edge on your PC.';return}if(recording)return;recording=true;$('export').disabled=true;$('status').textContent='Recording your 15-second vertical cartoon story…';storyStart=performance.now();playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);const canvasStream=canvas.captureStream(30);let stream=canvasStream;const audioEl=$('voiceAudio');let audioIncluded=false;
-if(audioEl.src&&audioEl.captureStream){
- try{audioEl.pause();audioEl.currentTime=0;const audioStream=audioEl.captureStream();const audioTracks=audioStream.getAudioTracks();if(audioTracks.length){stream=new MediaStream([...canvasStream.getVideoTracks(),...audioTracks]);await audioEl.play();audioIncluded=true;}}
- catch(audioErr){$('status').textContent='Audio file loaded, but this browser could not add its sound to the recording. Try Chrome on a computer.';}
-}else if(audioEl.src){$('status').textContent='This browser cannot record the selected audio track. Try Chrome on a computer.';}
-let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';let rec;try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);stream.getTracks().forEach(t=>t.stop());if(audioIncluded)audioEl.pause();playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';$('export').disabled=false;recording=false;$('status').textContent='Your vertical WebM cartoon short is ready. '+(audioIncluded?'Sinhala voice included.':'No external audio track was recorded.')+''};rec.start();const chosenDuration=(audioIncluded&&Number.isFinite(audioEl.duration)&&audioEl.duration>0)?audioEl.duration:(window.meldorynExportSeconds||15);setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},Math.max(1000,chosenDuration*1000))};
+$('export').onclick=async()=>{
+ if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='Video recording is not supported in this browser. Try Chrome.';return}
+ if(recording)return;
+ recording=true;$('export').disabled=true;
+ $('status').textContent='Preparing your cartoon export…';
+ let audioContext=null,audioSource=null,audioDestination=null,audioIncluded=false;
+ const canvasStream=canvas.captureStream(30);
+ let stream=canvasStream;
+ const audioEl=$('voiceAudio');
+ let exportDuration=window.meldorynExportSeconds||15;
+ try{
+  if(audioEl.src){
+   const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+   if(!AudioContextClass)throw new Error('Web Audio is not supported in this browser.');
+   audioContext=new AudioContextClass();
+   if(audioContext.state==='suspended')await audioContext.resume();
+   const file=$('voiceAudioFile').files&&$('voiceAudioFile').files[0];
+   if(!file)throw new Error('Please choose an MP3 or WAV voice file first.');
+   const audioBuffer=await audioContext.decodeAudioData(await file.arrayBuffer());
+   audioDestination=audioContext.createMediaStreamDestination();
+   audioSource=audioContext.createBufferSource();
+   audioSource.buffer=audioBuffer;
+   audioSource.connect(audioDestination);
+   const audioTracks=audioDestination.stream.getAudioTracks();
+   if(!audioTracks.length)throw new Error('Could not create an audio track.');
+   stream=new MediaStream([...canvasStream.getVideoTracks(),...audioTracks]);
+   exportDuration=audioBuffer.duration;
+   audioIncluded=true;
+  }
+  let mime='video/webm;codecs=vp9';
+  if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';
+  let rec;
+  try{rec=new MediaRecorder(stream,{mimeType:mime})}catch(e){rec=new MediaRecorder(stream)}
+  const chunks=[];
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onerror=()=>{$('status').textContent='Recording failed. Please try Chrome again.';};
+  rec.onstop=()=>{
+   const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download=((cfg().name||'cartoon').replace(/[^a-z0-9_-]/gi,'_'))+'.webm';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),3000);
+   stream.getTracks().forEach(t=>t.stop());
+   if(audioContext)audioContext.close().catch(()=>{});
+   playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';
+   $('export').disabled=false;recording=false;
+   $('status').textContent='Your vertical WebM cartoon short is ready. '+(audioIncluded?'Uploaded voice audio included.':'Exported without audio. Upload an MP3/WAV file to add sound.');
+  };
+  storyStart=performance.now();playing=true;$('play').textContent='Ⅱ Pause animation';raf=requestAnimationFrame(tick);
+  rec.start();
+  if(audioSource)audioSource.start(0);
+  $('status').textContent=audioIncluded?'Recording video with your uploaded voice audio…':'Recording silent cartoon video…';
+  setTimeout(()=>{if(rec.state!=='inactive')rec.stop()},Math.max(1000,exportDuration*1000));
+ }catch(e){
+  canvasStream.getTracks().forEach(t=>t.stop());
+  if(audioContext)audioContext.close().catch(()=>{});
+  playing=false;cancelAnimationFrame(raf);draw();$('play').textContent='▶ Play animation';
+  $('export').disabled=false;recording=false;
+  $('status').textContent='Export setup: '+(e&&e.message?e.message:'Could not prepare audio/video.');
+ }
+};
 
 /* MELDORYN CARTOON STUDIO PRO extension */
 const proSceneFields=[...ids,'kind2','outfit2','name2','clothColor2','accessory2','storyText'];
