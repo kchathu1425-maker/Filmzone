@@ -492,7 +492,7 @@ function premiumCharacter(c,x,base,t,i,action){
  const walking=action==='walk',wave=action==='wave',invite=action==='invite',curious=action==='curious',cold=action==='cold',hungry=action==='hungry',dance=action==='dance',sad=action==='sad',angry=action==='angry',agree=action==='agree',refuse=action==='refuse';const s=Number(c.size||100)/100*.82,walkPhase=t/155+i*Math.PI,legSwing=walking?Math.sin(walkPhase)*23:0,legLift=walking?Math.max(0,Math.cos(walkPhase))*10:0,step=(playing||conversationWalking)?Math.sin(t/180+i*2)*(walking?2.8:1):0,walkSwing=walking?Math.sin(walkPhase)*20:0,bodyBob=walking?Math.abs(Math.sin(walkPhase))*4:0,skin=c.skinColor||'#e8b58e',hair=c.hairColor||'#39251f',cloth=c.clothColor||'#5276b9';
  const female=c.kind==='girl',talk=speaking[i]||(action==='talk'&&playing&&Math.sin(t/145+i*1.8)>.05);
  const walkElapsed=walking?Math.max(0,performance.now()-conversationWalkStart):0,walkProgress=walking?Math.min(1,walkElapsed/3500):0,backView=false,profileScale=1,depthScale=walking?1+.12*walkProgress:1;
- ctx.save();const laughBeat=laugh?Math.sin(t/105+i*1.7):0;ctx.translate(x+(cold?Math.sin(t/34+i*2)*3:0),base+(cold?Math.sin(t/42+i)*2:0)+(walking?walkProgress*38-bodyBob:0)+(laugh?Math.abs(laughBeat)*7:0));ctx.rotate(laugh?Math.sin(t/170+i*1.4)*.055:0);ctx.scale(s*profileScale,s*depthScale);
+ ctx.save();ctx.translate(x+(cold?Math.sin(t/34+i*2)*3:0),base+(cold?Math.sin(t/42+i)*2:0)+(walking?walkProgress*38-bodyBob:0));ctx.scale(s*profileScale,s*depthScale);
  // grounded shadow and legs
  ctx.fillStyle='#35252a35';ctx.beginPath();ctx.ellipse(0,8,66,13,0,0,Math.PI*2);ctx.fill();
  ctx.lineCap='round';ctx.lineJoin='round';
@@ -513,14 +513,14 @@ function premiumCharacter(c,x,base,t,i,action){
  // arms with action poses
  const stir=(action==='stir'),wipe=(action==='wipe'),point=(action==='point'),think=(action==='think'),surprise=(action==='surprise'),laugh=(action==='laugh'),happy=(action==='happy');
  ctx.strokeStyle=cloth;ctx.lineWidth=24;ctx.beginPath();
- ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:laugh?38:52)-walkSwing*.35,-125);
- ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:laugh?38:52)+walkSwing*.35,-126);ctx.stroke();
+ ctx.moveTo(-43,-190);ctx.quadraticCurveTo(-61,-153,-(wave?72:stir?78:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:52)-walkSwing*.35,-125);
+ ctx.moveTo(43,-190);ctx.quadraticCurveTo(61,-153,(wave?75:wipe?82:point?85:think?45:invite?95:cold?35:hungry?30:dance?82:agree?68:refuse?78:52)+walkSwing*.35,-126);ctx.stroke();
  ctx.strokeStyle=skin;ctx.lineWidth=17;ctx.beginPath();
  ctx.moveTo(-(wave?72:stir?78:think?45:52),-125);ctx.lineTo(-(wave?78:stir?93:think?22:cold?58:hungry?24:invite?112:dance?100:agree?82:refuse?94:54)-walkSwing,wave?-174:stir?-155:think?-175:cold?-110:hungry?-80:invite?-145:dance?-180:agree?-150:refuse?-130:-96);
  ctx.moveTo((wave?75:wipe?82:point?85:think?45:52),-126);ctx.lineTo((wave?81:wipe?106:point?132:think?22:cold?58:hungry?24:invite?112:dance?100:agree?82:refuse?94:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:cold?-110:hungry?-80:invite?-145:dance?-180:agree?-150:refuse?-130:-96);ctx.stroke();
  // hands and fingers
  const hand=(hx,hy,raised)=>{ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(hx,hy,13,11,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle=skin;ctx.lineWidth=5;for(let k=0;k<4;k++){let fx=hx-8+k*5,fy=hy+(raised?-1:3);ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+(raised?-2:0),fy+(raised?-17:10));ctx.stroke();}};
- hand(-(wave?78:stir?93:think?22:invite?112:laugh?32:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:laugh?-112:-96,wave||think||invite);hand((wave?81:wipe?106:point?132:think?22:invite?112:laugh?32:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:laugh?-112:-96,wipe||point||think||invite);
+ hand(-(wave?78:stir?93:think?22:invite?112:54)-walkSwing,wave?-174:stir?-155:think?-175:invite?-145:-96,wave||think||invite);hand((wave?81:wipe?106:point?132:think?22:invite?112:54)+walkSwing,wave?-103:wipe?-165:point?-140:think?-175:invite?-145:-96,wipe||point||think||invite);
  // ears and face
  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(-67,-291,15,23,-.1,0,Math.PI*2);ctx.ellipse(67,-291,15,23,.1,0,Math.PI*2);ctx.fill();
  ctx.fillStyle=skin;ctx.beginPath();ctx.ellipse(0,-294,72,86,0,0,Math.PI*2);ctx.fill();
@@ -537,18 +537,13 @@ function premiumCharacter(c,x,base,t,i,action){
  // brows
  ctx.strokeStyle='#49312d';ctx.lineWidth=5;ctx.beginPath();if(curious||surprise){ctx.moveTo(-43,-326);ctx.quadraticCurveTo(-25,-343,-9,-326);ctx.moveTo(10,-326);ctx.quadraticCurveTo(29,-343,45,-326);}else if(sad){ctx.moveTo(-43,-330);ctx.quadraticCurveTo(-25,-316,-9,-328);ctx.moveTo(10,-328);ctx.quadraticCurveTo(29,-316,45,-330);}else if(angry){ctx.moveTo(-43,-338);ctx.lineTo(-8,-324);ctx.moveTo(10,-324);ctx.lineTo(45,-338);}else{ctx.moveTo(-43,-322);ctx.quadraticCurveTo(-25,-333,-9,-321);ctx.moveTo(10,-321);ctx.quadraticCurveTo(29,-333,45,-320);}ctx.stroke();
  // eyes with irises and highlights
- const proBlinkMode=$('faceBlink')?.value||'normal',proBlinkPeriod=proBlinkMode==='often'?1900:3600,proBlinkOn=laugh||(proBlinkMode!=='off'&&((t+i*530)%proBlinkPeriod)>proBlinkPeriod-135);
- for(const ex of [-27,27]){
-  if(proBlinkOn){ctx.strokeStyle='#49312d';ctx.lineWidth=laugh?5:4;ctx.beginPath();ctx.moveTo(ex-15,-296);ctx.quadraticCurveTo(ex,-286-(laugh?3:0),ex+15,-296);ctx.stroke();}
-  else{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,(surprise||curious)?25:22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();if(female){ctx.strokeStyle='#49312d';ctx.lineWidth=3;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(ex+k*7,-313);ctx.lineTo(ex+k*9,-321);ctx.stroke();}}}
- }
+ const proBlinkMode=$('faceBlink')?.value||'normal',proBlinkPeriod=proBlinkMode==='often'?1900:3600,proBlinkOn=proBlinkMode!=='off'&&((t+i*530)%proBlinkPeriod)>proBlinkPeriod-135;for(const ex of [-27,27]){if(proBlinkOn){ctx.strokeStyle='#49312d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(ex-15,-296);ctx.quadraticCurveTo(ex,-286,ex+15,-296);ctx.stroke();}else{ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(ex,-296,17,(surprise||curious)?25:22,0,0,Math.PI*2);ctx.fill();ctx.fillStyle=c.eyeColor||'#4a3028';ctx.beginPath();ctx.ellipse(ex+2,-294,9,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(ex+5,-301,4,0,Math.PI*2);ctx.fill();if(female){ctx.strokeStyle='#49312d';ctx.lineWidth=3;for(let k=-1;k<=1;k++){ctx.beginPath();ctx.moveTo(ex+k*7,-313);ctx.lineTo(ex+k*9,-321);ctx.stroke();}}}}
  // nose and cheeks
  ctx.strokeStyle='#b87968';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,-282);ctx.quadraticCurveTo(-5,-268,4,-267);ctx.stroke();
  ctx.fillStyle='#e88d83';ctx.globalAlpha=.25;ctx.beginPath();ctx.ellipse(-48,-267,13,7,0,0,Math.PI*2);ctx.ellipse(48,-267,13,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  // expressive mouth
- ctx.fillStyle='#713746';ctx.beginPath();if(laugh){ctx.ellipse(0,-246,25,22+Math.abs(laughBeat)*3,0,0,Math.PI*2);}else if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(happy||agree||dance){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else if(sad||angry||refuse){ctx.moveTo(-16,-238);ctx.quadraticCurveTo(0,-257,16,-238);ctx.quadraticCurveTo(0,-249,-16,-238);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
- if(laugh){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-257,16,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ef8794';ctx.beginPath();ctx.ellipse(0,-235,10,5,0,0,Math.PI*2);ctx.fill();}else if(talk){ctx.fillStyle='#fff';ctx.fillRect(-6,-255,12,4);}
- if(laugh){ctx.fillStyle='#e88d83';ctx.globalAlpha=.38;ctx.beginPath();ctx.ellipse(-48,-267,17,9,0,0,Math.PI*2);ctx.ellipse(48,-267,17,9,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;}
+ ctx.fillStyle='#713746';ctx.beginPath();if(surprise){ctx.ellipse(0,-246,12,17,0,0,Math.PI*2);}else if(talk){ctx.ellipse(0,-246,10,13,0,0,Math.PI*2);}else if(laugh||happy||agree||dance){ctx.ellipse(0,-246,18,13,0,0,Math.PI*2);}else if(sad||angry||refuse){ctx.moveTo(-16,-238);ctx.quadraticCurveTo(0,-257,16,-238);ctx.quadraticCurveTo(0,-249,-16,-238);}else{ctx.moveTo(-15,-250);ctx.quadraticCurveTo(0,-234,15,-250);ctx.quadraticCurveTo(0,-240,-15,-250);}ctx.fill();
+ if(talk){ctx.fillStyle='#fff';ctx.fillRect(-6,-255,12,4);}
  }else{
   // Back of the head: hide the face and show the rear hair silhouette.
   ctx.fillStyle=hair;ctx.beginPath();ctx.ellipse(0,-293,62,76,0,0,Math.PI*2);ctx.fill();
